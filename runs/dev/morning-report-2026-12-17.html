@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report 2026-12-17</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { border-bottom: 1px solid #888; padding-bottom: 0.4rem; }
+  h2 { margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+  th, td { border: 1px solid #888; padding: 0.35rem 0.5rem; text-align: left; font-size: 0.9rem; }
+  th { background: #eee; }
+  @media (prefers-color-scheme: dark) { th { background: #333; } }
+  .verdict { font-size: 1.2rem; font-weight: 600; }
+  p { margin: 0.25rem 0; }
+</style>
+</head>
+<body>
+<h1>Morning report 2026-12-17</h1>
+<p class="verdict">Verdict: Needs you</p>
+<p>Morning report — shift smoke-7, 2026-12-17 (22:20–22:25 UTC, 5 min)
+
+**Verdict:** Needs you — 3 PRs merged, but 5 crew-side errors blocked the baseline and coverage work, and one PR is still sitting as a draft.
+
+**Needs you:** Nothing was flagged for human action.
+
+**Merged (3):**
+- chancejs — javascript:S930 — [PR #2](https://github.com/NL-Hackerton/chancejs/pull/2)
+- chancejs — javascript:S7773 — [PR #3](https://github.com/NL-Hackerton/chancejs/pull/3)
+- chancejs — javascript:S7773 — [PR #4](https://github.com/NL-Hackerton/chancejs/pull/4)
+
+**Failed:** No item failures were recorded. 0 skipped, 0 handed to a human.
+
+**Crew-side errors (5):**
+- AaKApGLJzvkN8GK5D8ZI (chancejs), 2 attempts: `gh pr create` failed because no title/body/fill flag was passed in a non-interactive run.
+- AaKApGLJzvkN8GK5D8ZK (chancejs), 2 attempts: `gh pr merge` failed — &quot;Pull Request is still a draft.&quot; That PR is not merged.
+- baseline:chancejs (chancejs): baseline error — `checkout main` failed with a local-changes-would-be-overwritten error (git's Korean-locale message, listing overwritten files).
+- coverage:chance.js:18-1387 (chancejs), 2 attempts: `checkout main` failed the same way.
+- coverage:chance.js:1388-2374 (chancejs), 1 attempt: `checkout main` failed the same way.
+
+**Restarts:** None.
+
+**Quality gate:** chancejs — OK at sha 2da08a1870339610a0b47f6977f0d80fa807f7b7.
+
+**Cost:** $0.012169 across 8 items.</p>
+<section><h2>Needs you</h2><p>None.</p></section>
+<section><h2>Merged</h2><table><thead><tr><th>(item) =&gt; item.issueKey</th><th>(item) =&gt; item.target</th><th>(item) =&gt; item.rule</th><th>(item) =&gt; item.prUrl</th><th>(item) =&gt; item.sessionId</th><th>(item) =&gt; (typeof item.costUsd === &quot;number&quot; ? item.costUsd.toFixed(6) : &quot;&quot;)</th></tr></thead><tbody><tr><td>AaKApGLJzvkN8GK5D8ZV</td><td>chancejs</td><td>javascript:S930</td><td>https://github.com/NL-Hackerton/chancejs/pull/2</td><td>sess_bec17633ccab9ba4</td><td>0.001346</td></tr><tr><td>AaKApGLJzvkN8GK5D8ZW</td><td>chancejs</td><td>javascript:S7773</td><td>https://github.com/NL-Hackerton/chancejs/pull/3</td><td>sess_652210952beb7472</td><td>0.001440</td></tr><tr><td>AaKApGLJzvkN8GK5D8ZX</td><td>chancejs</td><td>javascript:S7773</td><td>https://github.com/NL-Hackerton/chancejs/pull/4</td><td>sess_19bead10988dfe0c</td><td>0.001408</td></tr></tbody></table></section>
+<section><h2>Failures</h2><p>None.</p></section>
+<section><h2>Crew errors</h2><table><thead><tr><th>(item) =&gt; item.issueKey</th><th>(item) =&gt; item.target</th><th>(item) =&gt; item.reason</th><th>(item) =&gt; item.attempts</th></tr></thead><tbody><tr><td>AaKApGLJzvkN8GK5D8ZI</td><td>chancejs</td><td>gh pr create failed: must provide `--title` and `--body` (or `--fill` or `fill-first` or `--fillverbose`) when not running interactively
+
+Usage:  gh pr create [flags]
+
+Flags:
+  -a, --assignee login                    Assign people by their login. Use &quot;@me&quot; to self-assign.
+      --attach file                       Attach an image or video file, in '&lt;file&gt;#&lt;image alt text&gt;' format
+  -B, --base branch                       The branch into which you want your code merged
+  -b, --body string                       Body for the pull request
+  -F, --body-file file                    Read body text from file (use &quot;-&quot; to read from standard input)
+  -d, --draft[=true|false]                Mark pull request as a draft
+      --dry-run[=true|false]              Print details instead of creating the PR. May still push git changes.
+  -e, --editor[=true|false]               Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body.
+  -f, --fill[=true|false]                 Use commit info for title and body
+      --fill-first[=true|false]           Use first commit info for title and body
+      --fill-verbose[=true|false]         Use commits msg+body for description
+  -H, --head branch                       The branch that contains commits for your pull request (default [current branch])
+  -l, --label name                        Add labels by name
+  -m, --milestone name                    Add the pull request to a milestone by name
+      --no-maintainer-edit[=true|false]   Disable maintainer's ability to modify pull request
+  -p, --project title                     Add the pull request to projects by title
+      --recover string                    Recover input from a failed run of create
+  -r, --reviewer handle                   Request reviews from people or teams by their handle
+  -T, --template file                     Template file to use as starting body text
+  -t, --title string                      Title for the pull request
+  -w, --web[=true|false]                  Open the web browser to create a pull request</td><td>2</td></tr><tr><td>AaKApGLJzvkN8GK5D8ZK</td><td>chancejs</td><td>gh pr merge failed: GraphQL: Pull Request is still a draft (mergePullRequest)</td><td>2</td></tr><tr><td>baseline:chancejs</td><td>chancejs</td><td>baseline error: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:</td><td></td></tr><tr><td>coverage:chance.js:18-1387</td><td>chancejs</td><td>checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:</td><td>2</td></tr><tr><td>coverage:chance.js:1388-2374</td><td>chancejs</td><td>checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:</td><td>1</td></tr></tbody></table></section>
+<section><h2>Skipped</h2><p>None.</p></section>
+<section><h2>Restarts</h2><p>None.</p></section>
+<section><h2>Main gates</h2><table><thead><tr><th>Target</th><th>Gate</th><th>HEAD SHA</th></tr></thead><tbody><tr><td>chancejs</td><td>OK</td><td>2da08a1870339610a0b47f6977f0d80fa807f7b7</td></tr></tbody></table></section>
+<section><h2>Totals</h2><table><thead><tr><th>Items</th><th>Merged</th><th>Skipped</th><th>Human</th><th>Failed</th><th>Crew errors</th><th>Cost (USD)</th><th>Started</th><th>Ended</th><th>Duration (min)</th></tr></thead><tbody><tr><td>8</td><td>3</td><td>0</td><td>0</td><td>0</td><td>5</td><td>0.012169</td><td>07:20 KST</td><td>07:25 KST</td><td>5</td></tr></tbody></table></section>
+</body>
+</html>

@@ -1,0 +1,54 @@
+07:20:21  Shift       shift started
+07:20:24  Scout       baseline chancejs: pass
+07:20:28  Workflow    checkpoint saved: completed [input], next [triage]
+07:20:28  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:20:28  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZV: FIX
+07:20:28  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:20:29  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZV on nightshift/AaKApGLJzvkN8GK5D8ZV
+07:20:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:20:35  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZV session sess_bec17633ccab9ba4 $0.001346
+07:20:35  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:21:21  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZV
+07:21:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:21:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:21:29  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZV
+07:22:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:22:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:22:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:22:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:22:06  Workflow    checkpoint saved: completed [input], next [triage]
+07:22:07  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:22:07  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZW: FIX
+07:22:07  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:22:07  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZW on nightshift/AaKApGLJzvkN8GK5D8ZW
+07:22:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:22:15  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZW session sess_652210952beb7472 $0.00144
+07:22:15  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:22:53  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZW
+07:22:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:22:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:23:01  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZW
+07:23:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:23:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:23:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:23:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:23:40  Workflow    checkpoint saved: completed [input], next [triage]
+07:23:40  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:23:40  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZX: FIX
+07:23:40  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:23:41  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZX on nightshift/AaKApGLJzvkN8GK5D8ZX
+07:23:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:23:48  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZX session sess_19bead10988dfe0c $0.001408
+07:23:48  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:24:24  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZX
+07:24:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:24:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:24:32  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZX
+07:25:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:25:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:25:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:25:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:25:05  Scout       shift gates
+07:25:07  Shift       morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/dev/morning-report-2026-12-17.md
+07:25:07  Shift       morning report not published (smoke shift)
+07:25:07  Shift       shift finished
