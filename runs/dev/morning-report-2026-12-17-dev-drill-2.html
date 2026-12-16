@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report 2026-12-17</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { border-bottom: 1px solid #888; padding-bottom: 0.4rem; }
+  h2 { margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+  th, td { border: 1px solid #888; padding: 0.35rem 0.5rem; text-align: left; font-size: 0.9rem; }
+  th { background: #eee; }
+  @media (prefers-color-scheme: dark) { th { background: #333; } }
+  .verdict { font-size: 1.2rem; font-weight: 600; }
+  .summary { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.5rem 0.75rem; margin: 0.75rem 0; background: #f2f2f2; border-radius: 6px; font-size: 0.9rem; }
+  @media (prefers-color-scheme: dark) { .summary { background: #222; } }
+  .summary-item { white-space: nowrap; }
+  .summary-label { opacity: 0.75; margin-right: 0.25rem; }
+  .narrative { white-space: pre-wrap; margin: 0.75rem 0; }
+  p { margin: 0.25rem 0; }
+</style>
+</head>
+<body>
+<h1>Morning report 2026-12-17</h1>
+<p class="verdict">Verdict: All clear</p>
+<div class="summary"><span class="summary-item"><span class="summary-label">Merged</span> <b>1</b></span><span class="summary-item"><span class="summary-label">Needs you</span> <b>0</b></span><span class="summary-item"><span class="summary-label">Skipped</span> <b>0</b></span><span class="summary-item"><span class="summary-label">Failed</span> <b>0</b></span><span class="summary-item"><span class="summary-label">Crew errors</span> <b>0</b></span><span class="summary-item"><span class="summary-label">Cost</span> <b>$0.002392</b></span><span class="summary-item"><span class="summary-label">Duration</span> <b>2 min</b></span></div>
+<div class="narrative">**Morning report — shift dev-drill-2, 2026-12-17**
+
+**Needs you:** Nothing. No items were flagged for a human decision.
+
+**Merged:** One item went through. Issue `AaKApGLJzvkN8GK5D8ZO` (rule `javascript:S7773`) in `chancejs` was merged as PR #7 — https://github.com/NL-Hackerton/chancejs/pull/7 — on session `sess_fe28259c1b71a729`, at a cost of $0.001196.
+
+**Failures:** None. No item failed, and nothing was skipped.
+
+**Crew-side errors:** None.
+
+**Restarts:** One restart. Item `chancejs:AaKApGLJzvkN8GK5D8ZO` restarted at the `verify` step, having already completed `triage`, `guard`, `prepare` and `fix`.
+
+**Quality gate:** `chancejs` main gate reported OK at commit `32b31fd39ceabf1905aecad6d1912f1d12ce0231` (Sonar project key `nightshift-crew_chancejs`).
+
+**Cost:** $0.002392 for the shift, across 1 item, over 2 minutes (23:09:26Z to 23:11:12Z).</div>
+<section><h2>Needs you</h2><p>None.</p></section>
+<section><h2>Merged</h2><table><thead><tr><th>Item</th><th>Target</th><th>Rule</th><th>PR</th><th>Tirion session</th><th>Cost (USD)</th></tr></thead><tbody><tr><td>AaKApGLJzvkN8GK5D8ZO</td><td>chancejs</td><td>javascript:S7773</td><td><a href="https://github.com/NL-Hackerton/chancejs/pull/7">#7</a></td><td>sess_fe28259c1b71a729</td><td>0.001196</td></tr></tbody></table></section>
+<section><h2>Failures</h2><p>None.</p></section>
+<section><h2>Crew errors</h2><p>None.</p></section>
+<section><h2>Skipped</h2><p>None.</p></section>
+<section><h2>Restarts</h2><p>Shift restarted 1 time.</p><table><thead><tr><th>Item</th><th>Step</th></tr></thead><tbody><tr><td>chancejs:AaKApGLJzvkN8GK5D8ZO</td><td>verify</td></tr></tbody></table></section>
+<section><h2>Main gates</h2><table><thead><tr><th>Target</th><th>Gate</th><th>HEAD SHA</th></tr></thead><tbody><tr><td><a href="https://sonarcloud.io/project/overview?id=nightshift-crew_chancejs">chancejs</a></td><td>OK</td><td>32b31fd39ceabf1905aecad6d1912f1d12ce0231</td></tr></tbody></table></section>
+<section><h2>Totals</h2><table><thead><tr><th>Items</th><th>Merged</th><th>Skipped</th><th>Human</th><th>Failed</th><th>Crew errors</th><th>Cost (USD)</th><th>Started</th><th>Ended</th><th>Duration (min)</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.002392</td><td>08:09 KST</td><td>08:11 KST</td><td>2</td></tr></tbody></table></section>
+</body>
+</html>

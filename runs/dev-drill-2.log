@@ -1,0 +1,29 @@
+08:09:26  Shift       shift started
+08:09:28  Scout       baseline chancejs: pass
+08:09:32  Workflow    checkpoint saved: completed [input], next [triage]
+08:09:33  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:09:33  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZO: FIX
+08:09:33  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:09:33  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZO on nightshift/AaKApGLJzvkN8GK5D8ZO
+08:09:33  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:09:39  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZO session sess_fe28259c1b71a729 $0.001196
+08:09:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:09:39  Workflow    drill_pause after fix: safe to kill now
+08:09:46  Shift       shift resumed (started 08:09, restart #1)
+08:09:46  Workflow    resumed chancejs:AaKApGLJzvkN8GK5D8ZO at step verify (completed: triage, guard, prepare, fix)
+08:09:46  Workflow    skipped triage: already done before the restart
+08:09:46  Workflow    skipped guard: already done before the restart
+08:09:46  Workflow    skipped prepare: already done before the restart
+08:09:46  Workflow    skipped fix: already done before the restart
+08:10:24  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZO
+08:10:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:10:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:10:33  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZO
+08:11:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:11:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:11:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:11:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:11:12  Scout       shift gates
+08:11:13  Shift       morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/dev/morning-report-2026-12-17-dev-drill-2.md
+08:11:13  Shift       morning report not published (smoke shift)
+08:11:13  Shift       shift finished

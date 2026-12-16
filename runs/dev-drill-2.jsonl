@@ -1,0 +1,29 @@
+{"ts":"2026-12-16T23:09:26.078Z","shiftId":"dev-drill-2","role":"Shift","event":"shift started","startedAt":"2026-12-16T23:09:26.077Z","restarts":0}
+{"ts":"2026-12-16T23:09:28.678Z","shiftId":"dev-drill-2","role":"Scout","event":"baseline chancejs: pass"}
+{"ts":"2026-12-16T23:09:32.760Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:09:33.186Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:09:33.196Z","shiftId":"dev-drill-2","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZO: FIX","decision":"FIX","reason":"On line 1075 of chance.js, replace `parseInt` with `Number.parseInt` (same arguments), changing nothing else."}
+{"ts":"2026-12-16T23:09:33.197Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:09:33.777Z","shiftId":"dev-drill-2","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZO on nightshift/AaKApGLJzvkN8GK5D8ZO","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T23:09:33.779Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:09:39.922Z","shiftId":"dev-drill-2","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZO session sess_fe28259c1b71a729 $0.001196"}
+{"ts":"2026-12-16T23:09:39.961Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:09:39.961Z","shiftId":"dev-drill-2","role":"Workflow","event":"drill_pause after fix: safe to kill now"}
+{"ts":"2026-12-16T23:09:46.819Z","shiftId":"dev-drill-2","role":"Shift","event":"shift resumed (started 08:09, restart #1)","startedAt":"2026-12-16T23:09:26.077Z","restarts":1}
+{"ts":"2026-12-16T23:09:46.827Z","shiftId":"dev-drill-2","role":"Workflow","event":"resumed chancejs:AaKApGLJzvkN8GK5D8ZO at step verify (completed: triage, guard, prepare, fix)","itemId":"chancejs:AaKApGLJzvkN8GK5D8ZO","completed":["triage","guard","prepare","fix"],"next":["verify"]}
+{"ts":"2026-12-16T23:09:46.827Z","shiftId":"dev-drill-2","role":"Workflow","event":"skipped triage: already done before the restart"}
+{"ts":"2026-12-16T23:09:46.828Z","shiftId":"dev-drill-2","role":"Workflow","event":"skipped guard: already done before the restart"}
+{"ts":"2026-12-16T23:09:46.828Z","shiftId":"dev-drill-2","role":"Workflow","event":"skipped prepare: already done before the restart"}
+{"ts":"2026-12-16T23:09:46.828Z","shiftId":"dev-drill-2","role":"Workflow","event":"skipped fix: already done before the restart"}
+{"ts":"2026-12-16T23:10:24.171Z","shiftId":"dev-drill-2","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZO","tests":"pass","gate":"OK","pr":7}
+{"ts":"2026-12-16T23:10:24.182Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:10:24.192Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:10:33.711Z","shiftId":"dev-drill-2","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZO"}
+{"ts":"2026-12-16T23:11:11.182Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:11:11.861Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:11:11.865Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:11:11.866Z","shiftId":"dev-drill-2","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:11:12.596Z","shiftId":"dev-drill-2","role":"Scout","event":"shift gates","gates":[{"target":"chancejs","status":"OK","sha":"32b31fd39ceabf1905aecad6d1912f1d12ce0231","sonarProjectKey":"nightshift-crew_chancejs"}]}
+{"ts":"2026-12-16T23:11:13.757Z","shiftId":"dev-drill-2","role":"Shift","event":"morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/dev/morning-report-2026-12-17-dev-drill-2.md"}
+{"ts":"2026-12-16T23:11:13.758Z","shiftId":"dev-drill-2","role":"Shift","event":"morning report not published (smoke shift)"}
+{"ts":"2026-12-16T23:11:13.758Z","shiftId":"dev-drill-2","role":"Shift","event":"shift finished","totals":{"items":1,"merged":1,"skipped":0,"human":0,"failed":0,"crewErrors":0,"costUsd":0.002392,"startedAt":"2026-12-16T23:09:26.077Z","endedAt":"2026-12-16T23:11:12.215Z","durationMinutes":2}}
