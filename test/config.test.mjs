@@ -172,6 +172,17 @@ test("validateConfig rejects a bad coverageItemsPerTarget", () => {
   assert.ok(validateConfig(config).errors.some((e) => e.includes("coverageItemsPerTarget")));
 });
 
+test("validateConfig accepts minMinutesBetweenFixes and rejects a negative one", () => {
+  const config = validConfig();
+  config.shift.minMinutesBetweenFixes = 6;
+  assert.equal(validateConfig(config).ok, true);
+
+  const bad = validConfig();
+  bad.shift.minMinutesBetweenFixes = -1;
+  assert.equal(validateConfig(bad).ok, false);
+  assert.ok(validateConfig(bad).errors.some((e) => e.includes("minMinutesBetweenFixes")));
+});
+
 test("validateConfig rejects malformed allowList and alwaysHuman", () => {
   const config = validConfig();
   config.targets[0].allowList = "javascript:S7767";

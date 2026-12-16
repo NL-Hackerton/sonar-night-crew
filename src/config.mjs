@@ -121,6 +121,14 @@ export function validateConfig(config) {
       errors.push("shift.budgetUSD must be a number >= 0");
     }
     if (
+      shift.minMinutesBetweenFixes !== undefined &&
+      (typeof shift.minMinutesBetweenFixes !== "number" ||
+        !Number.isFinite(shift.minMinutesBetweenFixes) ||
+        shift.minMinutesBetweenFixes < 0)
+    ) {
+      errors.push("shift.minMinutesBetweenFixes must be a number >= 0");
+    }
+    if (
       shift.tirionModel !== undefined &&
       !isNonEmptyString(shift.tirionModel)
     ) {

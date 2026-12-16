@@ -17,6 +17,7 @@ const ledgerRecord = {
   prUrl: "https://x/1",
   sessionId: "s1",
   usd: 0.001,
+  shiftId: "shift-1",
 };
 
 test("runReportCommand rebuilds, writes, publishes and logs the report", async () => {

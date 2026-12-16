@@ -9,15 +9,19 @@ import {
   findIssueByTitle,
   formatReportTime,
   isSmokeShift,
+  oneLineReason,
   parseReportArgs,
   publishReport,
+  reasonCell,
   rebuildReport,
+  recordsInShift,
   renderHtml,
   renderMarkdown,
   reportDate,
   reportDirForShift,
   reportPaths,
   reportTitle,
+  sonarProjectUrl,
   timelineFromJsonl,
   writeReportFiles,
 } from "../src/report.mjs";
@@ -87,7 +91,7 @@ test("rebuildReport builds facts and files from the ledger and log alone", () =>
     JSON.stringify({ ts: "2026-01-01T01:30:00Z", event: "shift finished" }),
   ].join("\n");
   const rebuilt = rebuildReport({
-    ledger: fakeLedger([{ issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 }]),
+    ledger: fakeLedger([{ issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001, shiftId: "shift-1" }]),
     logText: log,
     shiftId: "shift-1",
   });
@@ -116,10 +120,10 @@ test("rebuildReport dates the report from the local date of the shift start", ()
 
 test("factsFromLedger splits merged, human, failed and skipped and totals cost", () => {
   const ledger = fakeLedger([
-    { issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 },
-    { issueKey: "A-2", target: "big-js", rule: "js:S2", status: "human", reason: "gate failed", prUrl: "https://x/2" },
-    { issueKey: "A-3", target: "big-js", status: "failed", reason: "budget exhausted" },
-    { issueKey: "A-4", target: "big-js", rule: "js:S3", status: "skipped", reason: "not allow-listed" },
+    { issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001, shiftId: "shift-1" },
+    { issueKey: "A-2", target: "big-js", rule: "js:S2", status: "human", reason: "gate failed", prUrl: "https://x/2", shiftId: "shift-1" },
+    { issueKey: "A-3", target: "big-js", status: "failed", reason: "budget exhausted", shiftId: "shift-1" },
+    { issueKey: "A-4", target: "big-js", rule: "js:S3", status: "skipped", reason: "not allow-listed", shiftId: "shift-1" },
   ]);
   const facts = factsFromLedger({
     ledger,
@@ -142,10 +146,10 @@ test("factsFromLedger splits merged, human, failed and skipped and totals cost",
 
 test("factsFromLedger lists crew errors separately and flips the verdict", () => {
   const ledger = fakeLedger([
-    { issueKey: "A-1", target: "big-js", status: "merged" },
-    { issueKey: "A-2", target: "big-js", status: "crew_error", reason: "tirion missing", crewErrorAttempts: 2 },
+    { issueKey: "A-1", target: "big-js", status: "merged", shiftId: "shift-1" },
+    { issueKey: "A-2", target: "big-js", status: "crew_error", reason: "tirion missing", crewErrorAttempts: 2, shiftId: "shift-1" },
   ]);
-  const facts = factsFromLedger({ ledger, mainGates: [], restarts: [] });
+  const facts = factsFromLedger({ ledger, mainGates: [], restarts: [], shiftId: "shift-1" });
   assert.equal(facts.verdict, "Needs you");
   assert.deepEqual(facts.crewErrors, [
     { issueKey: "A-2", target: "big-js", reason: "tirion missing", attempts: 2 },
@@ -157,25 +161,26 @@ test("factsFromLedger lists crew errors separately and flips the verdict", () =>
 
 test("factsFromLedger verdict is All clear without human or failed items", () => {
   const ledger = fakeLedger([
-    { issueKey: "A-1", target: "big-js", status: "merged" },
-    { issueKey: "A-4", target: "big-js", status: "skipped", reason: "not allow-listed" },
+    { issueKey: "A-1", target: "big-js", status: "merged", shiftId: "shift-1" },
+    { issueKey: "A-4", target: "big-js", status: "skipped", reason: "not allow-listed", shiftId: "shift-1" },
   ]);
-  const facts = factsFromLedger({ ledger, mainGates: [], restarts: [] });
+  const facts = factsFromLedger({ ledger, mainGates: [], restarts: [], shiftId: "shift-1" });
   assert.equal(facts.verdict, "All clear");
 });
 
 test("renderMarkdown includes every required section and the narrative", () => {
   const facts = factsFromLedger({
     ledger: fakeLedger([
-      { issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 },
-      { issueKey: "A-2", target: "big-js", status: "human", reason: "gate failed", prUrl: "https://x/2" },
-      { issueKey: "A-3", target: "big-js", status: "failed", reason: "budget exhausted" },
-      { issueKey: "A-4", target: "big-js", status: "skipped", reason: "not allow-listed" },
+      { issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001, shiftId: "shift-1" },
+      { issueKey: "A-2", target: "big-js", status: "human", reason: "gate failed", prUrl: "https://x/2", shiftId: "shift-1" },
+      { issueKey: "A-3", target: "big-js", status: "failed", reason: "budget exhausted", shiftId: "shift-1" },
+      { issueKey: "A-4", target: "big-js", status: "skipped", reason: "not allow-listed", shiftId: "shift-1" },
     ]),
     mainGates: [{ target: "big-js", status: "OK", sha: "abc123" }],
     restarts: [{ itemId: "big-js:A-2", step: "verify" }],
     startedAt: new Date(2026, 0, 1, 7, 17).toISOString(),
     endedAt: new Date(2026, 0, 1, 8, 17).toISOString(),
+    shiftId: "shift-1",
     date: "2026-01-01",
   });
   const markdown = renderMarkdown(facts, "The night was quiet.");
@@ -192,10 +197,11 @@ test("renderMarkdown includes every required section and the narrative", () => {
 test("renderHtml is a single page with inline CSS and no external assets", () => {
   const facts = factsFromLedger({
     ledger: fakeLedger([
-      { issueKey: "A-1", target: "big-js", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 },
+      { issueKey: "A-1", target: "big-js", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001, prNumber: 7, shiftId: "shift-1" },
     ]),
-    mainGates: [{ target: "big-js", status: "OK", sha: "abc" }],
+    mainGates: [{ target: "big-js", status: "OK", sha: "abc", sonarProjectKey: "nightshift-crew_big-js" }],
     restarts: [],
+    shiftId: "shift-1",
     date: "2026-01-01",
   });
   const html = renderHtml(facts, "Quiet night.");
@@ -270,4 +276,79 @@ test("publishReport reuses an existing issue or creates a new one", async () => 
   assert.ok(!createArgs.includes("--body"));
   assert.equal(createInput, "report body");
   assert.deepEqual(fresh, { created: true, url: "https://github.com/o/r/issues/7" });
+});
+
+test("recordsInShift keeps matching shiftId records and drops other shifts", () => {
+  const records = [
+    { issueKey: "A-1", shiftId: "shift-1", status: "merged" },
+    { issueKey: "A-2", shiftId: "shift-2", status: "merged" },
+    { issueKey: "A-3", status: "skipped", ts: "2026-01-01T00:30:00Z" },
+    { issueKey: "A-4", status: "skipped", ts: "2026-01-02T00:30:00Z" },
+    { issueKey: "A-5", status: "skipped" },
+  ];
+  assert.deepEqual(
+    recordsInShift(records, { shiftId: "shift-1", startedAt: "2026-01-01T00:00:00Z", endedAt: "2026-01-01T01:00:00Z" })
+      .map((record) => record.issueKey),
+    ["A-1", "A-3"],
+  );
+});
+
+test("recordsInShift falls back to the time window for legacy records without shiftId", () => {
+  const records = [
+    { issueKey: "A-1", ts: "2026-01-01T00:30:00Z", status: "merged" },
+    { issueKey: "A-2", ts: "2026-01-01T01:30:00Z", status: "merged" },
+  ];
+  assert.deepEqual(
+    recordsInShift(records, { startedAt: "2026-01-01T00:00:00Z", endedAt: "2026-01-01T01:00:00Z" })
+      .map((record) => record.issueKey),
+    ["A-1"],
+  );
+});
+
+test("oneLineReason and reasonCell keep one line, cut to 200 chars and escape pipes", () => {
+  assert.equal(oneLineReason("a\nb  c"), "a b c");
+  assert.equal(oneLineReason("x".repeat(250)).length, 200);
+  assert.equal(reasonCell("a|b\nsecond"), "a\\|b second");
+});
+
+test("sonarProjectUrl builds the SonarQube Cloud overview link", () => {
+  assert.equal(sonarProjectUrl("nightshift-crew_big-js"), "https://sonarcloud.io/project/overview?id=nightshift-crew_big-js");
+  assert.equal(sonarProjectUrl(""), "");
+  assert.equal(sonarProjectUrl(undefined), "");
+});
+
+test("renderHtml shows a summary bar and links PRs and SonarQube projects", () => {
+  const facts = factsFromLedger({
+    ledger: fakeLedger([
+      { issueKey: "A-1", target: "big-js", status: "merged", prUrl: "https://x/1", prNumber: 7, sessionId: "s1", usd: 0.001, shiftId: "shift-1" },
+      { issueKey: "A-2", target: "big-js", status: "human", reason: "gate failed", prUrl: "https://x/2", prNumber: 8, shiftId: "shift-1" },
+    ]),
+    mainGates: [{ target: "big-js", status: "OK", sha: "abc", sonarProjectKey: "nightshift-crew_big-js" }],
+    restarts: [],
+    shiftId: "shift-1",
+    date: "2026-01-01",
+  });
+  const html = renderHtml(facts, "");
+  assert.match(html, /class="summary"/);
+  assert.match(html, /href="https:\/\/x\/1"/);
+  assert.match(html, /href="https:\/\/x\/2"/);
+  assert.match(html, /href="https:\/\/sonarcloud\.io\/project\/overview\?id=nightshift-crew_big-js"/);
+  assert.match(html, /<h2>Needs you<\/h2>/);
+  assert.match(html, /<h2>Merged<\/h2>/);
+  assert.match(html, /<h2>Totals<\/h2>/);
+});
+
+test("renderMarkdown escapes pipes and keeps reason cells on one line", () => {
+  const facts = factsFromLedger({
+    ledger: fakeLedger([
+      { issueKey: "A-2", target: "big-js", status: "skipped", reason: "needs x|y\nand more", shiftId: "shift-1" },
+    ]),
+    mainGates: [],
+    restarts: [],
+    shiftId: "shift-1",
+    date: "2026-01-01",
+  });
+  const markdown = renderMarkdown(facts);
+  assert.match(markdown, /needs x\\\|y and more/);
+  assert.ok(!markdown.includes("needs x|y"));
 });

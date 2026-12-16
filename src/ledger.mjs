@@ -19,9 +19,10 @@ export const STATUSES = Object.freeze([
 ]);
 
 export class Ledger {
-  constructor({ path = DEFAULT_LEDGER_PATH, now = () => new Date() } = {}) {
+  constructor({ path = DEFAULT_LEDGER_PATH, now = () => new Date(), shiftId } = {}) {
     this.path = path;
     this.now = now;
+    this.shiftId = shiftId;
   }
 
   /** Append one JSONL line atomically; returns the stored record. */
@@ -40,6 +41,9 @@ export class Ledger {
     }
 
     const entry = { ts: this.now().toISOString(), ...record };
+    if (typeof this.shiftId === "string" && this.shiftId.length > 0) {
+      entry.shiftId = this.shiftId;
+    }
     mkdirSync(dirname(this.path), { recursive: true });
     appendFileSync(this.path, `${JSON.stringify(entry)}\n`);
     return entry;

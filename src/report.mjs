@@ -24,6 +24,45 @@ export function durationMinutes(startedAt, endedAt) {
   return Math.round((end - start) / 60000);
 }
 
+/** Maximum length of a reason cell in a report table. */
+export const REASON_CELL_LIMIT = 200;
+
+/** A reason rendered as one line, cut to the cell limit (used in both report formats). */
+export function oneLineReason(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim().slice(0, REASON_CELL_LIMIT);
+}
+
+/** A one-line reason for a Markdown table cell, with `|` escaped. */
+export function reasonCell(value) {
+  return oneLineReason(value).replace(/\|/g, "\\|");
+}
+
+/** The SonarQube Cloud project overview URL for a project key. */
+export function sonarProjectUrl(projectKey) {
+  const key = String(projectKey ?? "");
+  return key === "" ? "" : `https://sonarcloud.io/project/overview?id=${key}`;
+}
+
+/**
+ * The ledger records that belong to one shift. Records written with a `shiftId`
+ * must match it; legacy records without one fall back to the shift's time window.
+ */
+export function recordsInShift(records, { shiftId, startedAt, endedAt } = {}) {
+  const start = Date.parse(startedAt);
+  const end = Date.parse(endedAt);
+  return (records ?? []).filter((record) => {
+    const recordShift = record?.shiftId;
+    if (typeof recordShift === "string" && recordShift !== "") {
+      return recordShift === shiftId;
+    }
+    const ts = Date.parse(record?.ts);
+    if (!Number.isFinite(ts)) return false;
+    if (Number.isFinite(start) && ts < start) return false;
+    if (Number.isFinite(end) && ts > end) return false;
+    return true;
+  });
+}
+
 const ZONE_ABBREVIATIONS = {
   "Asia/Seoul": "KST",
   "Asia/Tokyo": "JST",
@@ -147,7 +186,13 @@ export function factsFromLedger({
   shiftId,
   date,
 } = {}) {
-  const state = [...ledger.currentState().values()];
+  const records = recordsInShift(ledger.all(), { shiftId, startedAt, endedAt });
+  const stateMap = new Map();
+  for (const record of records) {
+    const previous = stateMap.get(record.issueKey) ?? {};
+    stateMap.set(record.issueKey, { ...previous, ...record });
+  }
+  const state = [...stateMap.values()];
   const merged = state.filter((record) => record.status === "merged");
   const human = state.filter((record) => record.status === "human");
   const failed = state.filter((record) => record.status === "failed");
@@ -170,12 +215,14 @@ export function factsFromLedger({
       target: record.target,
       rule: record.rule,
       reason: record.reason,
+      prNumber: record.prNumber,
       prUrl: record.prUrl,
     })),
     merged: merged.map((record) => ({
       issueKey: record.issueKey,
       target: record.target,
       rule: record.rule,
+      prNumber: record.prNumber,
       prUrl: record.prUrl,
       sessionId: record.sessionId,
       costUsd: record.usd,
@@ -206,7 +253,7 @@ export function factsFromLedger({
       human: human.length,
       failed: failed.length,
       crewErrors: crewErrors.length,
-      costUsd: sumTirionUsd(ledger.all()),
+      costUsd: sumTirionUsd(records),
       startedAt,
       endedAt,
       durationMinutes: durationMinutes(startedAt, endedAt),
@@ -242,7 +289,7 @@ export function renderMarkdown(facts, narrative = "") {
           `\`${item.issueKey}\``,
           item.target ?? "",
           item.rule ?? "",
-          item.reason ?? "",
+          reasonCell(item.reason),
           item.prUrl ?? "",
         ]),
       ),
@@ -275,7 +322,7 @@ export function renderMarkdown(facts, narrative = "") {
     lines.push(
       table(
         ["Item", "Target", "Reason"],
-        facts.failures.map((item) => [`\`${item.issueKey}\``, item.target ?? "", item.reason ?? ""]),
+        facts.failures.map((item) => [`\`${item.issueKey}\``, item.target ?? "", reasonCell(item.reason)]),
       ),
     );
   }
@@ -290,7 +337,7 @@ export function renderMarkdown(facts, narrative = "") {
         facts.crewErrors.map((item) => [
           `\`${item.issueKey}\``,
           item.target ?? "",
-          item.reason ?? "",
+          reasonCell(item.reason),
           item.attempts ?? "",
         ]),
       ),
@@ -308,7 +355,7 @@ export function renderMarkdown(facts, narrative = "") {
           `\`${item.issueKey}\``,
           item.target ?? "",
           item.rule ?? "",
-          item.reason ?? "",
+          reasonCell(item.reason),
         ]),
       ),
     );
@@ -365,10 +412,25 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+class RawHtml {
+  constructor(value) {
+    this.value = String(value ?? "");
+  }
+}
+
+function rawHtml(value) {
+  return new RawHtml(value);
+}
+
 function htmlTable(headers, rows) {
   const head = `<tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
   const body = rows
-    .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)
+    .map(
+      (row) =>
+        `<tr>${row
+          .map((cell) => `<td>${cell instanceof RawHtml ? cell.value : escapeHtml(cell)}</td>`)
+          .join("")}</tr>`,
+    )
     .join("");
   return `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
 }
@@ -377,52 +439,98 @@ function section(title, content) {
   return `<section><h2>${escapeHtml(title)}</h2>${content}</section>`;
 }
 
+function htmlLink(href, text) {
+  const url = String(href ?? "");
+  if (url === "") return escapeHtml(text ?? "");
+  return rawHtml(`<a href="${escapeHtml(url)}">${escapeHtml(text ?? url)}</a>`);
+}
+
+function summaryBar(facts) {
+  const totals = facts.totals ?? {};
+  const items = [
+    ["Merged", totals.merged],
+    ["Needs you", totals.human],
+    ["Skipped", totals.skipped],
+    ["Failed", totals.failed],
+    ["Crew errors", totals.crewErrors],
+    ["Cost", typeof totals.costUsd === "number" ? `$${totals.costUsd.toFixed(6)}` : "$0"],
+    ["Duration", `${totals.durationMinutes ?? 0} min`],
+  ];
+  return `<div class="summary">${items
+    .map(
+      ([label, value]) =>
+        `<span class="summary-item"><span class="summary-label">${escapeHtml(label)}</span> <b>${escapeHtml(String(value ?? ""))}</b></span>`,
+    )
+    .join("")}</div>`;
+}
+
 /** A one-page HTML morning report with inline CSS and no external assets. */
 export function renderHtml(facts, narrative = "") {
-  const rows = (list, columns) =>
-    list.length === 0
-      ? "<p>None.</p>"
-      : htmlTable(columns, list.map((item) => columns.map((column) => column(item))));
+  const none = "<p>None.</p>";
+  const prCell = (item) =>
+    item.prUrl ? htmlLink(item.prUrl, item.prNumber != null ? `#${item.prNumber}` : item.prUrl) : "";
 
-  const mergedRows = rows(facts.merged, [
-    (item) => item.issueKey,
-    (item) => item.target,
-    (item) => item.rule,
-    (item) => item.prUrl,
-    (item) => item.sessionId,
-    (item) => (typeof item.costUsd === "number" ? item.costUsd.toFixed(6) : ""),
-  ]);
-  const needsYouRows = rows(facts.needsYou, [
-    (item) => item.issueKey,
-    (item) => item.target,
-    (item) => item.rule,
-    (item) => item.reason,
-    (item) => item.prUrl,
-  ]);
-  const failureRows = rows(facts.failures, [
-    (item) => item.issueKey,
-    (item) => item.target,
-    (item) => item.reason,
-  ]);
-  const crewErrorRows = rows(facts.crewErrors ?? [], [
-    (item) => item.issueKey,
-    (item) => item.target,
-    (item) => item.reason,
-    (item) => item.attempts,
-  ]);
-  const skipRows = rows(facts.skips, [
-    (item) => item.issueKey,
-    (item) => item.target,
-    (item) => item.rule,
-    (item) => item.reason,
-  ]);
-  const restartRows = rows(facts.restarts, [
-    (item) => item.itemId,
-    (item) => item.step,
-  ]);
+  const mergedRows = facts.merged.length === 0
+    ? none
+    : htmlTable(
+        ["Item", "Target", "Rule", "PR", "Tirion session", "Cost (USD)"],
+        facts.merged.map((item) => [
+          item.issueKey,
+          item.target,
+          item.rule,
+          prCell(item),
+          item.sessionId,
+          typeof item.costUsd === "number" ? item.costUsd.toFixed(6) : "",
+        ]),
+      );
+  const needsYouRows = facts.needsYou.length === 0
+    ? none
+    : htmlTable(
+        ["Item", "Target", "Rule", "Reason", "PR"],
+        facts.needsYou.map((item) => [
+          item.issueKey,
+          item.target,
+          item.rule,
+          oneLineReason(item.reason),
+          prCell(item),
+        ]),
+      );
+  const failureRows = facts.failures.length === 0
+    ? none
+    : htmlTable(
+        ["Item", "Target", "Reason"],
+        facts.failures.map((item) => [item.issueKey, item.target, oneLineReason(item.reason)]),
+      );
+  const crewErrorRows = (facts.crewErrors ?? []).length === 0
+    ? none
+    : htmlTable(
+        ["Item", "Target", "Reason", "Attempts"],
+        facts.crewErrors.map((item) => [
+          item.issueKey,
+          item.target,
+          oneLineReason(item.reason),
+          item.attempts,
+        ]),
+      );
+  const skipRows = facts.skips.length === 0
+    ? none
+    : htmlTable(
+        ["Item", "Target", "Rule", "Reason"],
+        facts.skips.map((item) => [item.issueKey, item.target, item.rule, oneLineReason(item.reason)]),
+      );
+  const restartRows = facts.restarts.length === 0
+    ? none
+    : htmlTable(
+        ["Item", "Step"],
+        facts.restarts.map((restart) => [restart.itemId, restart.step]),
+      );
   const gateRows = htmlTable(
     ["Target", "Gate", "HEAD SHA"],
-    facts.mainGates.map((gate) => [gate.target, gate.status, gate.sha]),
+    facts.mainGates.map((gate) => [
+      htmlLink(sonarProjectUrl(gate.sonarProjectKey ?? gate.projectKey), gate.target),
+      gate.status,
+      gate.sha,
+    ]),
   );
   const totals = facts.totals;
   const totalRows = htmlTable(
@@ -457,13 +565,19 @@ export function renderHtml(facts, narrative = "") {
   th { background: #eee; }
   @media (prefers-color-scheme: dark) { th { background: #333; } }
   .verdict { font-size: 1.2rem; font-weight: 600; }
+  .summary { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.5rem 0.75rem; margin: 0.75rem 0; background: #f2f2f2; border-radius: 6px; font-size: 0.9rem; }
+  @media (prefers-color-scheme: dark) { .summary { background: #222; } }
+  .summary-item { white-space: nowrap; }
+  .summary-label { opacity: 0.75; margin-right: 0.25rem; }
+  .narrative { white-space: pre-wrap; margin: 0.75rem 0; }
   p { margin: 0.25rem 0; }
 </style>
 </head>
 <body>
 <h1>Morning report ${escapeHtml(facts.date ?? "")}</h1>
 <p class="verdict">Verdict: ${escapeHtml(facts.verdict)}</p>
-${narrative ? `<p>${escapeHtml(narrative)}</p>` : ""}
+${summaryBar(facts)}
+${narrative ? `<div class="narrative">${escapeHtml(narrative)}</div>` : ""}
 ${section("Needs you", needsYouRows)}
 ${section("Merged", mergedRows)}
 ${section("Failures", failureRows)}

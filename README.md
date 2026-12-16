@@ -33,6 +33,10 @@ npm run shift -- --minutes 390
 
 `npm run shift` accepts `--minutes <n>`, `--max-items <n>`, `--targets a,b` and `--shift-id <id>`. A restart continues the same shift (same id, log files and checkpoints) from `state/shift.json`.
 
+## Pacing
+
+After an item that ran Tirion, the crew waits `shift.minMinutesBetweenFixes` minutes (default 6) before it starts the next Tirion item, logging `pacing: next fix at HH:MM`; items that end in SKIP or HUMAN at triage do not wait. The reason: a real team wants a readable trickle of small pull requests overnight, and SonarQube's analysis of `main` after each merge must settle before the next pull request is compared with it.
+
 ## Pull-the-plug drill
 
 Every step is checkpointed to `state/runs/<itemId>.json`. Kill the process at any moment and run it again: finished items are skipped and an interrupted item resumes from its last saved step.

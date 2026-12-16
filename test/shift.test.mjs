@@ -5,11 +5,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   CREW_REPO,
+  DEFAULT_MINUTES_BETWEEN_FIXES,
   attachMcpConfigPath,
   baselinesPath,
   createShiftId,
   continueShift,
   ensureBaselines,
+  formatClock,
   loadBaselines,
   mainGateStatuses,
   makeReporter,
@@ -54,6 +56,11 @@ test("parseShiftArgs reads the flags", () => {
 
 test("createShiftId is stable for a clock", () => {
   assert.equal(createShiftId(new Date("2026-01-02T03:04:05.000Z")), "shift-20260102-030405");
+});
+
+test("formatClock renders the local HH:MM", () => {
+  assert.equal(formatClock(new Date(2026, 0, 1, 7, 5)), "07:05");
+  assert.equal(DEFAULT_MINUTES_BETWEEN_FIXES, 6);
 });
 
 test("continueShift resumes an existing state or starts a new one", () => {
@@ -165,7 +172,7 @@ test("mainGateStatuses reads the gate and the HEAD SHA per target", async () => 
   const run = async (cmd, args) =>
     args[0] === "rev-parse" ? { code: 0, stdout: "abc123\n", stderr: "" } : { code: 0, stdout: "", stderr: "" };
   const gates = await mainGateStatuses([target], sonar, { run });
-  assert.deepEqual(gates, [{ target: "big-js", status: "OK", sha: "abc123" }]);
+  assert.deepEqual(gates, [{ target: "big-js", status: "OK", sha: "abc123", sonarProjectKey: "nightshift-crew_big-js" }]);
 });
 
 test("baseline state round-trips through the state file", () => {
@@ -395,6 +402,139 @@ test("runShift counts every started item toward maxItems, even crew errors", asy
 
     assert.deepEqual(started, ["big-js:A-1", "big-js:A-2"]);
     assert.equal(built, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("runShift waits between Tirion items and logs the pacing time", async () => {
+  const dir = tmp();
+  try {
+    const ledger = { currentState: () => new Map(), all: () => [], append() {} };
+    const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+    const sonar = { async qualityGate() { return { projectStatus: { status: "OK" } }; } };
+    const budget = { canSpend: () => true, addModelCall() {} };
+    const items = ["big-js:A-1", "big-js:A-2"].map((id, index) => ({
+      id,
+      lane: "issue",
+      target: "big-js",
+      issueKey: `A-${index + 1}`,
+      rule: "javascript:S7767",
+      ruleName: "",
+      message: "",
+      file: "big.js",
+      line: 1,
+      excerpt: "",
+      uncoveredLines: [],
+    }));
+    let built = 0;
+    const buildItemsFn = async () => {
+      built += 1;
+      return built <= items.length ? [items[built - 1]] : [];
+    };
+    let time = Date.parse("2026-01-01T00:00:00Z");
+    const now = () => time;
+    const slept = [];
+    const sleep = async (ms) => { slept.push(ms); time += ms; };
+    const app = {
+      async runWorkflow() { return { output: { result: { ranTirion: true } } }; },
+      async resumeWorkflow() { return { status: "success" }; },
+    };
+
+    await runShift({
+      config: { shift: { mcpConfigPath: "mcp.json", tirionTimeoutSeconds: 60, diffCaps: {} } },
+      targets: [target],
+      ledger,
+      logger,
+      sonar,
+      budget,
+      app,
+      workflow: {},
+      reporter: async () => "narrative",
+      runsDir: join(dir, "state", "runs"),
+      reportDir: join(dir, "runs"),
+      stateDir: join(dir, "state"),
+      shiftId: "shift-1",
+      startedAt: "2026-01-01T00:00:00Z",
+      minutes: null,
+      maxItems: 2,
+      patrolIntervalMinutes: 1,
+      minMinutesBetweenFixes: 6,
+      repo: CREW_REPO,
+      run: async () => ({ code: 0, stdout: "", stderr: "" }),
+      sleep,
+      now,
+      buildItemsFn,
+      publish: async () => ({ created: true, url: "https://x/1" }),
+    });
+
+    assert.equal(built, 2);
+    assert.deepEqual(slept, [360000, 360000]);
+    assert.equal(logger.logs.filter((log) => /^pacing: next fix at /.test(log.event)).length, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("runShift does not pace an item that ends in SKIP at triage", async () => {
+  const dir = tmp();
+  try {
+    const ledger = { currentState: () => new Map(), all: () => [], append() {} };
+    const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+    const sonar = { async qualityGate() { return { projectStatus: { status: "OK" } }; } };
+    const budget = { canSpend: () => true, addModelCall() {} };
+    const item = {
+      id: "big-js:A-1",
+      lane: "issue",
+      target: "big-js",
+      issueKey: "A-1",
+      rule: "javascript:S7767",
+      ruleName: "",
+      message: "",
+      file: "big.js",
+      line: 1,
+      excerpt: "",
+      uncoveredLines: [],
+    };
+    let built = 0;
+    const buildItemsFn = async () => {
+      built += 1;
+      return built === 1 ? [item] : [];
+    };
+    const slept = [];
+    const sleep = async (ms) => { slept.push(ms); };
+    const app = {
+      async runWorkflow() { return { output: { result: { decision: "SKIP" } } }; },
+      async resumeWorkflow() { return { status: "success" }; },
+    };
+
+    await runShift({
+      config: { shift: { mcpConfigPath: "mcp.json", tirionTimeoutSeconds: 60, diffCaps: {} } },
+      targets: [target],
+      ledger,
+      logger,
+      sonar,
+      budget,
+      app,
+      workflow: {},
+      reporter: async () => "narrative",
+      runsDir: join(dir, "state", "runs"),
+      reportDir: join(dir, "runs"),
+      stateDir: join(dir, "state"),
+      shiftId: "shift-1",
+      startedAt: "2026-01-01T00:00:00Z",
+      maxItems: 1,
+      patrolIntervalMinutes: 1,
+      minMinutesBetweenFixes: 6,
+      repo: CREW_REPO,
+      run: async () => ({ code: 0, stdout: "", stderr: "" }),
+      sleep,
+      buildItemsFn,
+      publish: async () => ({ created: true, url: "https://x/1" }),
+    });
+
+    assert.deepEqual(slept, []);
+    assert.equal(logger.logs.filter((log) => /^pacing: next fix at /.test(log.event)).length, 0);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

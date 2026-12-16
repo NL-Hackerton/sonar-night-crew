@@ -128,4 +128,6 @@ test("the instructions name the required contract", () => {
   assert.match(noteInstructions(), /two-sentence/);
   assert.match(reporterInstructions(), /quality gate/);
   assert.match(reporterInstructions(), /failures plainly/);
+  assert.match(reporterInstructions(), /do not repeat it/i);
+  assert.ok(!/one-line verdict/.test(reporterInstructions()));
 });

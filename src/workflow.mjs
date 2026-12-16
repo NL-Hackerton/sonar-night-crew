@@ -144,6 +144,12 @@ export function isCrewErrorResult(result) {
   return value?.decision === CREW_ERROR_DECISION || value?.crewError === true;
 }
 
+/** True when the finished workflow ran Tirion for this item (fix or rework). */
+export function ranTirion(result) {
+  const value = result?.output?.result ?? result?.output;
+  return value?.ranTirion === true;
+}
+
 /** The instruction text for the fix step (coverage or issue lane). */
 export function fixPrompt(input, previous) {
   const { item, target } = input;
@@ -302,6 +308,7 @@ export async function fixImpl({ input, previous }, deps = {}) {
         ...previous,
         ...recorded,
         reason: `tirion error: ${recorded.reason}`,
+        ranTirion: true,
       };
     }
     ledger?.append({
@@ -324,6 +331,7 @@ export async function fixImpl({ input, previous }, deps = {}) {
         branch,
         ...recordCrewError({ item, ledger, logger, role: "Fixer", error }),
         reason,
+        ranTirion: true,
       };
     }
     logger?.log("Fixer", `tirion fixed ${item.id} session ${tirionResult.sessionId ?? "unknown"} $${tirionResult.usd ?? 0}`);
@@ -334,13 +342,14 @@ export async function fixImpl({ input, previous }, deps = {}) {
   if (tirionResult && !committed.committed) {
     ledger?.append({ issueKey: item.issueKey, target: item.target, status: "skipped", reason: "no change" });
     logger?.log("Fixer", `tirion made no change for ${item.id}; skipping`);
-    return { ...previous, branch, decision: "SKIP", reason: "no change", committed: committed.committed, message };
+    return { ...previous, branch, decision: "SKIP", reason: "no change", committed: committed.committed, message, ranTirion: true };
   }
   return {
     ...previous,
     branch,
     committed: committed.committed,
     message,
+    ...(tirionResult ? { ranTirion: true } : {}),
     tirion: tirionResult
       ? { sessionId: tirionResult.sessionId, usd: tirionResult.usd }
       : previous.tirion,
@@ -513,6 +522,7 @@ export async function reworkImpl({ input, previous }, deps = {}) {
       ...previous,
       ...recorded,
       reason: `rework tirion error: ${recorded.reason}`,
+      ranTirion: true,
     };
   }
   if (reworkResult.exitCode !== 0) {
@@ -526,6 +536,7 @@ export async function reworkImpl({ input, previous }, deps = {}) {
       ...previous,
       ...recordCrewError({ item, ledger, logger, role: "Reworker", error }),
       reason,
+      ranTirion: true,
     };
   }
   ledger?.append({
@@ -538,7 +549,7 @@ export async function reworkImpl({ input, previous }, deps = {}) {
   await commitAll(target, `nightshift: rework ${item.issueKey} ${item.rule || "coverage"}`, { run });
 
   const reVerified = await verifyImpl({ input, previous: { ...previous } }, deps);
-  return { ...reVerified, reworked: true };
+  return { ...reVerified, reworked: true, ranTirion: true };
 }
 
 /** Merge only when everything is green; otherwise mark the PR a draft and stop. */

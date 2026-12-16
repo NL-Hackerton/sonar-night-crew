@@ -39,6 +39,7 @@ import {
   configureToolJournal,
   createApp,
   gateStatus,
+  ranTirion,
   runOrResume,
 } from "./workflow.mjs";
 
@@ -48,6 +49,7 @@ export const DEFAULT_MCP_CONFIG_PATH = resolve(DEFAULT_STATE_DIR, "mcp-config.js
 export const CREW_REPO = "NL-Hackerton/sonar-night-crew";
 export const DEFAULT_PATROL_INTERVAL_MINUTES = 30;
 export const DEFAULT_REPORT_DIR = resolve(ROOT, "runs");
+export const DEFAULT_MINUTES_BETWEEN_FIXES = 6;
 
 /** Parse the `npm run shift -- ...` arguments. */
 export function parseShiftArgs(argv) {
@@ -292,9 +294,16 @@ export async function mainGateStatuses(targets, sonar, deps = {}) {
     } catch {
       sha = "";
     }
-    results.push({ target: target.name, status: gateStatus(gate) ?? "unknown", sha });
+    results.push({ target: target.name, status: gateStatus(gate) ?? "unknown", sha, sonarProjectKey: target.sonarProjectKey });
   }
   return results;
+}
+
+/** The `HH:MM` clock for a pacing log line (local time). */
+export function formatClock(date = new Date()) {
+  const hh = String(date.getHours()).padStart(2, "0");
+  const mm = String(date.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
 }
 
 /**
@@ -323,6 +332,7 @@ export async function runShift(deps) {
     minutes,
     maxItems,
     patrolIntervalMinutes = DEFAULT_PATROL_INTERVAL_MINUTES,
+    minMinutesBetweenFixes = DEFAULT_MINUTES_BETWEEN_FIXES,
     repo = CREW_REPO,
     run: runDep = procRun,
     buildItemsFn = buildItems,
@@ -355,8 +365,15 @@ export async function runShift(deps) {
     processed += 1;
     const target = targetByName(targets, item.target);
     const input = buildWorkflowInput({ item, target, shift: config.shift });
-    await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
+    const result = await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
     budget.addModelCall(2);
+
+    if (ranTirion(result)) {
+      const waitMs = minMinutesBetweenFixes * 60000;
+      const nextFixAt = new Date(new Date(now()).getTime() + waitMs);
+      logger.log("Shift", `pacing: next fix at ${formatClock(nextFixAt)}`);
+      await sleep(waitMs);
+    }
   }
 
   const endedAt = new Date(now()).toISOString();
@@ -402,7 +419,7 @@ export async function main(argv = process.argv.slice(2)) {
   const logger = new ShiftLogger({ shiftId });
   logger.log("Shift", resumed.resumed ? "shift resumed" : "shift started", { shiftId });
 
-  const ledger = new Ledger();
+  const ledger = new Ledger({ shiftId });
   const sonar = new SonarClient({ token: process.env.SONAR_TOKEN });
   const budget = new Budget({ budgetUSD: config.shift.budgetUSD, ledger });
 
@@ -440,6 +457,7 @@ export async function main(argv = process.argv.slice(2)) {
     minutes: args.minutes ?? config.shift.shiftLengthMinutes,
     maxItems: args.maxItems,
     patrolIntervalMinutes: config.shift.patrolIntervalMinutes,
+    minMinutesBetweenFixes: config.shift.minMinutesBetweenFixes ?? DEFAULT_MINUTES_BETWEEN_FIXES,
   });
 }
 

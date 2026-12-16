@@ -40,6 +40,22 @@ test("append writes one JSONL line and validates fields", () => {
   }
 });
 
+test("append stamps the shiftId on every record when configured", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-ledger-"));
+  const ledger = new Ledger({
+    path: join(dir, "ledger.jsonl"),
+    now: () => new Date("2026-01-01T00:00:00.000Z"),
+    shiftId: "shift-1",
+  });
+  try {
+    const record = ledger.append({ issueKey: "A-1", target: "big-js", status: "queued" });
+    assert.equal(record.shiftId, "shift-1");
+    assert.equal(JSON.parse(readFileSync(join(dir, "ledger.jsonl"), "utf8")).shiftId, "shift-1");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("currentState merges the latest record per issueKey", () => {
   const { dir, ledger } = makeLedger();
   try {

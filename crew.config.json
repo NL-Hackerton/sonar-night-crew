@@ -77,6 +77,7 @@
     "tirionModel": "deepseek-v4-flash",
     "budgetUSD": 3,
     "coverageItemsPerTarget": 3,
+    "minMinutesBetweenFixes": 6,
     "diffCaps": {
       "issue": 40,
       "coverage": 150,

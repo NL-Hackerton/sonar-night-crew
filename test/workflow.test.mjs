@@ -29,6 +29,7 @@ import {
   nextCrewErrorAttempt,
   prepareImpl,
   prBody,
+  ranTirion,
   recordCrewError,
   reworkFailure,
   reworkImpl,
@@ -175,6 +176,13 @@ test("isCrewErrorResult detects a crew error in the final workflow output", () =
   assert.equal(isCrewErrorResult({ output: { result: { crewError: true } } }), true);
   assert.equal(isCrewErrorResult({ output: { result: { decision: "FIX" } } }), false);
   assert.equal(isCrewErrorResult(null), false);
+});
+
+test("ranTirion reads the fix/rework flag from the workflow output", () => {
+  assert.equal(ranTirion({ output: { result: { ranTirion: true } } }), true);
+  assert.equal(ranTirion({ output: { result: { ranTirion: false } } }), false);
+  assert.equal(ranTirion({ output: { result: {} } }), false);
+  assert.equal(ranTirion(null), false);
 });
 
 test("triagePrompt and fixPrompt include the lane-appropriate details", () => {
@@ -367,6 +375,7 @@ test("fixImpl passes non-FIX through and stops on budget", async () => {
   );
   assert.equal(result.decision, "BUDGET");
   assert.equal(ledger.records[0].status, "failed");
+  assert.equal(result.ranTirion, undefined);
 });
 
 test("fixImpl reuses an already-committed fix and commits the message", async () => {
@@ -384,6 +393,7 @@ test("fixImpl reuses an already-committed fix and commits the message", async ()
   );
   assert.equal(result.committed, true);
   assert.ok(calls.some((c) => c.startsWith("commit -m nightshift: A-1 javascript:S7767")));
+  assert.equal(result.ranTirion, undefined);
 });
 
 test("fixImpl resets, runs Tirion and records its session and cost", async () => {
@@ -402,6 +412,7 @@ test("fixImpl resets, runs Tirion and records its session and cost", async () =>
   );
   assert.equal(result.committed, true);
   assert.equal(result.tirion.sessionId, "sess-1");
+  assert.equal(result.ranTirion, true);
   assert.equal(tirionArgs.args.cwd, "/tmp/target");
   assert.equal(tirionArgs.deps.mcpConfigPath, "mcp.json");
   assert.equal(ledger.records[0].status, "fixing");
@@ -417,6 +428,7 @@ test("fixImpl records a crew error when Tirion throws", async () => {
   );
   assert.equal(result.decision, "CREW_ERROR");
   assert.equal(result.crewError, true);
+  assert.equal(result.ranTirion, true);
   assert.equal(ledger.records[0].status, "crew_error");
   assert.equal(ledger.records[0].reason, "boom");
   assert.equal(ledger.records[0].crewErrorAttempts, 1);
@@ -433,6 +445,7 @@ test("fixImpl records a crew error when Tirion exits non-zero", async () => {
   );
   assert.equal(result.decision, "CREW_ERROR");
   assert.equal(result.crewError, true);
+  assert.equal(result.ranTirion, true);
   assert.equal(ledger.records[0].status, "fixing");
   assert.equal(ledger.records[1].status, "crew_error");
   assert.match(ledger.records[1].reason, /tirion failed exit 1: missing DEEPSEEK_API_KEY/);
@@ -450,6 +463,7 @@ test("fixImpl skips with reason no change when Tirion exits clean but changes no
   );
   assert.equal(result.decision, "SKIP");
   assert.equal(result.reason, "no change");
+  assert.equal(result.ranTirion, true);
   assert.equal(result.committed, false);
   assert.equal(ledger.records.at(-1).status, "skipped");
   assert.equal(ledger.records.at(-1).reason, "no change");
@@ -584,6 +598,7 @@ test("reworkImpl passes through a clean verify and reworks a failed one once", a
   );
   assert.equal(result.reworked, true);
   assert.equal(result.tests, "pass");
+  assert.equal(result.ranTirion, true);
   assert.ok(ledger.records.some((r) => r.status === "reworking"));
 });
 
@@ -597,6 +612,7 @@ test("reworkImpl records a crew error when the rework Tirion exits non-zero", as
     { ledger, run, tirion },
   );
   assert.equal(result.decision, "CREW_ERROR");
+  assert.equal(result.ranTirion, true);
   assert.match(ledger.records.at(-1).reason, /rework tirion failed exit 1: boom/);
 });
 
