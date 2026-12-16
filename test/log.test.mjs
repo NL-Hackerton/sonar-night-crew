@@ -3,18 +3,36 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ShiftLogger, redact } from "../src/log.mjs";
+import { ShiftLogger, collectSecretValues, redact } from "../src/log.mjs";
 
-test("redact hides known token shapes", () => {
-  const hex = "a".repeat(40);
-  const input = `ghp_abc123 sk-proj-xyz gsk_qwerty glpat-deadbeef ${hex}`;
-  const out = redact(input);
+test("redact hides known token prefixes but keeps non-secret hex SHAs", () => {
+  const sha = "a".repeat(40);
+  const input = `ghp_abc123 sk-proj-xyz gsk_qwerty gho_tok glpat-deadbeef ${sha}`;
+  const out = redact(input, []);
   assert.ok(!out.includes("ghp_abc123"));
   assert.ok(!out.includes("sk-proj-xyz"));
   assert.ok(!out.includes("gsk_qwerty"));
+  assert.ok(!out.includes("gho_tok"));
   assert.ok(!out.includes("glpat-deadbeef"));
-  assert.ok(!out.includes(hex));
+  assert.ok(out.includes(sha));
   assert.equal((out.match(/\[REDACTED\]/g) || []).length, 5);
+});
+
+test("redact replaces exactly the collected secret values", () => {
+  const secret = "sonar-secret-value";
+  const sha = "b".repeat(40);
+  const out = redact(`token=${secret} sha=${sha}`, [secret]);
+  assert.ok(!out.includes(secret));
+  assert.ok(out.includes(sha));
+  assert.match(out, /token=\[REDACTED\]/);
+});
+
+test("collectSecretValues reads only the named non-empty secret variables", () => {
+  assert.deepEqual(collectSecretValues({}), []);
+  assert.deepEqual(
+    collectSecretValues({ SONAR_TOKEN: "tok", GH_TOKEN: "", GITHUB_TOKEN: "gh", EXTRA: "x" }),
+    ["tok", "gh"],
+  );
 });
 
 test("logger writes text line, jsonl record and echoes stdout", () => {
@@ -50,21 +68,25 @@ test("logger writes text line, jsonl record and echoes stdout", () => {
   }
 });
 
-test("logger redacts tokens in text and nested jsonl data", () => {
+test("logger redacts the exact env secret values and keeps commit SHAs visible", () => {
   const dir = mkdtempSync(join(tmpdir(), "crew-log-"));
+  const secret = "sonar-secret-value";
+  const sha = "c".repeat(40);
   const logger = new ShiftLogger({
     runsDir: dir,
     shiftId: "s",
     now: () => new Date("2026-01-01T00:00:00.000Z"),
     stdout: { write() {} },
+    env: { SONAR_TOKEN: secret },
   });
   try {
-    const token = "a".repeat(40);
-    logger.log("Fixer", `set token ${token}`, { secret: { token } });
+    logger.log("Fixer", `set token ${secret} sha ${sha}`, { secret: { secret }, sha });
     const text = readFileSync(join(dir, "s.log"), "utf8");
     const jsonl = readFileSync(join(dir, "s.jsonl"), "utf8");
-    assert.ok(!text.includes(token));
-    assert.ok(!jsonl.includes(token));
+    assert.ok(!text.includes(secret));
+    assert.ok(!jsonl.includes(secret));
+    assert.ok(text.includes(sha));
+    assert.ok(jsonl.includes(sha));
     assert.ok(text.includes("[REDACTED]"));
     assert.ok(jsonl.includes("[REDACTED]"));
   } finally {

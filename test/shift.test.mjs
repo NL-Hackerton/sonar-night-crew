@@ -326,3 +326,72 @@ test("runShift processes one item, patrols, then writes and publishes the report
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("runShift counts every started item toward maxItems, even crew errors", async () => {
+  const dir = tmp();
+  try {
+    const ledger = { currentState: () => new Map(), all: () => [], append() {} };
+    const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+    const sonar = { async qualityGate() { return { projectStatus: { status: "OK" } }; } };
+    const budget = { canSpend: () => true, addModelCall() {} };
+    const started = [];
+    const app = {
+      async runWorkflow(workflow, input) {
+        started.push(input.item.id);
+        return { output: { result: { decision: "CREW_ERROR" } } };
+      },
+      async resumeWorkflow() { return { status: "success" }; },
+    };
+    const items = ["big-js:A-1", "big-js:A-2", "big-js:A-3"].map((id, index) => ({
+      id,
+      lane: "issue",
+      target: "big-js",
+      issueKey: `A-${index + 1}`,
+      rule: "javascript:S7767",
+      ruleName: "",
+      message: "",
+      file: "big.js",
+      line: 1,
+      excerpt: "",
+      uncoveredLines: [],
+    }));
+    let built = 0;
+    const buildItemsFn = async () => {
+      built += 1;
+      return built <= items.length ? [items[built - 1]] : [];
+    };
+    let time = Date.parse("2026-01-01T00:00:00Z");
+    const now = () => time;
+    const sleep = async (ms) => { time += ms; };
+
+    await runShift({
+      config: { shift: { mcpConfigPath: "mcp.json", tirionTimeoutSeconds: 60, diffCaps: {} } },
+      targets: [target],
+      ledger,
+      logger,
+      sonar,
+      budget,
+      app,
+      workflow: {},
+      reporter: async () => "narrative",
+      runsDir: join(dir, "runs"),
+      stateDir: join(dir, "state"),
+      shiftId: "shift-1",
+      startedAt: "2026-01-01T00:00:00Z",
+      minutes: null,
+      maxItems: 2,
+      patrolIntervalMinutes: 1,
+      repo: CREW_REPO,
+      run: async () => ({ code: 0, stdout: "", stderr: "" }),
+      sleep,
+      now,
+      buildItemsFn,
+      publish: async () => ({ created: true, url: "https://x/1" }),
+    });
+
+    assert.deepEqual(started, ["big-js:A-1", "big-js:A-2"]);
+    assert.equal(built, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

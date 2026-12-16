@@ -1,3 +1,4 @@
+import { resolveTargetCloneDir } from "./config.mjs";
 import { SonarClient } from "./sonar.mjs";
 
 /**
@@ -8,7 +9,7 @@ import { SonarClient } from "./sonar.mjs";
 export const SELF_REPAIR_TARGET = Object.freeze({
   name: "crew",
   repo: "NL-Hackerton/sonar-night-crew",
-  cloneDir: "state/targets/crew",
+  cloneDir: resolveTargetCloneDir("state/targets/crew"),
   sonarProjectKey: "nightshift-crew_sonar-night-crew",
   sources: "src,scripts",
   tests: "test",

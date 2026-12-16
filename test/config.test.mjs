@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { validateConfig, loadConfig, DEFAULT_TOOL_DIRS } from "../src/config.mjs";
 
 function validConfig() {
@@ -76,6 +76,19 @@ test("loadConfig reads and validates a file", () => {
     const config = loadConfig(file);
     assert.equal(config.targets.length, 1);
     assert.equal(config.shift.budgetUSD, 3);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("loadConfig resolves every target cloneDir to an absolute path", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-config-"));
+  const file = join(dir, "crew.config.json");
+  writeFileSync(file, JSON.stringify(validConfig()));
+  try {
+    const config = loadConfig(file);
+    assert.ok(isAbsolute(config.targets[0].cloneDir));
+    assert.match(config.targets[0].cloneDir, /state[/\\]targets[/\\]big-js$/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

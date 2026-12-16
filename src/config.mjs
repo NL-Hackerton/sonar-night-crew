@@ -118,6 +118,22 @@ export function validateConfig(config) {
   return { ok: errors.length === 0, errors, config: errors.length === 0 ? config : null };
 }
 
+/** Resolve one target clone directory to an absolute path under the crew repository root. */
+export function resolveTargetCloneDir(cloneDir) {
+  return resolve(ROOT, cloneDir);
+}
+
+/** Return a copy of the config with every target's cloneDir resolved to an absolute path. */
+export function resolveTargetPaths(config) {
+  return {
+    ...config,
+    targets: (config.targets ?? []).map((target) => ({
+      ...target,
+      cloneDir: resolveTargetCloneDir(target.cloneDir),
+    })),
+  };
+}
+
 /** Read, parse and validate a crew.config.json file, returning it or throwing. */
 export function loadConfig(path = DEFAULT_CONFIG_PATH) {
   let text;
@@ -138,5 +154,5 @@ export function loadConfig(path = DEFAULT_CONFIG_PATH) {
   if (!result.ok) {
     throw new Error(`Invalid config ${path}: ${result.errors.join("; ")}`);
   }
-  return { ...result.config, toolDirs: result.config.toolDirs ?? DEFAULT_TOOL_DIRS };
+  return resolveTargetPaths({ ...result.config, toolDirs: result.config.toolDirs ?? DEFAULT_TOOL_DIRS });
 }

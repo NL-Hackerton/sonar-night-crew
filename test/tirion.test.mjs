@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { resolve } from "node:path";
 import {
   DEFAULT_TIRION_MODEL,
   DEFAULT_TIRION_STORE_PATH,
@@ -194,6 +195,27 @@ test("runTirion validates inputs before running anything", async () => {
   await assert.rejects(() => runTirion({ ...base, task: "" }, { mcpConfigPath: "m.json" }), /task/);
   await assert.rejects(() => runTirion({ ...base, timeoutSec: 0 }, { mcpConfigPath: "m.json" }), /timeoutSec/);
   await assert.rejects(() => runTirion(base, {}), /mcpConfigPath/);
+});
+
+test("runTirion resolves the worker cwd to the same absolute path as the sandbox root", async () => {
+  let started;
+  const supervisor = {
+    disposed: () => false,
+    async start(input) {
+      started = input;
+      return { id: "omega-session-1" };
+    },
+    async wait() {
+      return { id: "omega-session-1", result: { exitCode: 0, stdout: RESULT_JSON, stderr: "" } };
+    },
+    dispose() {},
+  };
+  await runTirion(
+    { cwd: "state/targets/big-js", task: "fix it", timeoutSec: 60 },
+    { mcpConfigPath: "mcp.json", supervisor },
+  );
+  assert.equal(started.cwd, resolve("state/targets/big-js"));
+  assert.equal(started.sandbox.root, started.cwd);
 });
 
 test("runTirion defaults the session store path to the crew state file", () => {

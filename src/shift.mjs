@@ -37,7 +37,6 @@ import {
   configureToolJournal,
   createApp,
   gateStatus,
-  isCrewErrorResult,
   runOrResume,
 } from "./workflow.mjs";
 
@@ -349,10 +348,10 @@ export async function runShift(deps) {
     }
 
     const item = items[0];
+    processed += 1;
     const target = targetByName(targets, item.target);
     const input = buildWorkflowInput({ item, target, shift: config.shift });
-    const result = await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
-    if (result && !isCrewErrorResult(result)) processed += 1;
+    await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
     budget.addModelCall(2);
   }
 

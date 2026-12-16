@@ -5,30 +5,48 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROLE_WIDTH = 10;
 
-const TOKEN_PATTERNS = [
+const SECRET_ENV_NAMES = [
+  "SONAR_TOKEN",
+  "DEEPSEEK_API_KEY",
+  "GROQ_API_KEY",
+  "GITHUB_TOKEN",
+  "GH_TOKEN",
+];
+
+const TOKEN_PREFIX_PATTERNS = [
   /\bsk-[A-Za-z0-9_-]+/g,
   /\bgsk_[A-Za-z0-9_-]+/g,
   /\bghp_[A-Za-z0-9]+/g,
+  /\bgho_[A-Za-z0-9]+/g,
   /\bglpat-[A-Za-z0-9_-]+/g,
-  /[0-9a-f]{40}/gi,
 ];
 
-/** Replace anything that looks like a secret token with [REDACTED]. */
-export function redact(text) {
+/** The exact secret values this process knows, from the named environment variables. */
+export function collectSecretValues(env = process.env) {
+  return SECRET_ENV_NAMES
+    .map((name) => env?.[name])
+    .filter((value) => typeof value === "string" && value.length > 0);
+}
+
+/** Replace exact secret values and known token prefixes with [REDACTED]. */
+export function redact(text, secrets = collectSecretValues()) {
   if (typeof text !== "string") return text;
   let result = text;
-  for (const pattern of TOKEN_PATTERNS) {
+  for (const secret of secrets) {
+    if (secret.length > 0) result = result.split(secret).join("[REDACTED]");
+  }
+  for (const pattern of TOKEN_PREFIX_PATTERNS) {
     result = result.replace(pattern, "[REDACTED]");
   }
   return result;
 }
 
-function redactValue(value) {
-  if (typeof value === "string") return redact(value);
-  if (Array.isArray(value)) return value.map(redactValue);
+function redactValue(value, secrets) {
+  if (typeof value === "string") return redact(value, secrets);
+  if (Array.isArray(value)) return value.map((entry) => redactValue(entry, secrets));
   if (value !== null && typeof value === "object") {
     const out = {};
-    for (const [key, entry] of Object.entries(value)) out[key] = redactValue(entry);
+    for (const [key, entry] of Object.entries(value)) out[key] = redactValue(entry, secrets);
     return out;
   }
   return value;
@@ -51,6 +69,7 @@ export class ShiftLogger {
     shiftId,
     now = () => new Date(),
     stdout = process.stdout,
+    env = process.env,
   } = {}) {
     if (typeof shiftId !== "string" || shiftId.length === 0) {
       throw new Error("shiftId is required");
@@ -59,6 +78,7 @@ export class ShiftLogger {
     this.shiftId = shiftId;
     this.now = now;
     this.stdout = stdout;
+    this.secrets = collectSecretValues(env);
     this.logPath = resolve(runsDir, `${shiftId}.log`);
     this.jsonlPath = resolve(runsDir, `${shiftId}.jsonl`);
   }
@@ -71,8 +91,8 @@ export class ShiftLogger {
       role,
       event,
       ...data,
-    });
-    const textLine = `${formatTime(date)}  ${padRole(role)}  ${redact(String(event ?? ""))}`;
+    }, this.secrets);
+    const textLine = `${formatTime(date)}  ${padRole(role)}  ${redact(String(event ?? ""), this.secrets)}`;
 
     this.#append(this.logPath, `${textLine}\n`);
     this.#append(this.jsonlPath, `${JSON.stringify(record)}\n`);

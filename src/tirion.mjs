@@ -263,6 +263,7 @@ export async function runTirion({ cwd, task, timeoutSec }, deps = {}) {
   }
   const model = deps.model ?? DEFAULT_TIRION_MODEL;
   const env = deps.env ?? process.env;
+  const cwdPath = resolve(cwd);
 
   const supervisor =
     deps.supervisor ??
@@ -270,10 +271,10 @@ export async function runTirion({ cwd, task, timeoutSec }, deps = {}) {
       store: new FileSubagentSessionStore(deps.storePath ?? DEFAULT_TIRION_STORE_PATH),
     });
   const profile = deps.profile ?? tirionProfile({ timeoutSec, mcpConfigPath, model });
-  const sandbox = deps.sandbox ?? tirionSandbox({ cwd, env, toolDirs: deps.toolDirs });
+  const sandbox = deps.sandbox ?? tirionSandbox({ cwd: cwdPath, env, toolDirs: deps.toolDirs });
 
   try {
-    const session = await supervisor.start({ task, profile, sandbox, cwd });
+    const session = await supervisor.start({ task, profile, sandbox, cwd: cwdPath });
     const record = await supervisor.wait(session.id);
     const stdout = record.result?.stdout ?? "";
     const stderr = record.result?.stderr ?? "";
