@@ -1,0 +1,724 @@
+{"ts":"2026-12-16T21:24:31.509Z","shiftId":"smoke-3","role":"Shift","event":"shift started"}
+{"ts":"2026-12-16T21:24:34.038Z","shiftId":"smoke-3","role":"Scout","event":"baseline chancejs: pass"}
+{"ts":"2026-12-16T21:24:38.183Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:24:38.747Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:24:38.758Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZI: FIX","decision":"FIX","reason":"On line 151 of chance.js, replace `NaN` with `Number.NaN` (no other changes)."}
+{"ts":"2026-12-16T21:24:38.760Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:24:39.318Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZI on nightshift/AaKApGLJzvkN8GK5D8ZI","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:24:39.320Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:24:39.353Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZI exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:39.353Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZI: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:39.355Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:24:39.358Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:24:39.361Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:24:39.363Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:24:40.056Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:24:40.059Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:40.060Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:43.467Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:24:43.875Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:24:43.882Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZI: FIX","decision":"FIX","reason":"On line 151 of chance.js, replace `NaN` with `Number.NaN` (no other changes)."}
+{"ts":"2026-12-16T21:24:43.888Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:24:44.426Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZI on nightshift/AaKApGLJzvkN8GK5D8ZI","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:24:44.427Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:24:44.459Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZI exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:44.459Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZI: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:44.460Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:24:44.465Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:24:44.467Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:24:44.470Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:24:45.159Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:24:45.161Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:45.163Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:47.603Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:24:48.063Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:24:48.067Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZK: FIX","decision":"FIX","reason":"On line 730 of chance.js, replace `isNaN(x)` with `Number.isNaN(x)` (minimal change, no other edits)."}
+{"ts":"2026-12-16T21:24:48.071Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:24:48.613Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZK on nightshift/AaKApGLJzvkN8GK5D8ZK","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:24:48.614Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:24:48.641Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZK exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:48.642Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZK: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:48.643Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:24:48.645Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:24:48.648Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:24:48.650Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:24:49.267Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:24:49.270Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:49.272Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:52.110Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:24:52.493Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:24:52.498Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZK: FIX","decision":"FIX","reason":"In chance.js line 730, replace the `isNaN(...)` call with `Number.isNaN(...)`, keeping the argument and surrounding logic unchanged."}
+{"ts":"2026-12-16T21:24:52.501Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:24:53.050Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZK on nightshift/AaKApGLJzvkN8GK5D8ZK","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:24:53.052Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:24:53.079Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZK exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:53.079Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZK: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:53.080Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:24:53.083Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:24:53.085Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:24:53.088Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:24:53.613Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:24:53.616Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:53.617Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:56.282Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:24:56.834Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:24:56.839Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZV: FIX","decision":"FIX","reason":"At chance.js:2504, pass only the 1 argument the called function expects (drop the extra argument) — or add a matching unused-argument declaration to the callee if the extra argument is genuinely required — changing nothing else."}
+{"ts":"2026-12-16T21:24:56.843Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:24:57.378Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZV on nightshift/AaKApGLJzvkN8GK5D8ZV","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:24:57.380Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:24:57.408Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZV exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:57.408Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZV: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:24:57.410Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:24:57.412Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:24:57.415Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:24:57.417Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:24:57.942Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:24:57.944Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:24:57.946Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:00.421Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:00.906Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:00.912Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZV: FIX","decision":"FIX","reason":"In chance.js around line 2504, correct the call so the function receives the single argument it expects (remove the extra argument or pass the value the function actually uses), keeping random-number behaviour and the public API unchanged."}
+{"ts":"2026-12-16T21:25:00.916Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:01.451Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZV on nightshift/AaKApGLJzvkN8GK5D8ZV","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:25:01.453Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:01.482Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZV exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:01.482Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZV: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:01.483Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:01.486Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:01.489Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:01.491Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:02.166Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:02.169Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:02.171Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:04.588Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:05.096Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:05.103Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZW: FIX","decision":"FIX","reason":"On line 2513 of chance.js only, replace `parseInt(` with `Number.parseInt(` keeping the existing radix argument and everything else unchanged."}
+{"ts":"2026-12-16T21:25:05.107Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:05.646Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZW on nightshift/AaKApGLJzvkN8GK5D8ZW","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:25:05.648Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:05.674Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZW exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:05.675Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZW: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:05.676Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:05.678Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:05.681Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:05.683Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:06.231Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:06.235Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:06.236Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:09.486Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:09.881Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:09.887Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZW: FIX","decision":"FIX","reason":"In chance.js line 2513 only, replace `parseInt(` with `Number.parseInt(` with no other changes."}
+{"ts":"2026-12-16T21:25:09.891Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:10.440Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZW on nightshift/AaKApGLJzvkN8GK5D8ZW","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:25:10.442Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:10.469Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZW exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:10.470Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZW: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:10.471Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:10.474Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:10.476Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:10.478Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:11.285Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:11.286Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:11.288Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:14.579Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:15.433Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:15.438Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZX: FIX","decision":"FIX","reason":"On chance.js line 2528 only, replace `parseInt(` with `Number.parseInt(` (keeping the same arguments and radix); leave everything else untouched and re-run the ava tests."}
+{"ts":"2026-12-16T21:25:15.442Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:15.973Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZX on nightshift/AaKApGLJzvkN8GK5D8ZX","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:25:15.975Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:16.001Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZX exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:16.001Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZX: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:16.002Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:16.005Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:16.007Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:16.009Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:16.789Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:16.792Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:16.793Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:20.643Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:21.107Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:21.112Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZX: FIX","decision":"FIX","reason":"On line 2528 of chance.js, replace `parseInt(` with `Number.parseInt(` (leave arguments unchanged)."}
+{"ts":"2026-12-16T21:25:21.116Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:21.760Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZX on nightshift/AaKApGLJzvkN8GK5D8ZX","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:25:21.761Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:21.788Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZX exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:21.788Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZX: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:21.789Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:21.792Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:21.794Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:21.796Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:22.588Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:22.590Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:22.591Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:25.416Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:25.928Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:25.935Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZY: FIX","decision":"FIX","reason":"On line 2543 of chance.js, replace `parseInt(` with `Number.parseInt(` (only that call; leave the rest of the file untouched)."}
+{"ts":"2026-12-16T21:25:25.939Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:26.525Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZY on nightshift/AaKApGLJzvkN8GK5D8ZY","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:25:26.526Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:26.553Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZY exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:26.553Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZY: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:26.554Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:26.556Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:26.558Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:26.561Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:27.259Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:27.261Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:27.263Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:30.828Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:31.457Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:31.463Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZY: FIX","decision":"FIX","reason":"In chance.js line 2543, replace `parseInt(...)` with `Number.parseInt(...)` (same arguments), leaving all surrounding code and behaviour unchanged, then run the ava tests."}
+{"ts":"2026-12-16T21:25:31.468Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:32.037Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZY on nightshift/AaKApGLJzvkN8GK5D8ZY","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:25:32.039Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:32.065Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZY exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:32.066Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZY: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:32.067Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:32.069Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:32.071Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:32.073Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:32.743Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:32.744Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:32.744Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:35.729Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:36.226Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:36.232Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZL: FIX","decision":"FIX","reason":"On chance.js line 1070, replace `parseInt(` with `Number.parseInt(` (keeping the existing radix argument and surrounding code unchanged)."}
+{"ts":"2026-12-16T21:25:36.236Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:36.762Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZL on nightshift/AaKApGLJzvkN8GK5D8ZL","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:25:36.763Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:36.790Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZL exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:36.790Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZL: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:36.791Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:36.793Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:36.795Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:36.798Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:37.290Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:37.292Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:37.293Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:39.892Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:40.321Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:40.327Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZL: FIX","decision":"FIX","reason":"On line 1070 of chance.js, replace `parseInt` with `Number.parseInt`, leaving arguments and surrounding code unchanged."}
+{"ts":"2026-12-16T21:25:40.331Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:40.875Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZL on nightshift/AaKApGLJzvkN8GK5D8ZL","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:25:40.876Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:40.906Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZL exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:40.906Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZL: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:40.908Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:40.910Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:40.913Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:40.915Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:41.582Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:41.583Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:41.585Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:45.476Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:45.910Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:45.916Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZO: FIX","decision":"FIX","reason":"In chance.js line 1075 replace `parseInt(` with `Number.parseInt(` (same arguments, no other changes)."}
+{"ts":"2026-12-16T21:25:45.920Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:46.458Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZO on nightshift/AaKApGLJzvkN8GK5D8ZO","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:25:46.460Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:46.489Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZO exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:46.489Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZO: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:46.491Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:46.494Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:46.497Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:46.499Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:47.292Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:47.295Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:47.296Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:49.753Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:50.283Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:50.289Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZO: FIX","decision":"FIX","reason":"On line 1075 of chance.js, replace `parseInt(` with `Number.parseInt(` (add the radix argument only if it is already present; otherwise leave arguments unchanged)."}
+{"ts":"2026-12-16T21:25:50.293Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:50.860Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZO on nightshift/AaKApGLJzvkN8GK5D8ZO","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:25:50.861Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:50.889Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZO exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:50.889Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZO: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:50.891Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:50.893Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:50.895Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:50.898Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:51.485Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:51.487Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:51.489Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:53.887Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:54.323Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:54.327Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZM: FIX","decision":"FIX","reason":"On chance.js line 1072, replace `parseInt(` with `Number.parseInt(` (same arguments), leaving all other code unchanged."}
+{"ts":"2026-12-16T21:25:54.330Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:54.961Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZM on nightshift/AaKApGLJzvkN8GK5D8ZM","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:25:54.963Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:54.991Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZM exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:54.992Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZM: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:54.993Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:54.995Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:54.998Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:55.000Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:25:55.713Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:25:55.715Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:55.717Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:25:58.563Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:25:59.023Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:25:59.029Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZM: FIX","decision":"FIX","reason":"On line 1072 of chance.js, replace the `parseInt(...)` call with `Number.parseInt(...)` using the same arguments, changing nothing else."}
+{"ts":"2026-12-16T21:25:59.033Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:25:59.579Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZM on nightshift/AaKApGLJzvkN8GK5D8ZM","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:25:59.581Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:25:59.609Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZM exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:59.609Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZM: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:25:59.610Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:25:59.613Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:25:59.616Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:25:59.619Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:00.306Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:00.308Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:00.309Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:02.818Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:03.227Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:03.229Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZN: FIX","decision":"FIX","reason":"On line 1072 of chance.js, replace `parseInt(` with `Number.parseInt(` with no other changes."}
+{"ts":"2026-12-16T21:26:03.231Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:03.753Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZN on nightshift/AaKApGLJzvkN8GK5D8ZN","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:26:03.755Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:03.783Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZN exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:03.783Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZN: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:03.785Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:03.787Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:03.790Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:03.792Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:04.457Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:04.458Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:04.458Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:06.699Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:07.183Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:07.185Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZN: FIX","decision":"FIX","reason":"In chance.js line 1072, replace `parseInt(` with `Number.parseInt(` — a drop-in, semantically identical change that keeps the public API and random-number behaviour untouched."}
+{"ts":"2026-12-16T21:26:07.186Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:07.686Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZN on nightshift/AaKApGLJzvkN8GK5D8ZN","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:26:07.687Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:07.716Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZN exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:07.716Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZN: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:07.718Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:07.721Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:07.723Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:07.727Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:08.360Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:08.361Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:08.362Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:11.233Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:11.795Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:11.797Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZR: FIX","decision":"FIX","reason":"On line 1402 of chance.js, replace `parseInt(` with `Number.parseInt(` (add the radix argument if it is missing), keeping all existing arguments unchanged."}
+{"ts":"2026-12-16T21:26:11.799Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:12.320Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZR on nightshift/AaKApGLJzvkN8GK5D8ZR","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:26:12.322Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:12.351Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZR exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:12.351Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZR: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:12.353Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:12.356Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:12.359Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:12.361Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:13.018Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:13.019Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:13.019Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:16.972Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:17.429Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:17.435Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZR: FIX","decision":"FIX","reason":"In chance.js line 1402, replace `parseInt(...)` with `Number.parseInt(...)`, changing nothing else."}
+{"ts":"2026-12-16T21:26:17.438Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:18.000Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZR on nightshift/AaKApGLJzvkN8GK5D8ZR","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:26:18.002Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:18.030Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZR exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:18.030Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZR: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:18.032Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:18.034Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:18.037Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:18.039Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:18.726Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:18.728Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:18.730Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:22.117Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:22.537Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:22.543Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX","decision":"FIX","reason":"On line 1095 of chance.js, replace `parseInt(...)` with `Number.parseInt(...)`, keeping arguments identical."}
+{"ts":"2026-12-16T21:26:22.547Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:23.079Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:26:23.080Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:23.109Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZP exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:23.109Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZP: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:23.111Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:23.113Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:23.116Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:23.118Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:23.691Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:23.694Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:23.697Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:27.609Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:28.033Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:28.034Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX","decision":"FIX","reason":"On chance.js line 1095, replace `parseInt(` with `Number.parseInt(`."}
+{"ts":"2026-12-16T21:26:28.036Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:28.590Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:26:28.592Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:28.621Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZP exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:28.621Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZP: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:28.623Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:28.625Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:28.628Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:28.631Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:29.324Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:29.325Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:29.325Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:32.675Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:49.828Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:49.830Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZQ: FIX","decision":"FIX","reason":"In chance.js at line 1324, drop the extra argument passed to the no-argument function (or, if the callee is meant to accept it, remove the stray call argument) so the call passes zero arguments — no other code, API, or random-number behaviour touched; run the ava tests in test/ to confirm."}
+{"ts":"2026-12-16T21:26:49.832Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:50.347Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZQ on nightshift/AaKApGLJzvkN8GK5D8ZQ","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:26:50.349Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:50.379Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZQ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:50.379Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZQ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:50.381Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:50.383Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:50.386Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:50.388Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:51.039Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:51.040Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:51.041Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:54.707Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:55.600Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:55.602Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZQ: FIX","decision":"FIX","reason":"In the call at chance.js:1324, remove the extra argument so the function is invoked with no arguments, matching its declared signature, without changing any other logic."}
+{"ts":"2026-12-16T21:26:55.603Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:26:56.109Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZQ on nightshift/AaKApGLJzvkN8GK5D8ZQ","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:26:56.110Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:26:56.139Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZQ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:56.139Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZQ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:26:56.141Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:26:56.143Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:26:56.145Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:26:56.147Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:26:56.751Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:26:56.751Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:56.752Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:26:59.256Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:26:59.799Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:26:59.801Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Zc: FIX","decision":"FIX","reason":"Add `var` before the `chance` declaration at chance.js:11688 (i.e. `var chance = ...`), leaving the rest of the line unchanged."}
+{"ts":"2026-12-16T21:26:59.803Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:00.311Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Zc on nightshift/AaKApGLJzvkN8GK5D8Zc","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:27:00.313Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:00.342Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8Zc exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:00.342Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8Zc: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:00.343Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:00.346Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:00.348Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:00.351Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:02.174Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:02.175Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:02.176Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:04.684Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:05.151Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:05.153Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Zc: FIX","decision":"FIX","reason":"Add the missing `var` keyword before the undeclared `chance` assignment at chance.js line 11688 (and any other implicit global assignments this pattern introduces), touching no other code."}
+{"ts":"2026-12-16T21:27:05.154Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:05.675Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Zc on nightshift/AaKApGLJzvkN8GK5D8Zc","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:27:05.676Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:05.706Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8Zc exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:05.707Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8Zc: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:05.708Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:05.710Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:05.713Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:05.716Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:06.345Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:06.345Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:06.346Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:08.407Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:08.872Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:08.874Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZS: FIX","decision":"FIX","reason":"On line 2132 of chance.js, replace `parseInt(` with `Number.parseInt(` and add the radix 10 argument if it is missing."}
+{"ts":"2026-12-16T21:27:08.875Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:09.373Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZS on nightshift/AaKApGLJzvkN8GK5D8ZS","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:27:09.375Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:09.403Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZS exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:09.403Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZS: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:09.405Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:09.407Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:09.409Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:09.412Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:10.047Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:10.048Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:10.049Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:13.723Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:14.147Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:14.149Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZS: FIX","decision":"FIX","reason":"In chance.js at line 2132, replace `parseInt` with `Number.parseInt` (same arguments, no other changes)."}
+{"ts":"2026-12-16T21:27:14.150Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:14.652Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZS on nightshift/AaKApGLJzvkN8GK5D8ZS","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:27:14.654Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:14.681Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZS exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:14.682Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZS: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:14.683Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:14.686Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:14.688Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:14.690Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:15.328Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:15.329Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:15.329Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:18.793Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:19.279Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:19.281Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Zb: FIX","decision":"FIX","reason":"Add an explicit initial value to the reduce() call at line 2667 only, preserving its current result and random-number behaviour."}
+{"ts":"2026-12-16T21:27:19.282Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:19.816Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Zb on nightshift/AaKApGLJzvkN8GK5D8Zb","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:27:19.817Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:19.854Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8Zb exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:19.854Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8Zb: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:19.856Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:19.858Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:19.860Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:19.863Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:20.467Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:20.468Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:20.469Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:23.821Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:24.402Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:24.403Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Zb: FIX","decision":"FIX","reason":"In chance.js at line 2667, add an explicit initial value to the Array.prototype.reduce() call so it matches the intended accumulator type, keeping the same seed/random-order behaviour and the ES2018 syntax—do not change the public API or RNG output."}
+{"ts":"2026-12-16T21:27:24.405Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:24.923Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Zb on nightshift/AaKApGLJzvkN8GK5D8Zb","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:27:24.924Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:24.954Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8Zb exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:24.954Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8Zb: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:24.956Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:24.958Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:24.960Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:24.963Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:25.614Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:25.615Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:25.615Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:28.614Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:29.116Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:29.118Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX","decision":"FIX","reason":"At chance.js:2661 replace `parseInt(` with `Number.parseInt(` (add radix 10 only if missing), no other changes."}
+{"ts":"2026-12-16T21:27:29.120Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:29.628Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:27:29.630Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:29.659Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZZ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:29.660Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZZ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:29.661Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:29.664Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:29.666Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:29.669Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:30.521Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:30.523Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:30.523Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:32.610Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:32.973Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:32.975Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX","decision":"FIX","reason":"On line 2661 of chance.js, replace `parseInt(` with `Number.parseInt(` (same arguments, no other change)."}
+{"ts":"2026-12-16T21:27:32.976Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:33.493Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:27:33.495Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:33.524Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZZ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:33.524Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZZ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:33.526Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:33.529Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:33.532Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:33.534Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:34.223Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:34.224Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:34.224Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:37.093Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:37.497Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:37.499Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Za: FIX","decision":"FIX","reason":"On line 2661 of chance.js, replace `parseInt(...)` with `Number.parseInt(...)`, leaving arguments and surrounding code unchanged."}
+{"ts":"2026-12-16T21:27:37.501Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:38.035Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Za on nightshift/AaKApGLJzvkN8GK5D8Za","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:27:38.037Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:38.066Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8Za exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:38.067Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8Za: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:38.068Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:38.070Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:38.073Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:38.075Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:38.699Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:38.700Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:38.701Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:41.273Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:41.698Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:41.700Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Za: FIX","decision":"FIX","reason":"On line 2661 of chance.js, replace the `parseInt` call with `Number.parseInt(...)` keeping the exact same arguments; no other changes."}
+{"ts":"2026-12-16T21:27:41.701Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:42.349Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Za on nightshift/AaKApGLJzvkN8GK5D8Za","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:27:42.351Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:42.380Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8Za exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:42.381Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8Za: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:42.382Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:42.385Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:42.387Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:42.390Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:42.980Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:42.981Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:42.982Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:45.238Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:46.354Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:46.355Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZT: FIX","decision":"FIX","reason":"On chance.js:2211, replace the bare `parseInt(` call with `Number.parseInt(`, keeping the same arguments and making no other changes."}
+{"ts":"2026-12-16T21:27:46.357Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:46.953Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZT on nightshift/AaKApGLJzvkN8GK5D8ZT","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:27:46.955Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:46.988Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZT exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:46.988Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZT: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:46.990Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:46.993Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:46.995Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:46.998Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:47.733Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:47.734Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:47.734Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:50.187Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:50.616Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:50.618Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZT: FIX","decision":"FIX","reason":"On line 2211 of chance.js, replace `parseInt(...)` with `Number.parseInt(...)`, keeping the arguments unchanged."}
+{"ts":"2026-12-16T21:27:50.620Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:51.137Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZT on nightshift/AaKApGLJzvkN8GK5D8ZT","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:27:51.139Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:51.169Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZT exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:51.169Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZT: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:51.171Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:51.174Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:51.176Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:51.179Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:51.930Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:51.931Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:51.931Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:54.579Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:55.131Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:55.133Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZJ: FIX","decision":"FIX","reason":"In chance.js line 263, replace `parseFloat(` with `Number.parseFloat(` only."}
+{"ts":"2026-12-16T21:27:55.135Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:27:55.664Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZJ on nightshift/AaKApGLJzvkN8GK5D8ZJ","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:27:55.666Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:27:55.695Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZJ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:55.695Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZJ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:27:55.697Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:27:55.699Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:27:55.701Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:27:55.704Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:27:56.426Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:27:56.427Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:56.427Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:27:59.275Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:27:59.681Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:27:59.683Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZJ: FIX","decision":"FIX","reason":"In chance.js line 263, replace `parseFloat(` with `Number.parseFloat(` (same arguments, no other changes)."}
+{"ts":"2026-12-16T21:27:59.684Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:00.212Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZJ on nightshift/AaKApGLJzvkN8GK5D8ZJ","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:28:00.214Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:00.244Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZJ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:00.244Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZJ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:00.245Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:00.248Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:00.251Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:00.253Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:00.878Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:00.879Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:00.880Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:04.880Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:05.337Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:05.339Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZU: FIX","decision":"FIX","reason":"On chance.js line 2376, replace `parseInt(` with `Number.parseInt(`."}
+{"ts":"2026-12-16T21:28:05.341Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:05.887Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZU on nightshift/AaKApGLJzvkN8GK5D8ZU","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:28:05.889Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:05.917Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZU exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:05.918Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZU: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:05.919Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:05.921Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:05.924Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:05.927Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:06.778Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:06.779Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:06.779Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:09.862Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:10.562Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:10.564Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZU: FIX","decision":"FIX","reason":"In chance.js line 2376, replace the bare `parseInt(...)` call with `Number.parseInt(...)`, keeping arguments and surrounding logic unchanged."}
+{"ts":"2026-12-16T21:28:10.565Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:11.106Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZU on nightshift/AaKApGLJzvkN8GK5D8ZU","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:28:11.108Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:11.137Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZU exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:11.138Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZU: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:11.139Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:11.141Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:11.143Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:11.145Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:11.821Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:11.822Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:11.823Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:15.442Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:15.803Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:15.805Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:coverage:chance.js:18-1387: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T21:28:15.806Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:16.334Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:coverage:chance.js:18-1387 on nightshift/coverage-chance.js-18-1387","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:28:16.336Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:16.366Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:coverage:chance.js:18-1387 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:16.367Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:18-1387: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:16.368Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:16.370Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:16.373Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:16.375Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:17.247Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:17.248Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:17.249Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:20.241Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:20.733Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:20.735Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:coverage:chance.js:18-1387: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T21:28:20.736Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:21.261Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:coverage:chance.js:18-1387 on nightshift/coverage-chance.js-18-1387","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:28:21.262Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:21.292Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:coverage:chance.js:18-1387 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:21.292Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:18-1387: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:21.294Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:21.296Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:21.298Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:21.301Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:21.976Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:21.977Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:21.977Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:25.232Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:25.855Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:25.856Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:coverage:chance.js:1388-2374: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T21:28:25.858Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:26.381Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:coverage:chance.js:1388-2374 on nightshift/coverage-chance.js-1388-2374","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:28:26.383Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:26.413Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:coverage:chance.js:1388-2374 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:26.414Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:1388-2374: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:26.415Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:26.417Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:26.420Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:26.424Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:26.977Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:26.978Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:26.978Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:30.614Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:31.200Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:31.201Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:coverage:chance.js:1388-2374: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T21:28:31.203Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:31.738Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:coverage:chance.js:1388-2374 on nightshift/coverage-chance.js-1388-2374","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:28:31.740Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:31.774Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:coverage:chance.js:1388-2374 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:31.774Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:1388-2374: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:31.776Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:31.779Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:31.783Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:31.786Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:39.526Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:39.527Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:39.528Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:43.261Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:43.643Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:43.645Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:coverage:chance.js:2375-11343: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T21:28:43.647Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:44.330Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:coverage:chance.js:2375-11343 on nightshift/coverage-chance.js-2375-11343","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T21:28:44.331Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:44.362Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:coverage:chance.js:2375-11343 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:44.362Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:2375-11343: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:44.363Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:44.366Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:44.369Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:44.372Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:54.006Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:54.006Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:54.008Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:57.633Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T21:28:58.076Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T21:28:58.078Z","shiftId":"smoke-3","role":"Triage","event":"triaged chancejs:coverage:chance.js:2375-11343: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T21:28:58.080Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T21:28:58.655Z","shiftId":"smoke-3","role":"Fixer","event":"prepared chancejs:coverage:chance.js:2375-11343 on nightshift/coverage-chance.js-2375-11343","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T21:28:58.657Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T21:28:58.687Z","shiftId":"smoke-3","role":"Fixer","event":"tirion failed chancejs:coverage:chance.js:2375-11343 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:58.687Z","shiftId":"smoke-3","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:2375-11343: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs"}
+{"ts":"2026-12-16T21:28:58.688Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T21:28:58.691Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T21:28:58.694Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T21:28:58.696Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T21:28:59.379Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T21:28:59.380Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:28:59.380Z","shiftId":"smoke-3","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T21:29:01.986Z","shiftId":"smoke-3","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"[REDACTED]\"}]"}
+{"ts":"2026-12-16T21:55:39.850Z","shiftId":"smoke-3","role":"Shift","event":"shift interrupted"}

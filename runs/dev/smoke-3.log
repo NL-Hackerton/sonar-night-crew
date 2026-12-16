@@ -1,0 +1,724 @@
+06:24:31  Shift       shift started
+06:24:34  Scout       baseline chancejs: pass
+06:24:38  Workflow    checkpoint saved: completed [input], next [triage]
+06:24:38  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:24:38  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZI: FIX
+06:24:38  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:24:39  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZI on nightshift/AaKApGLJzvkN8GK5D8ZI
+06:24:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:24:39  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZI exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:39  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZI: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:24:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:24:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:24:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:24:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:24:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:43  Workflow    checkpoint saved: completed [input], next [triage]
+06:24:43  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:24:43  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZI: FIX
+06:24:43  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:24:44  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZI on nightshift/AaKApGLJzvkN8GK5D8ZI
+06:24:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:24:44  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZI exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:44  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZI: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:24:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:24:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:24:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:24:45  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:24:45  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:45  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:47  Workflow    checkpoint saved: completed [input], next [triage]
+06:24:48  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:24:48  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZK: FIX
+06:24:48  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:24:48  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZK on nightshift/AaKApGLJzvkN8GK5D8ZK
+06:24:48  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:24:48  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZK exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:48  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZK: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:48  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:24:48  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:24:48  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:24:48  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:24:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:24:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:52  Workflow    checkpoint saved: completed [input], next [triage]
+06:24:52  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:24:52  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZK: FIX
+06:24:52  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:24:53  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZK on nightshift/AaKApGLJzvkN8GK5D8ZK
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:24:53  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZK exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:53  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZK: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:56  Workflow    checkpoint saved: completed [input], next [triage]
+06:24:56  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:24:56  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZV: FIX
+06:24:56  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:24:57  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZV on nightshift/AaKApGLJzvkN8GK5D8ZV
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:24:57  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZV exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:57  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZV: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:24:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:00  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:00  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:00  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZV: FIX
+06:25:00  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:01  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZV on nightshift/AaKApGLJzvkN8GK5D8ZV
+06:25:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:01  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZV exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:01  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZV: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:04  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:05  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:05  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZW: FIX
+06:25:05  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:05  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZW on nightshift/AaKApGLJzvkN8GK5D8ZW
+06:25:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:05  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZW exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:05  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZW: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:09  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:09  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:09  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZW: FIX
+06:25:09  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:10  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZW on nightshift/AaKApGLJzvkN8GK5D8ZW
+06:25:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:10  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZW exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:10  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZW: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:14  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:15  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:15  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZX: FIX
+06:25:15  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:15  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZX on nightshift/AaKApGLJzvkN8GK5D8ZX
+06:25:15  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:16  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZX exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:16  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZX: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:20  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:21  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:21  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZX: FIX
+06:25:21  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:21  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZX on nightshift/AaKApGLJzvkN8GK5D8ZX
+06:25:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:21  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZX exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:21  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZX: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:25  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:25  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:25  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZY: FIX
+06:25:25  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:26  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZY on nightshift/AaKApGLJzvkN8GK5D8ZY
+06:25:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:26  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZY exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:26  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZY: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:30  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:31  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:31  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZY: FIX
+06:25:31  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:32  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZY on nightshift/AaKApGLJzvkN8GK5D8ZY
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:32  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZY exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:32  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZY: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:35  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:36  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:36  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZL: FIX
+06:25:36  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:36  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZL on nightshift/AaKApGLJzvkN8GK5D8ZL
+06:25:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:36  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZL exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:36  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZL: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:39  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:40  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:40  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZL: FIX
+06:25:40  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:40  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZL on nightshift/AaKApGLJzvkN8GK5D8ZL
+06:25:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:40  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZL exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:40  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZL: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:45  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:45  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:45  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZO: FIX
+06:25:45  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:46  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZO on nightshift/AaKApGLJzvkN8GK5D8ZO
+06:25:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:46  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZO exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:46  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZO: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:49  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:50  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:50  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZO: FIX
+06:25:50  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:50  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZO on nightshift/AaKApGLJzvkN8GK5D8ZO
+06:25:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:50  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZO exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:50  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZO: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:53  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:54  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:54  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZM: FIX
+06:25:54  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:54  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZM on nightshift/AaKApGLJzvkN8GK5D8ZM
+06:25:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:54  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZM exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:54  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZM: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:25:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:25:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:25:58  Workflow    checkpoint saved: completed [input], next [triage]
+06:25:59  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:25:59  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZM: FIX
+06:25:59  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:25:59  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZM on nightshift/AaKApGLJzvkN8GK5D8ZM
+06:25:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:25:59  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZM exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:59  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZM: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:25:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:25:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:25:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:25:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:02  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:03  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:03  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZN: FIX
+06:26:03  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:03  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZN on nightshift/AaKApGLJzvkN8GK5D8ZN
+06:26:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:03  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZN exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:03  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZN: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:06  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:07  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:07  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZN: FIX
+06:26:07  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:07  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZN on nightshift/AaKApGLJzvkN8GK5D8ZN
+06:26:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:07  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZN exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:07  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZN: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:08  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:08  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:08  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:11  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:11  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:11  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZR: FIX
+06:26:11  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:12  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZR on nightshift/AaKApGLJzvkN8GK5D8ZR
+06:26:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:12  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZR exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:12  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZR: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:13  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:13  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:13  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:16  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:17  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:17  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZR: FIX
+06:26:17  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:18  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZR on nightshift/AaKApGLJzvkN8GK5D8ZR
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:18  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZR exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:18  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZR: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:22  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:22  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:22  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX
+06:26:22  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:23  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:23  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZP exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:23  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZP: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:27  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:28  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:28  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX
+06:26:28  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:28  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP
+06:26:28  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:28  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZP exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:28  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZP: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:28  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:28  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:28  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:28  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:32  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:49  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:49  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZQ: FIX
+06:26:49  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:50  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZQ on nightshift/AaKApGLJzvkN8GK5D8ZQ
+06:26:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:50  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZQ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:50  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZQ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:54  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:55  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:55  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZQ: FIX
+06:26:55  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:26:56  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZQ on nightshift/AaKApGLJzvkN8GK5D8ZQ
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:26:56  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZQ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:56  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZQ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:26:59  Workflow    checkpoint saved: completed [input], next [triage]
+06:26:59  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:26:59  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Zc: FIX
+06:26:59  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:00  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Zc on nightshift/AaKApGLJzvkN8GK5D8Zc
+06:27:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:00  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8Zc exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:00  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8Zc: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:04  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:05  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:05  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Zc: FIX
+06:27:05  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:05  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Zc on nightshift/AaKApGLJzvkN8GK5D8Zc
+06:27:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:05  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8Zc exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:05  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8Zc: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:08  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:08  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:08  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZS: FIX
+06:27:08  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:09  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZS on nightshift/AaKApGLJzvkN8GK5D8ZS
+06:27:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:09  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZS exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:09  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZS: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:13  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:14  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:14  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZS: FIX
+06:27:14  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:14  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZS on nightshift/AaKApGLJzvkN8GK5D8ZS
+06:27:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:14  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZS exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:14  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZS: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:15  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:15  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:15  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:18  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:19  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:19  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Zb: FIX
+06:27:19  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:19  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Zb on nightshift/AaKApGLJzvkN8GK5D8Zb
+06:27:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:19  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8Zb exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:19  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8Zb: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:23  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:24  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:24  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Zb: FIX
+06:27:24  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:24  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Zb on nightshift/AaKApGLJzvkN8GK5D8Zb
+06:27:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:24  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8Zb exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:24  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8Zb: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:28  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:29  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:29  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX
+06:27:29  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:29  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ
+06:27:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:29  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZZ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:29  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZZ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:32  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:32  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:32  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX
+06:27:32  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:33  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ
+06:27:33  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:33  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZZ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:33  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZZ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:33  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:33  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:33  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:33  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:37  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:37  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:37  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Za: FIX
+06:27:37  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:38  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Za on nightshift/AaKApGLJzvkN8GK5D8Za
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:38  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8Za exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:38  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8Za: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:41  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:41  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:41  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Za: FIX
+06:27:41  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:42  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Za on nightshift/AaKApGLJzvkN8GK5D8Za
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:42  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8Za exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:42  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8Za: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:45  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:46  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:46  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZT: FIX
+06:27:46  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:46  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZT on nightshift/AaKApGLJzvkN8GK5D8ZT
+06:27:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:46  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZT exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:46  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZT: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:50  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:50  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:50  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZT: FIX
+06:27:50  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:51  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZT on nightshift/AaKApGLJzvkN8GK5D8ZT
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:51  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZT exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:51  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZT: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:54  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:55  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:55  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZJ: FIX
+06:27:55  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:27:55  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZJ on nightshift/AaKApGLJzvkN8GK5D8ZJ
+06:27:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:27:55  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZJ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:55  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZJ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:27:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:27:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:27:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:27:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:27:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:27:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:27:59  Workflow    checkpoint saved: completed [input], next [triage]
+06:27:59  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:27:59  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZJ: FIX
+06:27:59  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:00  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZJ on nightshift/AaKApGLJzvkN8GK5D8ZJ
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:00  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZJ exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:00  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZJ: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:04  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:05  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:05  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZU: FIX
+06:28:05  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:05  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZU on nightshift/AaKApGLJzvkN8GK5D8ZU
+06:28:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:05  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZU exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:05  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZU: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:09  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:10  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:10  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZU: FIX
+06:28:10  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:11  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZU on nightshift/AaKApGLJzvkN8GK5D8ZU
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:11  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZU exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:11  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZU: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:15  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:15  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:15  Triage      triaged chancejs:coverage:chance.js:18-1387: FIX
+06:28:15  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:16  Fixer       prepared chancejs:coverage:chance.js:18-1387 on nightshift/coverage-chance.js-18-1387
+06:28:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:16  Fixer       tirion failed chancejs:coverage:chance.js:18-1387 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:16  Fixer       crew error for chancejs:coverage:chance.js:18-1387: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:20  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:20  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:20  Triage      triaged chancejs:coverage:chance.js:18-1387: FIX
+06:28:20  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:21  Fixer       prepared chancejs:coverage:chance.js:18-1387 on nightshift/coverage-chance.js-18-1387
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:21  Fixer       tirion failed chancejs:coverage:chance.js:18-1387 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:21  Fixer       crew error for chancejs:coverage:chance.js:18-1387: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:25  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:25  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:25  Triage      triaged chancejs:coverage:chance.js:1388-2374: FIX
+06:28:25  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:26  Fixer       prepared chancejs:coverage:chance.js:1388-2374 on nightshift/coverage-chance.js-1388-2374
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:26  Fixer       tirion failed chancejs:coverage:chance.js:1388-2374 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:26  Fixer       crew error for chancejs:coverage:chance.js:1388-2374: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:30  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:31  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:31  Triage      triaged chancejs:coverage:chance.js:1388-2374: FIX
+06:28:31  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:31  Fixer       prepared chancejs:coverage:chance.js:1388-2374 on nightshift/coverage-chance.js-1388-2374
+06:28:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:31  Fixer       tirion failed chancejs:coverage:chance.js:1388-2374 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:31  Fixer       crew error for chancejs:coverage:chance.js:1388-2374: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:43  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:43  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:43  Triage      triaged chancejs:coverage:chance.js:2375-11343: FIX
+06:28:43  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:44  Fixer       prepared chancejs:coverage:chance.js:2375-11343 on nightshift/coverage-chance.js-2375-11343
+06:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:44  Fixer       tirion failed chancejs:coverage:chance.js:2375-11343 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:44  Fixer       crew error for chancejs:coverage:chance.js:2375-11343: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:57  Workflow    checkpoint saved: completed [input], next [triage]
+06:28:58  Workflow    checkpoint saved: completed [input, triage], next [guard]
+06:28:58  Triage      triaged chancejs:coverage:chance.js:2375-11343: FIX
+06:28:58  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+06:28:58  Fixer       prepared chancejs:coverage:chance.js:2375-11343 on nightshift/coverage-chance.js-2375-11343
+06:28:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+06:28:58  Fixer       tirion failed chancejs:coverage:chance.js:2375-11343 exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:58  Fixer       crew error for chancejs:coverage:chance.js:2375-11343: tirion failed exit 1: No such file or directory: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/chancejs/state/targets/chancejs
+06:28:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+06:28:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+06:28:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+06:28:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+06:28:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+06:28:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:28:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+06:29:01  Scout       patrol: nothing to do, gates [{"target":"chancejs","status":"OK","sha":"[REDACTED]"}]
+06:55:39  Shift       shift interrupted

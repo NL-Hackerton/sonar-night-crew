@@ -1,0 +1,8 @@
+Third smoke run: runs/smoke-3.log (in runs/, read it). Two bugs, fix both to the root cause with tests:
+
+1. Every Tirion run fails: `tirion failed ... exit 1: No such file or directory: .../crew/state/targets/chancejs/state/targets/chancejs`. The target directory is joined twice: a relative path is resolved against a working directory that is already the target directory (look at how `runTirion` sets the subagent's working directory, the `LocalSandbox` `root`, and any `--cd`/cwd passed to the profile). Make every target path absolute once, at config load time (resolved against the crew repository root), and pass absolute paths everywhere. Extend `scripts/diagnose-tirion.mjs` with an option `--target <name>` that runs the same "Reply with the single word READY." check with the real target clone as the working directory, and run it for `chancejs` to confirm.
+2. The patrol line logs `"sha":"[REDACTED]"`: the redaction rule treats any 40-character hex string as a SonarQube token, which also hides git commit SHAs. Redact by value instead: collect the actual secret values from the environment (SONAR_TOKEN, DEEPSEEK_API_KEY, GROQ_API_KEY, GITHUB_TOKEN, GH_TOKEN) when the logger is created and replace exactly those; keep the prefix patterns (`sk-`, `gsk_`, `ghp_`, `gho_`, `glpat-`) as a fallback. Commit SHAs must stay visible in logs and reports.
+
+Also make `--max-items` count every item the shift starts (whatever its outcome), so a smoke run with `--max-items 2` stops after two items.
+
+Run `npm test` until it passes, run `node scripts/diagnose-tirion.mjs --target chancejs` and report its output. Commit with a short message. Do not push.
