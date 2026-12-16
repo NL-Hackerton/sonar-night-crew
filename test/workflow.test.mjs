@@ -303,7 +303,7 @@ test("verifyImpl runs the full PR gate path when tests pass", async () => {
   let listCount = 0;
   const run = fakeRun({
     "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
-    "-c npm test": () => ok("all tests passed\n"),
+    "exec --call npm test": () => ok("all tests passed\n"),
     "pr list --head nightshift/A-1 --state all --json number,state,url,isDraft": () => {
       listCount += 1;
       return listCount === 1
@@ -337,7 +337,7 @@ test("verifyImpl records failing tests without pushing a PR", async () => {
   const ledger = recordingLedger();
   const run = fakeRun({
     "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
-    "-c npm test": () => ({ code: 1, stdout: "", stderr: "boom" }),
+    "exec --call npm test": () => ({ code: 1, stdout: "", stderr: "boom" }),
   });
   const result = await verifyImpl(
     { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },

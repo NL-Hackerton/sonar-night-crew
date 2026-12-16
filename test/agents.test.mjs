@@ -45,6 +45,11 @@ test("parseTriage takes the first decision line only", () => {
   });
 });
 
+test("parseTriage handles a long reason and trailing whitespace without backtracking", () => {
+  const reason = "x".repeat(10000);
+  assert.deepEqual(parseTriage(`FIX: ${reason}   `), { decision: "FIX", reason });
+});
+
 test("ruleGuard skips rules off the allow-list and defers to the model otherwise", () => {
   const allowList = ["javascript:S7767"];
   assert.deepEqual(ruleGuard({ ruleKey: "javascript:S9999", allowList }), {

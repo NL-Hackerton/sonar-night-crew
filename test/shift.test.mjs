@@ -77,6 +77,7 @@ test("sonarMcpConfig points at the hosted server and keeps the token in env", ()
   assert.equal(config.sonarqube.transport, "http");
   assert.equal(config.sonarqube.url, "https://api.sonarcloud.io/mcp");
   assert.equal(config.sonarqube.bearer_token_env_var, "SONAR_TOKEN");
+  assert.deepEqual(config.sonarqube.headers, { SONARQUBE_READ_ONLY: "true" });
   assert.ok(!JSON.stringify(config).includes("secret-value"));
 });
 

@@ -156,17 +156,23 @@ test("publishReport reuses an existing issue or creates a new one", async () => 
   assert.deepEqual(reused, { created: false, number: 5, url: "https://x/5" });
 
   let created = false;
+  let createArgs = null;
+  let createInput = null;
   const fresh = await publishReport({
     repo: "o/r",
     title: "t",
-    body: "b",
-    run: async (cmd, args) => {
+    body: "report body",
+    run: async (cmd, args, opts) => {
       if (args[1] === "list") return { code: 0, stdout: "[]", stderr: "" };
       created = true;
-      assert.equal(args[1], "create");
+      createArgs = args;
+      createInput = opts.input;
       return { code: 0, stdout: "https://github.com/o/r/issues/7\n", stderr: "" };
     },
   });
   assert.equal(created, true);
+  assert.ok(createArgs.includes("--body-file") && createArgs.includes("-"));
+  assert.ok(!createArgs.includes("--body"));
+  assert.equal(createInput, "report body");
   assert.deepEqual(fresh, { created: true, url: "https://github.com/o/r/issues/7" });
 });

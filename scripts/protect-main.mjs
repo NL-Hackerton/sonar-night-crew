@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { loadConfig } from "../src/config.mjs";
-import { run } from "../src/proc.mjs";
+import { run as defaultRun } from "../src/proc.mjs";
 
 const STATUS_CHECK = "sonarqube/quality-gate";
 
@@ -31,9 +31,10 @@ export async function protectTarget(target, deps) {
 }
 
 /** Protect `main` on every configured target repository. */
-export async function protectMain(targets, deps = { run }) {
+export async function protectMain(targets, deps = {}) {
+  const run = deps.run ?? defaultRun;
   const results = [];
-  for (const target of targets) results.push(await protectTarget(target, deps));
+  for (const target of targets) results.push(await protectTarget(target, { run }));
   return results;
 }
 

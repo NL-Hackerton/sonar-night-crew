@@ -14,6 +14,7 @@ export const SELF_REPAIR_TARGET = Object.freeze({
   tests: "test",
   testCommand: "npm ci && npm test",
   buildCommand: null,
+  coverageLane: true,
   constraints: "Node.js 22, ES modules, no TypeScript build step",
   allowList: [
     "javascript:S7767",

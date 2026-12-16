@@ -127,6 +127,12 @@ test("issueLane reads open issues for every target", async () => {
   assert.deepEqual(items.map((item) => item.issueKey), ["A-1", "B-2"]);
 });
 
+test("SELF_REPAIR_TARGET is a coverage-lane self-repair target", () => {
+  assert.equal(SELF_REPAIR_TARGET.name, "crew");
+  assert.equal(SELF_REPAIR_TARGET.sonarProjectKey, "nightshift-crew_sonar-night-crew");
+  assert.equal(SELF_REPAIR_TARGET.coverageLane, true);
+});
+
 test("selfRepairLane reads the crew project", async () => {
   const sonar = {
     async searchIssues({ projectKey }) {

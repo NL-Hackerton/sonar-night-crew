@@ -366,8 +366,8 @@ export async function publishReport({ repo, title, body, run }) {
   if (existing) return { created: false, number: existing.number, url: existing.url };
   const result = await run(
     "gh",
-    ["issue", "create", "--repo", repo, "--title", title, "--body", body],
-    {},
+    ["issue", "create", "--repo", repo, "--title", title, "--body-file", "-"],
+    { input: body },
   );
   if (result.code !== 0) {
     throw new Error(`gh issue create failed: ${(result.stderr || "").trim()}`);

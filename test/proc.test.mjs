@@ -33,8 +33,20 @@ test("run times out and kills the process", async () => {
   assert.equal(result.code, null);
 });
 
-test("run reports a missing command without throwing", async () => {
+test("run rejects an executable outside the allow-list", async () => {
   const result = await run("definitely-not-a-real-command", []);
   assert.equal(result.code, null);
-  assert.match(result.error, /ENOENT|not found/i);
+  assert.match(result.error, /command not allowed/);
+});
+
+test("run rejects model-supplied arguments that start with a dash", async () => {
+  const result = await run("node", ["-x"], { modelArgs: true });
+  assert.equal(result.code, null);
+  assert.match(result.error, /must not start with "-"/);
+});
+
+test("run accepts model-supplied data without leading dashes", async () => {
+  const result = await run("node", [], { input: "console.log('ok')", modelArgs: true });
+  assert.equal(result.code, 0);
+  assert.equal(result.stdout.trim(), "ok");
 });

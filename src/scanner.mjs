@@ -111,15 +111,15 @@ export async function runScan(target, { pullRequest } = {}, deps) {
   };
 }
 
-/** Run the target's build command (if any) then its test command via a shell. */
+/** Run the target's build command (if any) then its test command via npm exec. */
 export async function runTests(target, deps) {
   const run = deps.run;
   const cloneDir = resolve(target.cloneDir);
   if (target.buildCommand) {
-    const build = await run("sh", ["-c", target.buildCommand], { cwd: cloneDir });
+    const build = await run("npm", ["exec", "--call", target.buildCommand], { cwd: cloneDir });
     if (build.code !== 0) return resultOf(build);
   }
-  const test = await run("sh", ["-c", target.testCommand], { cwd: cloneDir });
+  const test = await run("npm", ["exec", "--call", target.testCommand], { cwd: cloneDir });
   return resultOf(test);
 }
 
@@ -129,7 +129,7 @@ export async function coverage(target, deps) {
   const cloneDir = resolve(target.cloneDir);
   const result = await run(
     "npx",
-    ["--yes", "c8", "--reporter=lcov", "--", "sh", "-c", target.testCommand],
+    ["--yes", "c8", "--reporter=lcov", "--", "npm", "exec", "--call", target.testCommand],
     { cwd: cloneDir },
   );
   return resultOf(result);

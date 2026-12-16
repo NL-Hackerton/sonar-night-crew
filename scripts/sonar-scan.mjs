@@ -1,12 +1,14 @@
 import { spawnSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv, requireEnv } from "../src/env.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const NODE_BIN = dirname(process.execPath);
+const NPX = join(NODE_BIN, process.platform === "win32" ? "npx.cmd" : "npx");
 
 loadEnv();
-requireEnv(["SONAR_TOKEN"]);
+const { SONAR_TOKEN } = requireEnv(["SONAR_TOKEN"]);
 
 const args = [
   "--yes",
@@ -19,10 +21,10 @@ const args = [
   "-Dsonar.qualitygate.wait=true",
 ];
 
-const result = spawnSync("npx", args, {
+const result = spawnSync(NPX, args, {
   cwd: ROOT,
   stdio: "inherit",
-  env: process.env,
+  env: { PATH: NODE_BIN, SONAR_TOKEN },
 });
 
 if (result.error) {

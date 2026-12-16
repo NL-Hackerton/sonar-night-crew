@@ -9,7 +9,8 @@
       "tests": "test",
       "testCommand": "node ./test/runner.js",
       "buildCommand": null,
-      "constraints": "ECMAScript 3 only; keep big.mjs in sync with big.js",
+      "coverageLane": true,
+      "constraints": "ECMAScript 3 only; keep big.mjs in sync with big.js; Apply the same change to big.mjs, which is the ES module copy of big.js.",
       "allowList": [
         "javascript:S7767",
         "javascript:S7773",
@@ -45,9 +46,9 @@
     "tirionTimeoutSeconds": 900,
     "budgetUSD": 3,
     "diffCaps": {
-      "issue": 200,
-      "coverage": 200,
-      "selfrepair": 200
+      "issue": 40,
+      "coverage": 150,
+      "selfrepair": 60
     }
   }
 }

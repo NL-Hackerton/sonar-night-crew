@@ -128,6 +128,7 @@ export function sonarMcpConfig() {
       transport: "http",
       url: "https://api.sonarcloud.io/mcp",
       bearer_token_env_var: "SONAR_TOKEN",
+      headers: { SONARQUBE_READ_ONLY: "true" },
     },
   };
 }
