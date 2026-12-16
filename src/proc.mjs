@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { homedir } from "node:os";
 import { delimiter, dirname } from "node:path";
+import { DEFAULT_TOOL_DIRS } from "./config.mjs";
 
 /**
  * The only executables the crew may run. The crew builds every argument
@@ -8,31 +9,48 @@ import { delimiter, dirname } from "node:path";
  */
 export const ALLOWED_COMMANDS = new Set(["git", "gh", "npx", "npm", "node", "tirion"]);
 
+/** The system directories appended after the configured tool directories. */
+const SYSTEM_DIRS = ["/usr/bin", "/bin", "/usr/sbin", "/sbin"];
+
+/** Expand a leading `~` (or `~/`) in each tool directory to the home directory. */
+export function expandToolDirs(toolDirs = DEFAULT_TOOL_DIRS) {
+  const home = homedir();
+  return toolDirs.map((dir) => {
+    if (dir === "~") return home;
+    if (dir.startsWith("~/")) return home + dir.slice(1);
+    return dir;
+  });
+}
+
 /**
- * The `PATH` child processes run with: the directory of the running Node binary
- * plus the standard system directories. It never uses the inherited `PATH`, so
- * a writable directory on the parent's path cannot swap in an attacker-controlled
- * binary (javascript:S4036, jssecurity:S8705).
+ * The `PATH` child processes run with: the directory of the running Node binary,
+ * the configured tool directories, then the standard system directories. It never
+ * uses the inherited `PATH`, so a writable directory on the parent's path cannot
+ * swap in an attacker-controlled binary (javascript:S4036, jssecurity:S8705).
  */
-export const FIXED_PATH = [
-  dirname(process.execPath),
-  "/usr/bin",
-  "/bin",
-  "/usr/sbin",
-  "/sbin",
-].join(delimiter);
+export function buildPath(toolDirs = DEFAULT_TOOL_DIRS) {
+  return [dirname(process.execPath), ...expandToolDirs(toolDirs), ...SYSTEM_DIRS].join(delimiter);
+}
 
 /**
  * Environment for a child process: a fixed `PATH`, a `HOME` (npm, npx, git and
  * gh all need it) and any extra variables such as `SONAR_TOKEN`. The extra
  * variables cannot weaken `PATH` back to an inherited value.
  */
-export function safeEnv(extra = {}) {
-  return { ...extra, HOME: extra.HOME ?? homedir(), PATH: FIXED_PATH };
+export function safeEnv(extra = {}, toolDirs = DEFAULT_TOOL_DIRS) {
+  return { ...extra, HOME: extra.HOME ?? homedir(), PATH: buildPath(toolDirs) };
 }
 
 function rejection(message) {
   return { code: null, stdout: "", stderr: message, timedOut: false, error: message };
+}
+
+/**
+ * Bind `toolDirs` so every spawned command uses the one PATH without each call
+ * site repeating the configuration.
+ */
+export function runWithToolDirs(toolDirs = DEFAULT_TOOL_DIRS) {
+  return (cmd, args, options = {}) => run(cmd, args, { ...options, toolDirs });
 }
 
 /**
@@ -44,7 +62,7 @@ function rejection(message) {
  * every argument is treated as model-supplied data, and an argument that starts
  * with `-` is rejected so a model cannot inject extra CLI flags.
  */
-export function run(cmd, args, { cwd, env, timeoutMs, input, modelArgs = false } = {}) {
+export function run(cmd, args, { cwd, env, timeoutMs, input, modelArgs = false, toolDirs = DEFAULT_TOOL_DIRS } = {}) {
   return new Promise((resolvePromise) => {
     if (!ALLOWED_COMMANDS.has(cmd)) {
       resolvePromise(rejection(`command not allowed: ${cmd}`));
@@ -63,10 +81,11 @@ export function run(cmd, args, { cwd, env, timeoutMs, input, modelArgs = false }
       argv.push(arg);
     }
 
+    const path = buildPath(toolDirs);
     const detached = process.platform !== "win32";
     const child = spawn(cmd, argv, {
       cwd,
-      env: safeEnv(env),
+      env: safeEnv(env, toolDirs),
       stdio: ["pipe", "pipe", "pipe"],
       detached,
     });
@@ -108,6 +127,11 @@ export function run(cmd, args, { cwd, env, timeoutMs, input, modelArgs = false }
     child.stdin.on("error", () => {});
 
     child.on("error", (error) => {
+      if (error.code === "ENOENT") {
+        const message = `could not spawn ${cmd}: ${error.message} (searched PATH: ${path})`;
+        finish({ code: null, stdout, stderr: message, timedOut, error: message });
+        return;
+      }
       finish({ code: null, stdout, stderr, timedOut, error: error.message });
     });
 

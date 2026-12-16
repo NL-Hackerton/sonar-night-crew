@@ -14,7 +14,9 @@ import {
   tirionEnvNames,
   tirionProfile,
   tirionSandbox,
+  tirionSandboxPolicy,
 } from "../src/tirion.mjs";
+import { buildPath } from "../src/proc.mjs";
 
 test("tirionArgs builds the tirion CLI argument vector", () => {
   assert.deepEqual(tirionArgs({ timeoutSec: 900, mcpConfigPath: "mcp.json", model: "deepseek-v4-pro" }), [
@@ -37,12 +39,11 @@ test("tirionArgs defaults the base model and rejects bad input", () => {
   assert.throws(() => tirionArgs({ timeoutSec: 10, mcpConfigPath: "m.json", model: "" }), /model/);
 });
 
-test("tirionEnvNames includes HOME and PATH plus TIRION_HOME and SONAR_TOKEN when set", () => {
-  assert.deepEqual(tirionEnvNames({}), ["HOME", "PATH"]);
-  assert.deepEqual(tirionEnvNames({ TIRION_HOME: "", SONAR_TOKEN: "" }), ["HOME", "PATH"]);
+test("tirionEnvNames includes HOME plus TIRION_HOME and SONAR_TOKEN when set", () => {
+  assert.deepEqual(tirionEnvNames({}), ["HOME"]);
+  assert.deepEqual(tirionEnvNames({ TIRION_HOME: "", SONAR_TOKEN: "" }), ["HOME"]);
   assert.deepEqual(tirionEnvNames({ TIRION_HOME: "/home/tirion", SONAR_TOKEN: "tok" }), [
     "HOME",
-    "PATH",
     "TIRION_HOME",
     "SONAR_TOKEN",
   ]);
@@ -60,6 +61,19 @@ test("tirionSandbox is a local sandbox with no inherited environment", () => {
   const sandbox = tirionSandbox({ cwd: "/tmp/target", env: {} });
   assert.equal(sandbox.mode, "local");
   assert.throws(() => tirionSandbox({ env: {} }), /cwd/);
+});
+
+test("tirionSandboxPolicy sets the fixed PATH from toolDirs and never copies host PATH", () => {
+  const policy = tirionSandboxPolicy({
+    cwd: "/tmp/target",
+    env: { SONAR_TOKEN: "tok" },
+    toolDirs: ["/opt/homebrew/bin"],
+  });
+  assert.equal(policy.mode, "local");
+  assert.equal(policy.inheritEnv, false);
+  assert.equal(policy.env.PATH, buildPath(["/opt/homebrew/bin"]));
+  assert.deepEqual(policy.secretEnv, ["HOME", "SONAR_TOKEN"]);
+  assert.ok(!policy.secretEnv.includes("PATH"));
 });
 
 test("parseTirionResult parses the result JSON and prefers turn usage", () => {

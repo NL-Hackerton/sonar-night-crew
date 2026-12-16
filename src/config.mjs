@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const DEFAULT_CONFIG_PATH = resolve(ROOT, "crew.config.json");
 
+/** Tool directories prepended to the fixed PATH (a leading `~` expands to the home directory). */
+export const DEFAULT_TOOL_DIRS = ["/opt/homebrew/bin", "/usr/local/bin", "~/.local/bin"];
+
 const TARGET_STRING_FIELDS = [
   "name",
   "repo",
@@ -81,6 +84,13 @@ export function validateConfig(config) {
     }
   }
 
+  if (
+    config.toolDirs !== undefined &&
+    (!Array.isArray(config.toolDirs) || config.toolDirs.some((dir) => !isNonEmptyString(dir)))
+  ) {
+    errors.push("toolDirs must be an array of non-empty strings");
+  }
+
   return { ok: errors.length === 0, errors, config: errors.length === 0 ? config : null };
 }
 
@@ -104,5 +114,5 @@ export function loadConfig(path = DEFAULT_CONFIG_PATH) {
   if (!result.ok) {
     throw new Error(`Invalid config ${path}: ${result.errors.join("; ")}`);
   }
-  return result.config;
+  return { ...result.config, toolDirs: result.config.toolDirs ?? DEFAULT_TOOL_DIRS };
 }

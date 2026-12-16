@@ -203,7 +203,7 @@ export async function fixImpl({ input, previous }, deps = {}) {
     try {
       tirionResult = await deps.tirion(
         { cwd: target.cloneDir, task, timeoutSec: shift.tirionTimeoutSeconds },
-        { mcpConfigPath: shift.mcpConfigPath },
+        { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs },
       );
     } catch (error) {
       ledger?.append({ issueKey: item.issueKey, target: item.target, status: "failed", reason: `tirion error: ${error.message}` });
@@ -355,7 +355,7 @@ export async function reworkImpl({ input, previous }, deps = {}) {
   try {
     reworkResult = await deps.tirion(
       { cwd: target.cloneDir, task, timeoutSec: shift.tirionTimeoutSeconds },
-      { mcpConfigPath: shift.mcpConfigPath },
+      { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs },
     );
   } catch (error) {
     ledger?.append({ issueKey: item.issueKey, target: item.target, status: "failed", reason: `rework tirion error: ${error.message}` });

@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { homedir } from "node:os";
-import { FIXED_PATH, run, safeEnv } from "../src/proc.mjs";
+import { delimiter, dirname } from "node:path";
+import { DEFAULT_TOOL_DIRS } from "../src/config.mjs";
+import { buildPath, expandToolDirs, run, runWithToolDirs, safeEnv } from "../src/proc.mjs";
 
 test("run captures stdout, stderr and a non-zero exit code", async () => {
   const result = await run(
@@ -62,12 +64,12 @@ test("safeEnv uses a fixed PATH, a HOME and passes extra variables through", () 
   const env = safeEnv({ SONAR_TOKEN: "tok" });
   assert.equal(env.SONAR_TOKEN, "tok");
   assert.equal(env.HOME, homedir());
-  assert.equal(env.PATH, FIXED_PATH);
+  assert.equal(env.PATH, buildPath());
 });
 
 test("safeEnv never inherits a caller-supplied PATH", () => {
   const env = safeEnv({ PATH: "/attacker-controlled" });
-  assert.equal(env.PATH, FIXED_PATH);
+  assert.equal(env.PATH, buildPath());
   assert.equal(env.HOME, homedir());
 });
 
@@ -78,6 +80,48 @@ test("run passes the fixed PATH and HOME to the child", async () => {
   );
   assert.equal(result.code, 0);
   const seen = JSON.parse(result.stdout.trim());
-  assert.equal(seen.path, FIXED_PATH);
+  assert.equal(seen.path, buildPath());
   assert.equal(seen.home, homedir());
+});
+
+test("buildPath puts the Node directory, tool dirs, then the system dirs", () => {
+  const parts = buildPath(["a", "b"]).split(delimiter);
+  assert.equal(parts[0], dirname(process.execPath));
+  assert.equal(parts[1], "a");
+  assert.equal(parts[2], "b");
+  assert.deepEqual(parts.slice(-4), ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]);
+});
+
+test("buildPath defaults to the configured tool directories with ~ expanded", () => {
+  const parts = buildPath().split(delimiter);
+  assert.deepEqual(parts.slice(1, 1 + DEFAULT_TOOL_DIRS.length), expandToolDirs(DEFAULT_TOOL_DIRS));
+});
+
+test("expandToolDirs expands a leading ~ to the home directory", () => {
+  assert.deepEqual(expandToolDirs(["~", "~/bin", "/usr/bin"]), [
+    homedir(),
+    `${homedir()}/bin`,
+    "/usr/bin",
+  ]);
+});
+
+test("safeEnv builds PATH from the supplied toolDirs", () => {
+  const env = safeEnv({}, ["/custom/tools"]);
+  assert.equal(env.PATH, buildPath(["/custom/tools"]));
+  assert.ok(env.PATH.includes("/custom/tools"));
+});
+
+test("runWithToolDirs binds toolDirs into the child PATH", async () => {
+  const bound = runWithToolDirs(["/opt/homebrew/bin"]);
+  const result = await bound("node", ["-e", "console.log(process.env.PATH)"]);
+  assert.equal(result.code, 0);
+  assert.equal(result.stdout.trim(), buildPath(["/opt/homebrew/bin"]));
+});
+
+test("run reports the command and PATH when the command cannot be spawned", async () => {
+  const result = await run("node", ["-e", ""], { cwd: "/definitely-not-a-real-dir-xyz" });
+  assert.equal(result.code, null);
+  assert.match(result.error, /could not spawn node/);
+  assert.match(result.error, /searched PATH:/);
+  assert.ok(result.error.includes(buildPath()));
 });

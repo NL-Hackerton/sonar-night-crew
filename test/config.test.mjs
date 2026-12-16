@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { validateConfig, loadConfig } from "../src/config.mjs";
+import { validateConfig, loadConfig, DEFAULT_TOOL_DIRS } from "../src/config.mjs";
 
 function validConfig() {
   return {
@@ -111,6 +111,48 @@ test("loadConfig throws on invalid JSON and invalid config", () => {
   try {
     assert.throws(() => loadConfig(badJson), /Invalid JSON/);
     assert.throws(() => loadConfig(badConfig), /Invalid config/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("validateConfig accepts an explicit toolDirs array", () => {
+  const config = validConfig();
+  config.toolDirs = ["/opt/homebrew/bin", "~/.local/bin"];
+  assert.equal(validateConfig(config).ok, true);
+});
+
+test("validateConfig rejects malformed toolDirs", () => {
+  const badType = validConfig();
+  badType.toolDirs = "/opt/homebrew/bin";
+  assert.equal(validateConfig(badType).ok, false);
+
+  const badEntry = validConfig();
+  badEntry.toolDirs = ["/opt/homebrew/bin", ""];
+  const result = validateConfig(badEntry);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes("toolDirs")));
+});
+
+test("loadConfig applies the default toolDirs when absent", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-config-"));
+  const file = join(dir, "crew.config.json");
+  writeFileSync(file, JSON.stringify(validConfig()));
+  try {
+    assert.deepEqual(loadConfig(file).toolDirs, DEFAULT_TOOL_DIRS);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("loadConfig keeps an explicit toolDirs array", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-config-"));
+  const file = join(dir, "crew.config.json");
+  const config = validConfig();
+  config.toolDirs = ["/custom/tools"];
+  writeFileSync(file, JSON.stringify(config));
+  try {
+    assert.deepEqual(loadConfig(file).toolDirs, ["/custom/tools"]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

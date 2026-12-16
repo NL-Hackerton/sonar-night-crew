@@ -6,6 +6,8 @@ import {
   SubagentSupervisor,
   createShellSubagentProfile,
 } from "@future-agi/omega-core";
+import { DEFAULT_TOOL_DIRS } from "./config.mjs";
+import { buildPath } from "./proc.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,13 +49,14 @@ export function tirionArgs({ timeoutSec, mcpConfigPath, model = DEFAULT_TIRION_M
 }
 
 /**
- * The host environment names Tirion gets: `HOME` and `PATH` always, plus
- * `TIRION_HOME` and `SONAR_TOKEN` when set. The Sonar token reaches the worker
- * only so the hosted SonarQube MCP server can authenticate; it is never logged.
+ * The host environment names Tirion gets: `HOME` always, plus `TIRION_HOME` and
+ * `SONAR_TOKEN` when set. `PATH` is not copied from the host; the sandbox sets it
+ * from the configured tool directories. The Sonar token reaches the worker only so
+ * the hosted SonarQube MCP server can authenticate; it is never logged.
  * The sandbox copies these by name with `inheritEnv: false`, so nothing else leaks in.
  */
 export function tirionEnvNames(env = process.env) {
-  const names = ["HOME", "PATH"];
+  const names = ["HOME"];
   for (const name of ["TIRION_HOME", "SONAR_TOKEN"]) {
     if (env && typeof env[name] === "string" && env[name] !== "") {
     	names.push(name);
@@ -73,17 +76,23 @@ export function tirionProfile({ timeoutSec, mcpConfigPath, model = DEFAULT_TIRIO
   });
 }
 
-/** Local sandbox rooted at the target worktree, passing no inherited environment. */
-export function tirionSandbox({ cwd, env = process.env } = {}) {
+/** Sandbox policy rooted at the target worktree, passing no inherited environment. */
+export function tirionSandboxPolicy({ cwd, env = process.env, toolDirs = DEFAULT_TOOL_DIRS } = {}) {
   if (typeof cwd !== "string" || cwd.length === 0) {
     throw new Error("cwd is required");
   }
-  return new LocalSandbox({
+  return {
     mode: "local",
     root: resolve(cwd),
     inheritEnv: false,
+    env: { PATH: buildPath(toolDirs) },
     secretEnv: tirionEnvNames(env),
-  });
+  };
+}
+
+/** Local sandbox rooted at the target worktree with the configured tool PATH. */
+export function tirionSandbox(options = {}) {
+  return new LocalSandbox(tirionSandboxPolicy(options));
 }
 
 function issueLocation(issue) {
@@ -259,7 +268,7 @@ export async function runTirion({ cwd, task, timeoutSec }, deps = {}) {
       store: new FileSubagentSessionStore(deps.storePath ?? DEFAULT_TIRION_STORE_PATH),
     });
   const profile = deps.profile ?? tirionProfile({ timeoutSec, mcpConfigPath, model });
-  const sandbox = deps.sandbox ?? tirionSandbox({ cwd, env });
+  const sandbox = deps.sandbox ?? tirionSandbox({ cwd, env, toolDirs: deps.toolDirs });
 
   try {
     const session = await supervisor.start({ task, profile, sandbox, cwd });

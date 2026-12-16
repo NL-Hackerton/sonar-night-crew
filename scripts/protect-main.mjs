@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { loadConfig } from "../src/config.mjs";
-import { run as defaultRun } from "../src/proc.mjs";
+import { run as defaultRun, runWithToolDirs } from "../src/proc.mjs";
 
 const STATUS_CHECK = "sonarqube/quality-gate";
 
@@ -41,7 +41,8 @@ export async function protectMain(targets, deps = {}) {
 const invoked = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (invoked) {
   try {
-    const results = await protectMain(loadConfig().targets);
+    const config = loadConfig();
+    const results = await protectMain(config.targets, { run: runWithToolDirs(config.toolDirs) });
     for (const result of results) {
       const checks = result.required_status_checks.contexts.join(", ");
       const approvals = result.required_pull_request_reviews.required_approving_review_count;

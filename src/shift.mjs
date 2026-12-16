@@ -18,7 +18,7 @@ import { buildItems, SELF_REPAIR_TARGET } from "./lanes.mjs";
 import { Ledger } from "./ledger.mjs";
 import { ShiftLogger } from "./log.mjs";
 import { crewModel } from "./models.mjs";
-import { run } from "./proc.mjs";
+import { run as procRun, runWithToolDirs } from "./proc.mjs";
 import {
   factsFromLedger,
   publishReport,
@@ -213,7 +213,7 @@ export async function runShift(deps) {
     maxItems,
     patrolIntervalMinutes = DEFAULT_PATROL_INTERVAL_MINUTES,
     repo = CREW_REPO,
-    run: runDep = run,
+    run: runDep = procRun,
     buildItemsFn = buildItems,
     drillPauseStepId = process.env.NIGHTSHIFT_DRILL_PAUSE,
   } = deps;
@@ -274,6 +274,7 @@ export async function main(argv = process.argv.slice(2)) {
   requireEnv(["SONAR_TOKEN", "DEEPSEEK_API_KEY"]);
 
   const config = loadConfig();
+  const run = runWithToolDirs(config.toolDirs);
   const targets = selectTargets(config.targets, args.targets);
   const resumed = continueShift({ shiftId: args.shiftId });
   const shiftId = resumed.shiftId;
@@ -289,7 +290,7 @@ export async function main(argv = process.argv.slice(2)) {
   const workflow = buildWorkflow();
   const app = createApp({
     model,
-    deps: { run, ledger, logger, budget, sonar, scan: runScan, token: process.env.SONAR_TOKEN },
+    deps: { run, ledger, logger, budget, sonar, scan: runScan, token: process.env.SONAR_TOKEN, toolDirs: config.toolDirs },
   });
 
   const reporter = async (facts) => {
@@ -314,6 +315,7 @@ export async function main(argv = process.argv.slice(2)) {
     app,
     workflow,
     reporter,
+    run,
     shiftId,
     startedAt: resumed.startedAt,
     minutes: args.minutes ?? config.shift.shiftLengthMinutes,

@@ -1,4 +1,5 @@
 {
+  "toolDirs": ["/opt/homebrew/bin", "/usr/local/bin", "~/.local/bin"],
   "targets": [
     {
       "name": "big-js",
