@@ -95,6 +95,12 @@ export function validateConfig(config) {
       errors.push("shift.budgetUSD must be a number >= 0");
     }
     if (
+      shift.tirionModel !== undefined &&
+      !isNonEmptyString(shift.tirionModel)
+    ) {
+      errors.push("shift.tirionModel must be a non-empty string");
+    }
+    if (
       shift.coverageItemsPerTarget !== undefined &&
       (!Number.isInteger(shift.coverageItemsPerTarget) || shift.coverageItemsPerTarget < 1)
     ) {

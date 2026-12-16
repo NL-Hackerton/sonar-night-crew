@@ -118,6 +118,19 @@ test("validateConfig accepts optional installCommand and coverageCommand", () =>
   assert.equal(validateConfig(config).config.targets[0].installCommand, "npm ci");
 });
 
+test("validateConfig accepts a tirionModel and rejects a malformed one", () => {
+  const config = validConfig();
+  config.shift.tirionModel = "deepseek-v4-flash";
+  assert.equal(validateConfig(config).ok, true);
+  assert.equal(validateConfig(config).config.shift.tirionModel, "deepseek-v4-flash");
+
+  const bad = validConfig();
+  bad.shift.tirionModel = "";
+  const result = validateConfig(bad);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes("shift.tirionModel")));
+});
+
 test("validateConfig rejects a bad coverageItemsPerTarget", () => {
   const config = validConfig();
   config.shift.coverageItemsPerTarget = 0;

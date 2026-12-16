@@ -163,6 +163,7 @@ export function buildWorkflowInput({ item, target, shift }) {
     shift: {
       mcpConfigPath: shift?.mcpConfigPath,
       tirionTimeoutSeconds: shift?.tirionTimeoutSeconds,
+      tirionModel: shift?.tirionModel,
       diffCap: diffCapFor(shift, item.lane),
       fixCostEstimateUSD: shift?.fixCostEstimateUSD ?? DEFAULT_FIX_COST_ESTIMATE_USD,
     },
@@ -268,7 +269,7 @@ export async function fixImpl({ input, previous }, deps = {}) {
     try {
       tirionResult = await deps.tirion(
         { cwd: target.cloneDir, task, timeoutSec: shift.tirionTimeoutSeconds },
-        { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs },
+        { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs, model: shift.tirionModel },
       );
     } catch (error) {
       return {
@@ -424,7 +425,7 @@ export async function reworkImpl({ input, previous }, deps = {}) {
   try {
     reworkResult = await deps.tirion(
       { cwd: target.cloneDir, task, timeoutSec: shift.tirionTimeoutSeconds },
-      { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs },
+      { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs, model: shift.tirionModel },
     );
   } catch (error) {
     return {

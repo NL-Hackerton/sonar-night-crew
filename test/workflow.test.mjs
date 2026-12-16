@@ -683,3 +683,22 @@ test("buildWorkflowInput resolves the per-lane diff cap and default cost estimat
   assert.equal(input.item.id, "big-js:A-1");
   assert.match(input.triagePrompt, /A-1/);
 });
+
+test("buildWorkflowInput carries the configured tirion model", () => {
+  const input = buildWorkflowInput({ item: issueItem, target, shift: { ...shift, tirionModel: "deepseek-v4-flash" } });
+  assert.equal(input.shift.tirionModel, "deepseek-v4-flash");
+});
+
+test("fixImpl passes the configured tirion model to Tirion", async () => {
+  const run = fakeRun({ "status --porcelain": () => ok(" M big.js\n") });
+  let seen;
+  const tirion = async (args, deps) => {
+    seen = deps;
+    return { sessionId: "sess-2", usd: 0.001, exitCode: 0 };
+  };
+  await fixImpl(
+    { input: workflowInput(issueItem, { tirionModel: "deepseek-v4-flash" }), previous: { decision: "FIX", instruction: "x" } },
+    { ledger: recordingLedger(), run, tirion },
+  );
+  assert.equal(seen.model, "deepseek-v4-flash");
+});

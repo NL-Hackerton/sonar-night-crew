@@ -40,7 +40,7 @@
       "sources": "chance.js",
       "tests": "test",
       "testCommand": "npx ava",
-      "installCommand": "npm ci",
+      "installCommand": "npm install --no-audit --no-fund",
       "buildCommand": null,
       "coverageCommand": "npx --yes c8 --reporter=lcov npx ava",
       "coverageLane": true,
@@ -53,6 +53,7 @@
     "shiftLengthMinutes": 390,
     "patrolIntervalMinutes": 30,
     "tirionTimeoutSeconds": 900,
+    "tirionModel": "deepseek-v4-flash",
     "budgetUSD": 3,
     "coverageItemsPerTarget": 3,
     "diffCaps": {
