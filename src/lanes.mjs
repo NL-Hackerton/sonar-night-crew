@@ -198,8 +198,9 @@ export async function coverageLane(targets, deps = {}) {
  */
 export async function buildItems(targets, ledger, deps = {}) {
   const state = ledger.currentState();
+  const blocked = new Set(deps.baselineBlocked ?? []);
   const ordered = [
-    ...(await issueLane(targets, deps)),
+    ...(await issueLane(targets, deps)).filter((item) => !blocked.has(item.target)),
     ...(await selfRepairLane(deps)),
     ...(await coverageLane(targets, deps)),
   ];

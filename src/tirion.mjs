@@ -49,17 +49,19 @@ export function tirionArgs({ timeoutSec, mcpConfigPath, model = DEFAULT_TIRION_M
 }
 
 /**
- * The host environment names Tirion gets: `HOME` always, plus `TIRION_HOME` and
- * `SONAR_TOKEN` when set. `PATH` is not copied from the host; the sandbox sets it
- * from the configured tool directories. The Sonar token reaches the worker only so
- * the hosted SonarQube MCP server can authenticate; it is never logged.
- * The sandbox copies these by name with `inheritEnv: false`, so nothing else leaks in.
+ * The host environment names Tirion gets: `HOME` always, plus `TIRION_HOME`,
+ * `SONAR_TOKEN` and `DEEPSEEK_API_KEY` when set. `PATH` is not copied from the
+ * host; the sandbox sets it from the configured tool directories. The Sonar token
+ * reaches the worker only so the hosted SonarQube MCP server can authenticate, and
+ * the DeepSeek key reaches it so `--build-provider-profile deepseek` can sign in.
+ * Neither is ever logged. The sandbox copies these by name with
+ * `inheritEnv: false`, so nothing else leaks in.
  */
 export function tirionEnvNames(env = process.env) {
   const names = ["HOME"];
-  for (const name of ["TIRION_HOME", "SONAR_TOKEN"]) {
+  for (const name of ["TIRION_HOME", "SONAR_TOKEN", "DEEPSEEK_API_KEY"]) {
     if (env && typeof env[name] === "string" && env[name] !== "") {
-    	names.push(name);
+      names.push(name);
     }
   }
   return names;
@@ -274,6 +276,7 @@ export async function runTirion({ cwd, task, timeoutSec }, deps = {}) {
     const session = await supervisor.start({ task, profile, sandbox, cwd });
     const record = await supervisor.wait(session.id);
     const stdout = record.result?.stdout ?? "";
+    const stderr = record.result?.stderr ?? "";
     const parsed = parseTirionResult(stdout);
     const exitCode = record.result?.exitCode;
     return {
@@ -283,6 +286,8 @@ export async function runTirion({ cwd, task, timeoutSec }, deps = {}) {
       finalText: parsed?.finalText ?? "",
       exitCode,
       retryable: exitCode === TIRION_RETRY_EXIT_CODE,
+      stdout,
+      stderr,
     };
   } finally {
     supervisor.dispose?.();

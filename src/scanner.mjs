@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { redact } from "./log.mjs";
+import { parseCommand, runCommandSequence } from "./proc.mjs";
 
 const DEFAULT_ORGANIZATION = "nightshift-crew";
 const TAIL_LINES = 30;
@@ -111,15 +112,15 @@ export async function runScan(target, { pullRequest } = {}, deps) {
   };
 }
 
-/** Run the target's build command (if any) then its test command via npm exec. */
+/** Run the target's build command (if any) then its test command, step by step. */
 export async function runTests(target, deps) {
   const run = deps.run;
   const cloneDir = resolve(target.cloneDir);
   if (target.buildCommand) {
-    const build = await run("npm", ["exec", "--call", target.buildCommand], { cwd: cloneDir });
+    const build = await runCommandSequence(run, target.buildCommand, { cwd: cloneDir });
     if (build.code !== 0) return resultOf(build);
   }
-  const test = await run("npm", ["exec", "--call", target.testCommand], { cwd: cloneDir });
+  const test = await runCommandSequence(run, target.testCommand, { cwd: cloneDir });
   return resultOf(test);
 }
 
@@ -128,12 +129,18 @@ export async function coverage(target, deps) {
   const run = deps.run;
   const cloneDir = resolve(target.cloneDir);
   if (target.coverageCommand) {
-    const result = await run("npm", ["exec", "--call", target.coverageCommand], { cwd: cloneDir });
+    const result = await runCommandSequence(run, target.coverageCommand, { cwd: cloneDir });
     return resultOf(result);
   }
+  const steps = parseCommand(target.testCommand);
+  for (const step of steps.slice(0, -1)) {
+    const result = await run(step.cmd, step.args, { cwd: cloneDir });
+    if (result.code !== 0) return resultOf(result);
+  }
+  const testStep = steps[steps.length - 1];
   const result = await run(
     "npx",
-    ["--yes", "c8", "--reporter=lcov", "--", "npm", "exec", "--call", target.testCommand],
+    ["--yes", "c8", "--reporter=lcov", "--", testStep.cmd, ...testStep.args],
     { cwd: cloneDir },
   );
   return resultOf(result);

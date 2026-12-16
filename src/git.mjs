@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { runCommandSequence } from "./proc.mjs";
 
 const CONTEXT = "sonarqube/quality-gate";
 
@@ -45,7 +46,7 @@ export async function ensureInstalled(target, deps) {
   if (!target.installCommand) return { installed: false };
   const cloneDir = targetDir(target);
   if (existsSync(resolve(cloneDir, "node_modules"))) return { installed: false, skipped: true };
-  assertOk(await run("npm", ["exec", "--call", target.installCommand], { cwd: cloneDir }), `install (${target.installCommand})`);
+  assertOk(await runCommandSequence(run, target.installCommand, { cwd: cloneDir }), `install (${target.installCommand})`);
   return { installed: true };
 }
 

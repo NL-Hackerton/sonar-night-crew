@@ -238,6 +238,23 @@ test("coverageLane splits a large file into chunks and respects the per-target c
   assert.deepEqual(items[0].issueKey, coverageIssueKey("big.js", items[0].uncoveredLines));
 });
 
+test("buildItems drops issue-lane items for baseline-blocked targets only", async () => {
+  const sonar = {
+    async searchIssues({ projectKey }) {
+      if (projectKey === SELF_REPAIR_TARGET.sonarProjectKey) return [];
+      return projectKey.endsWith("big-js") ? [issue("A-1")] : [issue("B-1")];
+    },
+    async componentTree() { return { components: [] }; },
+    async sourceLines() { return []; },
+  };
+  const ledger = { currentState: () => new Map() };
+  const items = await buildItems([target("big-js"), target("bignumber-js")], ledger, {
+    sonar,
+    baselineBlocked: ["big-js"],
+  });
+  assert.deepEqual(items.map((item) => item.issueKey), ["B-1"]);
+});
+
 test("buildItems orders issue, self-repair and coverage lanes and filters terminal items", async () => {
   const sonar = {
     async searchIssues({ projectKey }) {

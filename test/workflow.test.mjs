@@ -333,6 +333,40 @@ test("fixImpl records a crew error when Tirion throws", async () => {
   assert.equal(ledger.records[0].crewErrorAttempts, 1);
 });
 
+test("fixImpl records a crew error when Tirion exits non-zero", async () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  const run = fakeRun();
+  const tirion = async () => ({ sessionId: undefined, usd: 0, exitCode: 1, stdout: "", stderr: "missing DEEPSEEK_API_KEY\n" });
+  const result = await fixImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
+    { ledger, logger, run, tirion },
+  );
+  assert.equal(result.decision, "CREW_ERROR");
+  assert.equal(result.crewError, true);
+  assert.equal(ledger.records[0].status, "fixing");
+  assert.equal(ledger.records[1].status, "crew_error");
+  assert.match(ledger.records[1].reason, /tirion failed exit 1: missing DEEPSEEK_API_KEY/);
+  assert.ok(logger.logs.some((log) => /tirion failed big-js:A-1 exit 1/.test(log.event)));
+});
+
+test("fixImpl skips with reason no change when Tirion exits clean but changes nothing", async () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  const run = fakeRun({ "status --porcelain": () => ok("") });
+  const tirion = async () => ({ sessionId: "sess-1", usd: 0.001, exitCode: 0, stdout: "", stderr: "" });
+  const result = await fixImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
+    { ledger, logger, run, tirion },
+  );
+  assert.equal(result.decision, "SKIP");
+  assert.equal(result.reason, "no change");
+  assert.equal(result.committed, false);
+  assert.equal(ledger.records.at(-1).status, "skipped");
+  assert.equal(ledger.records.at(-1).reason, "no change");
+  assert.ok(logger.logs.some((log) => /made no change/.test(log.event)));
+});
+
 test("reworkFailure lists the failing checks", () => {
   const failure = reworkFailure({
     tests: "fail",
@@ -360,7 +394,7 @@ test("verifyImpl runs the full PR gate path when tests pass", async () => {
   let listCount = 0;
   const run = fakeRun({
     "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
-    "exec --call npm test": () => ok("all tests passed\n"),
+    test: () => ok("all tests passed\n"),
     "pr list --head nightshift/A-1 --state all --json number,state,url,isDraft": () => {
       listCount += 1;
       return listCount === 1
@@ -394,7 +428,7 @@ test("verifyImpl records failing tests without pushing a PR", async () => {
   const ledger = recordingLedger();
   const run = fakeRun({
     "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
-    "exec --call npm test": () => ({ code: 1, stdout: "", stderr: "boom" }),
+    test: () => ({ code: 1, stdout: "", stderr: "boom" }),
   });
   const result = await verifyImpl(
     { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
@@ -453,6 +487,41 @@ test("reworkImpl passes through a clean verify and reworks a failed one once", a
   assert.equal(result.reworked, true);
   assert.equal(result.tests, "pass");
   assert.ok(ledger.records.some((r) => r.status === "reworking"));
+});
+
+test("reworkImpl records a crew error when the rework Tirion exits non-zero", async () => {
+  const ledger = recordingLedger();
+  const run = fakeRun();
+  const tirion = async () => ({ sessionId: undefined, usd: 0, exitCode: 1, stdout: "", stderr: "boom\n" });
+  const failed = { decision: "FIX", instruction: "x", tests: "fail", testsTail: "boom", gate: "FAIL", withinCap: true, diff: { added: 1, removed: 0 }, newIssues: [] };
+  const result = await reworkImpl(
+    { input: workflowInput(), previous: failed },
+    { ledger, run, tirion },
+  );
+  assert.equal(result.decision, "CREW_ERROR");
+  assert.match(ledger.records.at(-1).reason, /rework tirion failed exit 1: boom/);
+});
+
+test("verifyImpl installs dependencies before running tests", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-verify-install-"));
+  try {
+    const calls = [];
+    const run = async (cmd, args) => {
+      calls.push([cmd, ...args].join(" "));
+      if (args[0] === "test") return { code: 1, stdout: "", stderr: "boom" };
+      return ok();
+    };
+    const installTarget = { ...target, cloneDir: dir, installCommand: "npm ci" };
+    const input = buildWorkflowInput({ item: issueItem, target: installTarget, shift });
+    const result = await verifyImpl(
+      { input, previous: { decision: "FIX", instruction: "x" } },
+      { run, scan: async () => { throw new Error("must not scan"); }, sonar: {} },
+    );
+    assert.equal(result.tests, "fail");
+    assert.ok(calls.indexOf("npm ci") < calls.indexOf("npm test"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("mergeImpl passes non-FIX through and merges a green PR", async () => {

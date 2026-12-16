@@ -41,6 +41,40 @@ export function safeEnv(extra = {}, toolDirs = DEFAULT_TOOL_DIRS) {
   return { ...extra, HOME: extra.HOME ?? homedir(), PATH: buildPath(toolDirs) };
 }
 
+/**
+ * Parse a configured command string into a sequence of executable/argument steps.
+ * Commands are space-separated with no shell features (no quotes, globs, variables
+ * or redirection); `&&` separates steps that run in sequence.
+ */
+export function parseCommand(command) {
+  if (typeof command !== "string" || command.trim() === "") {
+    throw new Error("command must be a non-empty string");
+  }
+  return command
+    .split("&&")
+    .map((part) => part.trim())
+    .filter((part) => part !== "")
+    .map((part) => {
+      const tokens = part.split(/\s+/).filter((token) => token !== "");
+      return { cmd: tokens[0], args: tokens.slice(1) };
+    });
+}
+
+/**
+ * Run each step of a configured command in sequence with the injected runner,
+ * stopping at the first non-zero exit code. Returns that result, or the last
+ * (successful) one when every step exits zero.
+ */
+export async function runCommandSequence(runFn, command, options = {}) {
+  const steps = parseCommand(command);
+  let last = { code: 0, stdout: "", stderr: "" };
+  for (const step of steps) {
+    last = await runFn(step.cmd, step.args, options);
+    if (last.code !== 0) return last;
+  }
+  return last;
+}
+
 function rejection(message) {
   return { code: null, stdout: "", stderr: message, timedOut: false, error: message };
 }

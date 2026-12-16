@@ -6,13 +6,18 @@ import { join } from "node:path";
 import {
   CREW_REPO,
   attachMcpConfigPath,
+  baselinesPath,
   createShiftId,
   continueShift,
+  ensureBaselines,
+  loadBaselines,
   mainGateStatuses,
   makeReporter,
   parseShiftArgs,
   restartEvents,
   runShift,
+  runTargetBaseline,
+  saveBaselines,
   selectTargets,
   sonarMcpConfig,
   unfinishedCheckpoints,
@@ -80,7 +85,7 @@ test("sonarMcpConfig points at the hosted server and keeps the token in env", ()
   assert.equal(config.sonarqube.transport, "http");
   assert.equal(config.sonarqube.url, "https://api.sonarcloud.io/mcp");
   assert.equal(config.sonarqube.bearer_token_env_var, "SONAR_TOKEN");
-  assert.deepEqual(config.sonarqube.headers, { SONARQUBE_READ_ONLY: "true" });
+  assert.deepEqual(config.sonarqube.http_headers, { SONARQUBE_READ_ONLY: "true" });
   assert.ok(!JSON.stringify(config).includes("secret-value"));
 });
 
@@ -163,6 +168,79 @@ test("mainGateStatuses reads the gate and the HEAD SHA per target", async () => 
   assert.deepEqual(gates, [{ target: "big-js", status: "OK", sha: "abc123" }]);
 });
 
+test("baseline state round-trips through the state file", () => {
+  const dir = tmp();
+  try {
+    assert.deepEqual(loadBaselines(dir), {});
+    saveBaselines({ "shift-1": { "big-js": { pass: true, tail: "ok" } } }, dir);
+    assert.deepEqual(loadBaselines(dir), { "shift-1": { "big-js": { pass: true, tail: "ok" } } });
+    assert.match(baselinesPath(dir), /baselines\.json$/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("runTargetBaseline checks out clean main, installs and runs the tests", async () => {
+  const dir = tmp();
+  const calls = [];
+  const run = async (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    return { code: 0, stdout: "", stderr: "" };
+  };
+  try {
+    const cloneDir = join(dir, "target");
+    const result = await runTargetBaseline(
+      { ...target, cloneDir, installCommand: "npm ci", testCommand: "npm test" },
+      { run },
+    );
+    assert.deepEqual(result, { pass: true, tail: "" });
+    assert.ok(calls.some((c) => c.cmd === "git" && c.args[0] === "checkout" && c.args[1] === "main"));
+    assert.ok(calls.some((c) => c.cmd === "git" && c.args[0] === "reset"));
+    assert.ok(calls.some((c) => c.cmd === "npm" && c.args[0] === "ci"));
+    assert.ok(calls.some((c) => c.cmd === "npm" && c.args[0] === "test"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("ensureBaselines runs once per shift and blocks a failing target", async () => {
+  const dir = tmp();
+  const ledger = { records: [], append(record) { this.records.push(record); } };
+  const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+  const run = async (cmd, args) =>
+    cmd === "npm" && args[0] === "test"
+      ? { code: 1, stdout: "", stderr: "ava boom" }
+      : { code: 0, stdout: "", stderr: "" };
+  try {
+    const blocked = await ensureBaselines({
+      targets: [target],
+      ledger,
+      logger,
+      run,
+      shiftId: "shift-1",
+      stateDir: dir,
+    });
+    assert.deepEqual([...blocked], ["big-js"]);
+    assert.equal(ledger.records.length, 1);
+    assert.equal(ledger.records[0].status, "crew_error");
+    assert.match(ledger.records[0].reason, /baseline tests fail: ava boom/);
+    assert.ok(logger.logs.some((log) => /baseline big-js: fail/.test(log.event)));
+
+    const second = await ensureBaselines({
+      targets: [target],
+      ledger,
+      logger,
+      run,
+      shiftId: "shift-1",
+      stateDir: dir,
+    });
+    assert.deepEqual([...second], ["big-js"]);
+    assert.equal(ledger.records.length, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("runShift processes one item, patrols, then writes and publishes the report", async () => {
   const dir = tmp();
   try {
@@ -223,6 +301,7 @@ test("runShift processes one item, patrols, then writes and publishes the report
       workflow: {},
       reporter: async () => "narrative",
       runsDir: join(dir, "runs"),
+      stateDir: join(dir, "state"),
       shiftId: "shift-1",
       startedAt: "2026-01-01T00:00:00Z",
       minutes: 1,

@@ -120,7 +120,7 @@ test("runScan returns failure details and redacts the tail", async () => {
   }
 });
 
-test("runTests runs build then test via npm exec", async () => {
+test("runTests runs the build then the test command as parsed steps", async () => {
   const calls = [];
   const run = async (cmd, args, opts) => {
     calls.push({ cmd, args, opts });
@@ -131,11 +131,10 @@ test("runTests runs build then test via npm exec", async () => {
     { run },
   );
   assert.deepEqual(result, { pass: true, code: 0, tail: "ran" });
-  assert.deepEqual(calls.map((c) => c.args), [
-    ["exec", "--call", "npm run build"],
-    ["exec", "--call", "node ./test/runner.js"],
+  assert.deepEqual(calls.map((c) => [c.cmd, c.args]), [
+    ["npm", ["run", "build"]],
+    ["node", ["./test/runner.js"]],
   ]);
-  assert.ok(calls.every((c) => c.cmd === "npm"));
   assert.ok(calls.every((c) => c.opts.cwd));
 });
 
@@ -165,8 +164,8 @@ test("coverage runs the tests under c8 with lcov", async () => {
   );
   assert.equal(result.pass, true);
   assert.equal(calls[0].cmd, "npx");
-  assert.deepEqual(calls[0].args.slice(0, 3), ["--yes", "c8", "--reporter=lcov"]);
-  assert.ok(calls[0].args.includes("npm") && calls[0].args.includes("--call"));
+  assert.deepEqual(calls[0].args.slice(0, 4), ["--yes", "c8", "--reporter=lcov", "--"]);
+  assert.deepEqual(calls[0].args.slice(4), ["node", "./test/runner.js"]);
 });
 
 test("coverage uses the target's explicit coverageCommand when present", async () => {
@@ -180,6 +179,6 @@ test("coverage uses the target's explicit coverageCommand when present", async (
     { run },
   );
   assert.equal(result.pass, true);
-  assert.equal(calls[0].cmd, "npm");
-  assert.deepEqual(calls[0].args, ["exec", "--call", "npx --yes c8 --reporter=lcov npx ava"]);
+  assert.equal(calls[0].cmd, "npx");
+  assert.deepEqual(calls[0].args, ["--yes", "c8", "--reporter=lcov", "npx", "ava"]);
 });

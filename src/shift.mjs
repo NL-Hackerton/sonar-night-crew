@@ -13,7 +13,7 @@ import { REPORTER_AGENT_ID } from "./agents.mjs";
 import { Budget } from "./budget.mjs";
 import { loadConfig } from "./config.mjs";
 import { loadEnv, requireEnv } from "./env.mjs";
-import { headSha } from "./git.mjs";
+import { ensureClone, ensureInstalled, headSha } from "./git.mjs";
 import { buildItems, SELF_REPAIR_TARGET } from "./lanes.mjs";
 import { Ledger } from "./ledger.mjs";
 import { ShiftLogger } from "./log.mjs";
@@ -28,7 +28,7 @@ import {
   reportTitle,
   writeReportFiles,
 } from "./report.mjs";
-import { runScan } from "./scanner.mjs";
+import { runScan, runTests } from "./scanner.mjs";
 import { SonarClient } from "./sonar.mjs";
 import {
   DEFAULT_RUNS_DIR,
@@ -130,7 +130,7 @@ export function sonarMcpConfig() {
       transport: "http",
       url: "https://api.sonarcloud.io/mcp",
       bearer_token_env_var: "SONAR_TOKEN",
-      headers: { SONARQUBE_READ_ONLY: "true" },
+      http_headers: { SONARQUBE_READ_ONLY: "true" },
     },
   };
 }
@@ -187,6 +187,98 @@ export function unfinishedCheckpoints(runsDir = DEFAULT_RUNS_DIR) {
     .sort((a, b) => a.savedAt.localeCompare(b.savedAt));
 }
 
+/** The file that stores each shift's per-target baseline (pass/fail + tail). */
+export function baselinesPath(stateDir = DEFAULT_STATE_DIR) {
+  return resolve(stateDir, "baselines.json");
+}
+
+/** Read the baseline state file, tolerating a missing or corrupt file. */
+export function loadBaselines(stateDir = DEFAULT_STATE_DIR) {
+  const file = baselinesPath(stateDir);
+  if (!existsSync(file)) return {};
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+/** Persist the baseline state file. */
+export function saveBaselines(baselines, stateDir = DEFAULT_STATE_DIR) {
+  const file = baselinesPath(stateDir);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(baselines, null, 2)}\n`);
+  return baselines;
+}
+
+/** Run one target's tests once on a clean `main` and return its pass/fail baseline. */
+export async function runTargetBaseline(target, deps = {}) {
+  const run = deps.run;
+  await ensureClone(target, { run });
+  await run("git", ["checkout", "main"], { cwd: resolve(target.cloneDir) });
+  await run("git", ["reset", "--hard", "origin/main"], { cwd: resolve(target.cloneDir) });
+  await ensureInstalled(target, { run });
+  const result = await runTests(target, { run });
+  return { pass: result.pass, tail: result.tail };
+}
+
+/**
+ * Ensure every target has a baseline for this shift, once per shift, and return
+ * the set of target names whose baseline failed. A failing (or unrun) baseline is
+ * recorded in the ledger as a crew error so the morning report shows it instead of
+ * blaming each of that target's issue fixes.
+ */
+export async function ensureBaselines({
+  targets,
+  ledger,
+  logger,
+  run,
+  shiftId,
+  stateDir = DEFAULT_STATE_DIR,
+} = {}) {
+  const baselines = loadBaselines(stateDir);
+  const blocked = new Set();
+  for (const target of targets ?? []) {
+    const existing = baselines[shiftId]?.[target.name];
+    if (existing) {
+      if (existing.pass !== true) blocked.add(target.name);
+      continue;
+    }
+    let result;
+    try {
+      result = await runTargetBaseline(target, { run });
+    } catch (error) {
+      baselines[shiftId] ??= {};
+      baselines[shiftId][target.name] = { pass: false, tail: `baseline error: ${error.message}` };
+      saveBaselines(baselines, stateDir);
+      blocked.add(target.name);
+      ledger?.append({
+        issueKey: `baseline:${target.name}`,
+        target: target.name,
+        status: "crew_error",
+        reason: `baseline error: ${error.message}`,
+      });
+      logger?.log("Scout", `baseline error for ${target.name}: ${error.message}`);
+      continue;
+    }
+    baselines[shiftId] ??= {};
+    baselines[shiftId][target.name] = { pass: result.pass, tail: result.tail };
+    saveBaselines(baselines, stateDir);
+    logger?.log("Scout", `baseline ${target.name}: ${result.pass ? "pass" : "fail"}`);
+    if (!result.pass) {
+      blocked.add(target.name);
+      ledger?.append({
+        issueKey: `baseline:${target.name}`,
+        target: target.name,
+        status: "crew_error",
+        reason: `baseline tests fail: ${result.tail}`,
+      });
+      logger?.log("Scout", `baseline tests fail for ${target.name}: ${result.tail}`);
+    }
+  }
+  return blocked;
+}
+
 /** The main-branch gate status and HEAD SHA for each target. */
 export async function mainGateStatuses(targets, sonar, deps = {}) {
   const results = [];
@@ -220,6 +312,7 @@ export async function runShift(deps) {
     reporter,
     publish = publishReport,
     runsDir = DEFAULT_RUNS_DIR,
+    stateDir = DEFAULT_STATE_DIR,
     shiftId,
     startedAt,
     now = () => new Date(),
@@ -240,12 +333,14 @@ export async function runShift(deps) {
     await runOrResume(record.input, { app, workflow, logger, runsDir, drillPauseStepId });
   }
 
+  const baselineBlocked = await ensureBaselines({ targets, ledger, logger, run: runDep, shiftId, stateDir });
+
   for (;;) {
     if (deadline !== null && now() >= deadline) break;
     if (maxItems !== undefined && processed >= maxItems) break;
     if (!budget.canSpend(0)) break;
 
-    const items = await buildItemsFn(targets, ledger, { sonar, shift: config.shift });
+    const items = await buildItemsFn(targets, ledger, { sonar, shift: config.shift, baselineBlocked });
     if (items.length === 0) {
       const gates = await mainGateStatuses(targets, sonar, { run: runDep });
       logger.log("Scout", `patrol: nothing to do, gates ${JSON.stringify(gates)}`);

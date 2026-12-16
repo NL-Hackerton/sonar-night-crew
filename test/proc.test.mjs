@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { homedir } from "node:os";
 import { delimiter, dirname } from "node:path";
 import { DEFAULT_TOOL_DIRS } from "../src/config.mjs";
-import { buildPath, expandToolDirs, run, runWithToolDirs, safeEnv } from "../src/proc.mjs";
+import { buildPath, expandToolDirs, parseCommand, run, runCommandSequence, runWithToolDirs, safeEnv } from "../src/proc.mjs";
 
 test("run captures stdout, stderr and a non-zero exit code", async () => {
   const result = await run(
@@ -124,4 +124,51 @@ test("run reports the command and PATH when the command cannot be spawned", asyn
   assert.match(result.error, /could not spawn node/);
   assert.match(result.error, /searched PATH:/);
   assert.ok(result.error.includes(buildPath()));
+});
+
+test("parseCommand splits a command into an executable and its arguments", () => {
+  assert.deepEqual(parseCommand("npx ava"), [{ cmd: "npx", args: ["ava"] }]);
+  assert.deepEqual(parseCommand("npx --yes c8 --reporter=lcov npx ava"), [
+    { cmd: "npx", args: ["--yes", "c8", "--reporter=lcov", "npx", "ava"] },
+  ]);
+  assert.deepEqual(parseCommand("  node   ./test/runner.js  "), [{ cmd: "node", args: ["./test/runner.js"] }]);
+});
+
+test("parseCommand splits && into a sequence of steps", () => {
+  assert.deepEqual(parseCommand("npm ci && npm test"), [
+    { cmd: "npm", args: ["ci"] },
+    { cmd: "npm", args: ["test"] },
+  ]);
+  assert.deepEqual(parseCommand("npm run build && npm test && node x.js"), [
+    { cmd: "npm", args: ["run", "build"] },
+    { cmd: "npm", args: ["test"] },
+    { cmd: "node", args: ["x.js"] },
+  ]);
+});
+
+test("parseCommand rejects an empty command", () => {
+  assert.throws(() => parseCommand(""), /non-empty string/);
+  assert.throws(() => parseCommand("   "), /non-empty string/);
+  assert.throws(() => parseCommand(undefined), /non-empty string/);
+});
+
+test("runCommandSequence stops at the first non-zero step", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args.join(" "));
+    return args[0] === "test"
+      ? { code: 1, stdout: "", stderr: "boom" }
+      : { code: 0, stdout: "", stderr: "" };
+  };
+  const result = await runCommandSequence(run, "npm ci && npm test && node x.js", { cwd: "/tmp/x" });
+  assert.equal(result.code, 1);
+  assert.equal(result.stderr, "boom");
+  assert.deepEqual(calls, ["ci", "test"]);
+});
+
+test("runCommandSequence returns the last result when every step succeeds", async () => {
+  const run = async (cmd, args) => ({ code: 0, stdout: args.join(" "), stderr: "" });
+  const result = await runCommandSequence(run, "npm ci && npm test", {});
+  assert.equal(result.code, 0);
+  assert.equal(result.stdout, "test");
 });

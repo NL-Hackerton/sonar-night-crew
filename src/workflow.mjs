@@ -44,7 +44,8 @@ import {
   resetBranch,
   setGateStatus,
 } from "./git.mjs";
-import { coverage, runTests } from "./scanner.mjs";
+import { redact } from "./log.mjs";
+import { coverage, lastLines, runTests } from "./scanner.mjs";
 import { coveragePrompt, issuePrompt, reworkPrompt, runTirion } from "./tirion.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -286,11 +287,27 @@ export async function fixImpl({ input, previous }, deps = {}) {
       usd: tirionResult.usd,
       exitCode: tirionResult.exitCode,
     });
-    logger?.log("Fixer", `tirion fixed ${item.id}`, { sessionId: tirionResult.sessionId, usd: tirionResult.usd });
+    if (tirionResult.exitCode !== 0) {
+      const tail = redact(lastLines(tirionResult.stderr ?? tirionResult.stdout ?? ""));
+      const reason = `tirion failed exit ${tirionResult.exitCode ?? "unknown"}: ${tail}`;
+      logger?.log("Fixer", `tirion failed ${item.id} exit ${tirionResult.exitCode ?? "unknown"}: ${tail}`);
+      return {
+        ...previous,
+        branch,
+        ...recordCrewError({ item, ledger, logger, role: "Fixer", error: new Error(reason) }),
+        reason,
+      };
+    }
+    logger?.log("Fixer", `tirion fixed ${item.id} session ${tirionResult.sessionId ?? "unknown"} $${tirionResult.usd ?? 0}`);
   }
 
   const message = `nightshift: ${item.issueKey} ${item.rule || "coverage"}`;
   const committed = await commitAll(target, message, { run });
+  if (tirionResult && !committed.committed) {
+    ledger?.append({ issueKey: item.issueKey, target: item.target, status: "skipped", reason: "no change" });
+    logger?.log("Fixer", `tirion made no change for ${item.id}; skipping`);
+    return { ...previous, branch, decision: "SKIP", reason: "no change", committed: committed.committed, message };
+  }
   return {
     ...previous,
     branch,
@@ -308,6 +325,8 @@ export async function verifyImpl({ input, previous }, deps = {}) {
   const { item, target, shift } = input;
   const { ledger, logger, sonar } = deps;
   const run = deps.run;
+
+  await ensureInstalled(target, { run });
 
   const testResult = item.lane === "coverage"
     ? await coverage(target, { run })
@@ -432,6 +451,16 @@ export async function reworkImpl({ input, previous }, deps = {}) {
       ...previous,
       ...recordCrewError({ item, ledger, logger, role: "Reworker", error }),
       reason: `rework tirion error: ${error.message}`,
+    };
+  }
+  if (reworkResult.exitCode !== 0) {
+    const tail = redact(lastLines(reworkResult.stderr ?? reworkResult.stdout ?? ""));
+    const reason = `rework tirion failed exit ${reworkResult.exitCode ?? "unknown"}: ${tail}`;
+    logger?.log("Reworker", `rework tirion failed ${item.id} exit ${reworkResult.exitCode ?? "unknown"}: ${tail}`);
+    return {
+      ...previous,
+      ...recordCrewError({ item, ledger, logger, role: "Reworker", error: new Error(reason) }),
+      reason,
     };
   }
   ledger?.append({

@@ -49,6 +49,11 @@ test("tirionEnvNames includes HOME plus TIRION_HOME and SONAR_TOKEN when set", (
   ]);
 });
 
+test("tirionEnvNames passes DEEPSEEK_API_KEY so the provider can authenticate", () => {
+  assert.deepEqual(tirionEnvNames({ DEEPSEEK_API_KEY: "sk-deepseek" }), ["HOME", "DEEPSEEK_API_KEY"]);
+  assert.deepEqual(tirionEnvNames({ DEEPSEEK_API_KEY: "", SONAR_TOKEN: "tok" }), ["HOME", "SONAR_TOKEN"]);
+});
+
 test("tirionProfile launches the tirion command with the given timeout", () => {
   const profile = tirionProfile({ timeoutSec: 60, mcpConfigPath: "mcp.json" });
   assert.equal(profile.id, TIRION_PROFILE_ID);
@@ -113,7 +118,7 @@ test("parseTirionResult returns null for non-JSON output", () => {
   assert.equal(parseTirionResult("42"), null);
 });
 
-function fakeSupervisor({ exitCode = 0, stdout = "{}" } = {}) {
+function fakeSupervisor({ exitCode = 0, stdout = "{}", stderr = "" } = {}) {
   let disposed = false;
   return {
     disposed: () => disposed,
@@ -121,7 +126,7 @@ function fakeSupervisor({ exitCode = 0, stdout = "{}" } = {}) {
       return { id: "omega-session-1" };
     },
     async wait() {
-      return { id: "omega-session-1", result: { exitCode, stdout } };
+      return { id: "omega-session-1", result: { exitCode, stdout, stderr } };
     },
     dispose() {
       disposed = true;
@@ -149,6 +154,8 @@ test("runTirion runs one recorded session and parses the result", async () => {
     finalText: "patched",
     exitCode: 0,
     retryable: false,
+    stdout: RESULT_JSON,
+    stderr: "",
   });
   assert.equal(supervisor.disposed(), true);
 });
@@ -170,6 +177,15 @@ test("runTirion survives an unparseable result", async () => {
   assert.equal(result.status, undefined);
   assert.equal(result.sessionId, undefined);
   assert.equal(result.finalText, "");
+});
+
+test("runTirion surfaces the worker's stderr for diagnostics", async () => {
+  const result = await runTirion(
+    { cwd: "/tmp/target", task: "fix it", timeoutSec: 60 },
+    { mcpConfigPath: "mcp.json", supervisor: fakeSupervisor({ exitCode: 1, stdout: "", stderr: "missing DEEPSEEK_API_KEY\n" }) },
+  );
+  assert.equal(result.exitCode, 1);
+  assert.equal(result.stderr, "missing DEEPSEEK_API_KEY\n");
 });
 
 test("runTirion validates inputs before running anything", async () => {

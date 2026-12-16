@@ -80,7 +80,9 @@ test("ensureInstalled runs the install command once when node_modules is missing
   const result = await ensureInstalled({ cloneDir: dir, installCommand: "npm ci" }, { run });
   assert.deepEqual(result, { installed: true });
   assert.equal(calls.length, 1);
-  assert.deepEqual(calls[0].args, ["exec", "--call", "npm ci"]);
+  assert.equal(calls[0].cmd, "npm");
+  assert.deepEqual(calls[0].args, ["ci"]);
+  assert.equal(calls[0].opts.cwd, dir);
 });
 
 test("ensureInstalled skips install when node_modules exists or no command is set", async () => {
