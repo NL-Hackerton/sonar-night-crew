@@ -1,0 +1,5 @@
+`node scripts/protect-main.mjs` fails with an empty error: `gh` is not found because `FIXED_PATH` in src/proc.mjs only holds the Node binary's directory (on this machine `/opt/homebrew/Cellar/node/<version>/bin`) and the system directories. `gh` and `git` live in `/opt/homebrew/bin`, and `tirion` lives in `~/.local/bin`.
+
+Keep the fixed-PATH design, but make the tool directories explicit configuration: add `toolDirs` to crew.config.json (default `["/opt/homebrew/bin", "/usr/local/bin", "~/.local/bin"]`, with `~` expanded) and build the PATH from: Node binary directory, `toolDirs`, then `/usr/bin:/bin:/usr/sbin:/sbin`. Every child process (proc.run, the scanner, the Tirion subagent sandbox, scripts/sonar-scan.mjs, scripts/protect-main.mjs) must use that same PATH. When a command cannot be spawned (ENOENT), `run` must return an error message that names the command and the PATH it searched, so failures are never silent; scripts must print that message.
+
+Add tests. Run `npm test` and then `node scripts/protect-main.mjs` (it uses the authenticated GitHub CLI and the network) and report its output. Commit with a short message. Do not push.
