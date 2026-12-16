@@ -50,6 +50,7 @@ export async function runReportCommand({
   const paths = writeReportFiles({
     runsDir: reportDirForShift(runsDir, shiftId),
     date: rebuilt.date,
+    shiftId,
     markdown: rebuilt.markdown,
     html: rebuilt.html,
   });

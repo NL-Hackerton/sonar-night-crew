@@ -11,6 +11,7 @@ import {
   buildWorkflowInput,
   checkpointFilePath,
   checkpointSaver,
+  checkpointSteps,
   configureToolJournal,
   createApp,
   createToolkit,
@@ -846,6 +847,59 @@ test("runOrResume deletes the checkpoint when a resumed run ends on a crew error
     assert.equal(calls[0], "resume");
     assert.equal(result.output.result.decision, "CREW_ERROR");
     assert.equal(existsSync(checkpointFilePath(dir, "big-js:A-1")), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("checkpointSteps drops the input node and returns completed and next", () => {
+  assert.deepEqual(
+    checkpointSteps({ completedNodeIds: ["input", "triage", "guard"], nextNodeIds: ["prepare"] }),
+    { completed: ["triage", "guard"], next: ["prepare"] },
+  );
+  assert.deepEqual(checkpointSteps(undefined), { completed: [], next: [] });
+});
+
+test("runOrResume logs one resume line and skipped steps before resuming", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-runorresume-resume-"));
+  const logger = recordingLogger();
+  const order = [];
+  const app = {
+    async runWorkflow() { throw new Error("must not run fresh"); },
+    async resumeWorkflow() { order.push("resume"); return { status: "success" }; },
+  };
+  try {
+    const input = { item: { id: "big-js:A-1" } };
+    const mid = {
+      kind: "workflow.checkpointed",
+      workflowRunId: "r2",
+      checkpoint: {
+        phase: "after_superstep",
+        completedNodeIds: ["input", "triage", "guard", "prepare", "fix"],
+        nextNodeIds: ["verify"],
+        state: { input },
+      },
+    };
+    saveCheckpoint({ runsDir: dir, itemId: "big-js:A-1", input, event: mid, logger });
+    await runOrResume(input, { app, workflow: {}, logger, runsDir: dir });
+
+    assert.equal(order[0], "resume");
+    const resumeLog = logger.logs.find((log) => log.event.startsWith("resumed "));
+    assert.ok(resumeLog);
+    assert.match(resumeLog.event, /resumed big-js:A-1 at step verify \(completed: triage, guard, prepare, fix\)/);
+    assert.deepEqual(resumeLog.data, {
+      itemId: "big-js:A-1",
+      completed: ["triage", "guard", "prepare", "fix"],
+      next: ["verify"],
+    });
+    const skipped = logger.logs.filter((log) => log.event.startsWith("skipped ")).map((log) => log.event);
+    assert.deepEqual(skipped, [
+      "skipped triage: already done before the restart",
+      "skipped guard: already done before the restart",
+      "skipped prepare: already done before the restart",
+      "skipped fix: already done before the restart",
+    ]);
+    assert.ok(logger.logs.indexOf(resumeLog) < logger.logs.findIndex((log) => log.event.startsWith("skipped ")));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -43,9 +43,9 @@ test("reportDate and reportTitle and reportPaths are stable", () => {
   assert.equal(reportDate(new Date(2026, 0, 2, 12, 0, 0)), "2026-01-02");
   assert.equal(reportDate(new Date("2026-12-16T22:17:00Z"), "Asia/Seoul"), "2026-12-17");
   assert.equal(reportTitle("2026-01-02", "shift-1"), "Morning report 2026-01-02 (shift-1)");
-  const paths = reportPaths("/tmp/runs", "2026-01-02");
-  assert.match(paths.md, /morning-report-2026-01-02\.md$/);
-  assert.match(paths.html, /morning-report-2026-01-02\.html$/);
+  const paths = reportPaths("/tmp/runs", "2026-01-02", "shift-1");
+  assert.match(paths.md, /morning-report-2026-01-02-shift-1\.md$/);
+  assert.match(paths.html, /morning-report-2026-01-02-shift-1\.html$/);
 });
 
 test("formatReportTime renders the local time with its zone", () => {
@@ -69,10 +69,11 @@ test("parseReportArgs reads a shift id and rejects a missing one", () => {
   assert.throws(() => parseReportArgs(["--shift-id", " "]), /--shift-id/);
 });
 
-test("timelineFromJsonl reads start, end, gates and restarts from a shift log", () => {
+test("timelineFromJsonl reads start, end, gates, restarts and the restart count", () => {
   const log = [
     JSON.stringify({ ts: "2026-01-01T00:00:00Z", event: "shift started" }),
-    JSON.stringify({ ts: "2026-01-01T00:05:00Z", event: "resumed big-js:A-1 at step fix" }),
+    JSON.stringify({ ts: "2026-01-01T00:05:00Z", event: "shift resumed (started 00:00, restart #1)" }),
+    JSON.stringify({ ts: "2026-01-01T00:06:00Z", event: "resumed big-js:A-1 at step verify (completed: triage, guard, fix)", itemId: "big-js:A-1", completed: ["triage", "guard", "fix"], next: ["verify"] }),
     JSON.stringify({ ts: "2026-01-01T01:00:00Z", event: "shift gates", gates: [{ target: "big-js", status: "OK", sha: "abc" }] }),
     JSON.stringify({ ts: "2026-01-01T01:30:00Z", event: "shift finished" }),
   ].join("\n");
@@ -80,7 +81,8 @@ test("timelineFromJsonl reads start, end, gates and restarts from a shift log", 
     startedAt: "2026-01-01T00:00:00Z",
     endedAt: "2026-01-01T01:30:00Z",
     gates: [{ target: "big-js", status: "OK", sha: "abc" }],
-    restarts: [{ itemId: "big-js:A-1", step: "fix" }],
+    restarts: [{ itemId: "big-js:A-1", step: "verify", completed: ["triage", "guard", "fix"] }],
+    restartCount: 1,
   });
 });
 
@@ -218,6 +220,7 @@ test("writeReportFiles writes both files and returns their paths", () => {
     const paths = writeReportFiles({
       runsDir: dir,
       date: "2026-01-02",
+      shiftId: "shift-1",
       markdown: "# report",
       html: "<html></html>",
     });
@@ -336,6 +339,21 @@ test("renderHtml shows a summary bar and links PRs and SonarQube projects", () =
   assert.match(html, /<h2>Needs you<\/h2>/);
   assert.match(html, /<h2>Merged<\/h2>/);
   assert.match(html, /<h2>Totals<\/h2>/);
+});
+
+test("factsFromLedger carries the restart count and renders it in the Restarts section", () => {
+  const facts = factsFromLedger({
+    ledger: fakeLedger([]),
+    mainGates: [],
+    restarts: [{ itemId: "big-js:A-2", step: "verify", completed: ["guard", "fix"] }],
+    restartCount: 2,
+    shiftId: "shift-1",
+    date: "2026-01-01",
+  });
+  assert.equal(facts.restartCount, 2);
+  assert.match(renderMarkdown(facts), /Shift restarted 2 times\./);
+  assert.match(renderMarkdown(facts), /## Restarts/);
+  assert.match(renderHtml(facts), /Shift restarted 2 times\./);
 });
 
 test("renderMarkdown escapes pipes and keeps reason cells on one line", () => {

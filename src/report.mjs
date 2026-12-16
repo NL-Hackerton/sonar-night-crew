@@ -121,11 +121,12 @@ export function reportDirForShift(runsDir, shiftId) {
   return basename(base) === "dev" ? base : resolve(base, "dev");
 }
 
-/** The two file paths a report writes. */
-export function reportPaths(runsDir, date) {
+/** The two file paths a report writes, keyed by shift so reports never overwrite. */
+export function reportPaths(runsDir, date, shiftId) {
+  const suffix = shiftId ? `-${shiftId}` : "";
   return {
-    md: resolve(runsDir, `morning-report-${date}.md`),
-    html: resolve(runsDir, `morning-report-${date}.html`),
+    md: resolve(runsDir, `morning-report-${date}${suffix}.md`),
+    html: resolve(runsDir, `morning-report-${date}${suffix}.html`),
   };
 }
 
@@ -140,6 +141,7 @@ export function timelineFromJsonl(text) {
   let endedAt;
   let gates = [];
   const restarts = [];
+  let restartCount = 0;
   for (const line of String(text ?? "").split("\n")) {
     if (line.trim() === "") continue;
     let record;
@@ -148,15 +150,27 @@ export function timelineFromJsonl(text) {
     } catch {
       continue;
     }
-    if ((record.event === "shift started" || record.event === "shift resumed") && !startedAt && typeof record.ts === "string") {
+    const event = typeof record.event === "string" ? record.event : "";
+    if ((event === "shift started" || event.startsWith("shift resumed")) && !startedAt && typeof record.ts === "string") {
       startedAt = record.ts;
     }
-    if (record.event === "shift finished" && typeof record.ts === "string") endedAt = record.ts;
-    if (record.event === "shift gates" && Array.isArray(record.gates)) gates = record.gates;
-    const match = /resumed (\S+) at step (.*)/.exec(record.event ?? "");
-    if (match) restarts.push({ itemId: match[1], step: match[2] });
+    if (event.startsWith("shift resumed")) restartCount += 1;
+    if (event === "shift finished" && typeof record.ts === "string") endedAt = record.ts;
+    if (event === "shift gates" && Array.isArray(record.gates)) gates = record.gates;
+    if (event.startsWith("resumed ")) {
+      if (typeof record.itemId === "string") {
+        restarts.push({
+          itemId: record.itemId,
+          step: (Array.isArray(record.next) ? record.next : []).join(", "),
+          completed: Array.isArray(record.completed) ? record.completed : [],
+        });
+      } else {
+        const match = /resumed (\S+) at step (.*)/.exec(event);
+        if (match) restarts.push({ itemId: match[1], step: match[2] });
+      }
+    }
   }
-  return { startedAt, endedAt, gates, restarts };
+  return { startedAt, endedAt, gates, restarts, restartCount };
 }
 
 /** Rebuild the report facts and files for a shift from the ledger and its log alone. */
@@ -168,6 +182,7 @@ export function rebuildReport({ ledger, logText, shiftId, now = () => new Date()
     ledger,
     mainGates: timeline.gates,
     restarts: timeline.restarts,
+    restartCount: timeline.restartCount,
     startedAt: timeline.startedAt,
     endedAt: timeline.endedAt,
     shiftId,
@@ -181,6 +196,7 @@ export function factsFromLedger({
   ledger,
   mainGates = [],
   restarts = [],
+  restartCount = 0,
   startedAt,
   endedAt,
   shiftId,
@@ -245,6 +261,7 @@ export function factsFromLedger({
       reason: record.reason,
     })),
     restarts,
+    restartCount,
     mainGates,
     totals: {
       items: state.length,
@@ -362,15 +379,20 @@ export function renderMarkdown(facts, narrative = "") {
   }
 
   lines.push("", "## Restarts");
-  if (facts.restarts.length === 0) {
+  if (facts.restarts.length === 0 && !facts.restartCount) {
     lines.push("None.");
   } else {
-    lines.push(
-      table(
-        ["Item", "Step"],
-        facts.restarts.map((restart) => [restart.itemId ?? "", restart.step ?? ""]),
-      ),
-    );
+    if (facts.restartCount > 0) {
+      lines.push(`Shift restarted ${facts.restartCount} time${facts.restartCount === 1 ? "" : "s"}.`);
+    }
+    if (facts.restarts.length > 0) {
+      lines.push(
+        table(
+          ["Item", "Step"],
+          facts.restarts.map((restart) => [restart.itemId ?? "", restart.step ?? ""]),
+        ),
+      );
+    }
   }
 
   lines.push("", "## Main gates");
@@ -518,12 +540,15 @@ export function renderHtml(facts, narrative = "") {
         ["Item", "Target", "Rule", "Reason"],
         facts.skips.map((item) => [item.issueKey, item.target, item.rule, oneLineReason(item.reason)]),
       );
+  const restartSummary = facts.restartCount > 0
+    ? `<p>Shift restarted ${facts.restartCount} time${facts.restartCount === 1 ? "" : "s"}.</p>`
+    : "";
   const restartRows = facts.restarts.length === 0
-    ? none
-    : htmlTable(
+    ? (restartSummary || none)
+    : `${restartSummary}${htmlTable(
         ["Item", "Step"],
         facts.restarts.map((restart) => [restart.itemId, restart.step]),
-      );
+      )}`;
   const gateRows = htmlTable(
     ["Target", "Gate", "HEAD SHA"],
     facts.mainGates.map((gate) => [
@@ -592,8 +617,8 @@ ${section("Totals", totalRows)}
 }
 
 /** Write the `.md` and `.html` report files; returns the two paths. */
-export function writeReportFiles({ runsDir, date, markdown, html }) {
-  const paths = reportPaths(runsDir, date);
+export function writeReportFiles({ runsDir, date, shiftId, markdown, html }) {
+  const paths = reportPaths(runsDir, date, shiftId);
   mkdirSync(dirname(paths.md), { recursive: true });
   writeFileSync(paths.md, markdown);
   writeFileSync(paths.html, html);

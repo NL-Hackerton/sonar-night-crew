@@ -36,6 +36,7 @@ import {
   DEFAULT_RUNS_DIR,
   buildWorkflow,
   buildWorkflowInput,
+  checkpointSteps,
   configureToolJournal,
   createApp,
   gateStatus,
@@ -107,11 +108,15 @@ export function saveShiftState(state, stateDir = DEFAULT_STATE_DIR) {
 /** Continue an existing shift (same id and log files) or start a new one. */
 export function continueShift({ stateDir = DEFAULT_STATE_DIR, shiftId, now = () => new Date() } = {}) {
   const existing = loadShiftState(stateDir);
-  if (!shiftId && existing?.shiftId) {
-    return { shiftId: existing.shiftId, startedAt: existing.startedAt, resumed: true };
+  const resume = existing && (shiftId == null || existing.shiftId === shiftId);
+  if (resume) {
+    const restarts = (typeof existing.restarts === "number" ? existing.restarts : 0) + 1;
+    const state = { ...existing, restarts };
+    saveShiftState(state, stateDir);
+    return { shiftId: existing.shiftId, startedAt: existing.startedAt, restarts, resumed: true };
   }
   const id = shiftId ?? createShiftId(now());
-  const state = { shiftId: id, startedAt: new Date(now()).toISOString() };
+  const state = { shiftId: id, startedAt: new Date(now()).toISOString(), restarts: 0 };
   saveShiftState(state, stateDir);
   return { ...state, resumed: false };
 }
@@ -163,6 +168,11 @@ export function makeReporter(app) {
 export function restartEvents(logText) {
   const events = [];
   for (const line of String(logText ?? "").split("\n")) {
+    const detailed = /resumed (\S+) at step (.*?) \(completed: (.*)\)/.exec(line);
+    if (detailed) {
+      events.push({ itemId: detailed[1], step: detailed[2], completed: detailed[3].split(", ").filter(Boolean) });
+      continue;
+    }
     const match = /resumed (\S+) at step (.*)/.exec(line);
     if (match) events.push({ itemId: match[1], step: match[2] });
   }
@@ -369,13 +379,18 @@ export async function runShift(deps) {
     token,
     buildItemsFn = buildItems,
     drillPauseStepId = process.env.NIGHTSHIFT_DRILL_PAUSE,
+    restartCount = 0,
   } = deps;
 
   const deadline = minutes ? now() + minutes * 60000 : null;
   let processed = 0;
+  const itemRestarts = [];
 
   for (const record of unfinishedCheckpoints(runsDir)) {
+    const { completed, next } = checkpointSteps(record.checkpoint);
+    itemRestarts.push({ itemId: record.itemId, step: next.join(", "), completed });
     await runOrResume(record.input, { app, workflow, logger, runsDir, drillPauseStepId });
+    processed += 1;
   }
 
   const baselineBlocked = await ensureBaselines({ targets, ledger, logger, run: runDep, shiftId, stateDir });
@@ -401,7 +416,8 @@ export async function runShift(deps) {
     const result = await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
     budget.addModelCall(2);
 
-    if (ranTirion(result)) {
+    const atItemLimit = maxItems !== undefined && processed >= maxItems;
+    if (ranTirion(result) && !atItemLimit) {
       const waitMs = minMinutesBetweenFixes * 60000;
       const nextFixAt = new Date(new Date(now()).getTime() + waitMs);
       logger.log("Shift", `pacing: next fix at ${formatClock(nextFixAt)}`);
@@ -416,7 +432,8 @@ export async function runShift(deps) {
   const facts = factsFromLedger({
     ledger,
     mainGates,
-    restarts: [],
+    restarts: itemRestarts,
+    restartCount,
     startedAt,
     endedAt,
     shiftId,
@@ -426,7 +443,7 @@ export async function runShift(deps) {
   const markdown = renderMarkdown(facts, narrative);
   const html = renderHtml(facts, narrative);
   const outputDir = reportDirForShift(reportDir, shiftId);
-  const paths = writeReportFiles({ runsDir: outputDir, date, markdown, html });
+  const paths = writeReportFiles({ runsDir: outputDir, date, shiftId, markdown, html });
   logger.log("Shift", `morning report written: ${paths.md}`);
   if (isSmokeShift(shiftId)) {
     logger.log("Shift", "morning report not published (smoke shift)");
@@ -450,7 +467,14 @@ export async function main(argv = process.argv.slice(2)) {
   const resumed = continueShift({ shiftId: args.shiftId });
   const shiftId = resumed.shiftId;
   const logger = new ShiftLogger({ shiftId });
-  logger.log("Shift", resumed.resumed ? "shift resumed" : "shift started", { shiftId });
+  if (resumed.resumed) {
+    logger.log("Shift", `shift resumed (started ${formatClock(new Date(resumed.startedAt))}, restart #${resumed.restarts})`, {
+      startedAt: resumed.startedAt,
+      restarts: resumed.restarts,
+    });
+  } else {
+    logger.log("Shift", "shift started", { startedAt: resumed.startedAt, restarts: resumed.restarts });
+  }
 
   const ledger = new Ledger({ shiftId });
   const sonar = new SonarClient({ token: process.env.SONAR_TOKEN });
@@ -489,6 +513,7 @@ export async function main(argv = process.argv.slice(2)) {
     token: process.env.SONAR_TOKEN,
     shiftId,
     startedAt: resumed.startedAt,
+    restartCount: resumed.restarts,
     minutes: args.minutes ?? config.shift.shiftLengthMinutes,
     maxItems: args.maxItems,
     patrolIntervalMinutes: config.shift.patrolIntervalMinutes,

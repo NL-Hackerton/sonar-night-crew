@@ -71,11 +71,18 @@ test("continueShift resumes an existing state or starts a new one", () => {
     assert.equal(first.resumed, false);
     assert.equal(first.shiftId, "shift-20260101-000000");
     assert.equal(first.startedAt, "2026-01-01T00:00:00.000Z");
+    assert.equal(first.restarts, 0);
 
     const second = continueShift({ stateDir: dir, now: () => new Date("2026-01-02T00:00:00Z") });
     assert.equal(second.resumed, true);
     assert.equal(second.shiftId, first.shiftId);
     assert.equal(second.startedAt, first.startedAt);
+    assert.equal(second.restarts, 1);
+
+    const third = continueShift({ stateDir: dir, shiftId: first.shiftId, now: () => new Date("2026-01-03T00:00:00Z") });
+    assert.equal(third.resumed, true);
+    assert.equal(third.startedAt, first.startedAt);
+    assert.equal(third.restarts, 2);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -137,13 +144,13 @@ test("makeReporter runs the reporter agent by id and returns its text", async ()
 test("restartEvents parses resumed log lines", () => {
   const log = [
     "00:00:00  Workflow  checkpoint saved: completed [guard], next [prepare]",
-    "00:00:01  Workflow  resumed big-js:A-1 at step prepare",
-    "00:00:02  Workflow  resumed crew:C-2 at step fix",
+    "00:00:01  Workflow  resumed big-js:A-1 at step prepare (completed: guard)",
+    "00:00:02  Workflow  resumed crew:C-2 at step fix (completed: triage, guard, prepare)",
     "00:00:03  Scout     scanning",
   ].join("\n");
   assert.deepEqual(restartEvents(log), [
-    { itemId: "big-js:A-1", step: "prepare" },
-    { itemId: "crew:C-2", step: "fix" },
+    { itemId: "big-js:A-1", step: "prepare", completed: ["guard"] },
+    { itemId: "crew:C-2", step: "fix", completed: ["triage", "guard", "prepare"] },
   ]);
   assert.deepEqual(restartEvents(""), []);
 });
@@ -435,7 +442,7 @@ test("runShift processes one item, patrols, then writes and publishes the report
     assert.match(logger.logs.at(-1).event, /shift finished/);
     assert.ok(logger.logs.some((log) => /morning report written: /.test(log.event)));
     assert.ok(logger.logs.some((log) => /morning report published: https:\/\/x\/1/.test(log.event)));
-    assert.ok(readFileSync(join(dir, "runs", "morning-report-2026-01-01.md"), "utf8").includes("# Morning report"));
+    assert.ok(readFileSync(join(dir, "runs", "morning-report-2026-01-01-shift-1.md"), "utf8").includes("# Morning report"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -573,8 +580,8 @@ test("runShift waits between Tirion items and logs the pacing time", async () =>
     });
 
     assert.equal(built, 2);
-    assert.deepEqual(slept, [360000, 360000]);
-    assert.equal(logger.logs.filter((log) => /^pacing: next fix at /.test(log.event)).length, 2);
+    assert.deepEqual(slept, [360000]);
+    assert.equal(logger.logs.filter((log) => /^pacing: next fix at /.test(log.event)).length, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -644,6 +651,75 @@ test("runShift does not pace an item that ends in SKIP at triage", async () => {
   }
 });
 
+test("runShift counts resumed checkpoints toward maxItems and skips pacing", async () => {
+  const dir = tmp();
+  try {
+    const runsDir = join(dir, "state", "runs");
+    mkdirSync(runsDir, { recursive: true });
+    const itemId = "big-js:A-1";
+    writeFileSync(
+      join(runsDir, "big-js-A-1.json"),
+      JSON.stringify({
+        itemId,
+        workflowRunId: "r1",
+        phase: "after_superstep",
+        input: { item: { id: itemId, issueKey: "A-1", target: "big-js", lane: "issue", rule: "javascript:S7767" } },
+        checkpoint: { phase: "after_superstep", completedNodeIds: ["input", "guard"], nextNodeIds: ["prepare"], state: {} },
+        savedAt: "2026-01-01T00:00:00Z",
+      }),
+    );
+
+    const ledger = { currentState: () => new Map(), all: () => [], append() {} };
+    const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+    const sonar = { async qualityGate() { return { projectStatus: { status: "OK" } }; } };
+    const budget = { canSpend: () => true, addModelCall() {} };
+    const started = [];
+    const app = {
+      async runWorkflow() { started.push("run"); return { status: "success" }; },
+      async resumeWorkflow() { started.push("resume"); return { status: "success" }; },
+    };
+    let built = 0;
+    const buildItemsFn = async () => { built += 1; return []; };
+    const slept = [];
+    const sleep = async (ms) => { slept.push(ms); };
+
+    const facts = await runShift({
+      config: { shift: { mcpConfigPath: "mcp.json", tirionTimeoutSeconds: 60, diffCaps: {} } },
+      targets: [target],
+      ledger,
+      logger,
+      sonar,
+      budget,
+      app,
+      workflow: {},
+      reporter: async () => "narrative",
+      runsDir,
+      reportDir: join(dir, "runs"),
+      stateDir: join(dir, "state"),
+      shiftId: "shift-1",
+      startedAt: "2026-01-01T00:00:00Z",
+      restartCount: 1,
+      minutes: null,
+      maxItems: 1,
+      patrolIntervalMinutes: 1,
+      repo: CREW_REPO,
+      run: async () => ({ code: 0, stdout: "", stderr: "" }),
+      sleep,
+      buildItemsFn,
+      publish: async () => ({ created: true, url: "https://x/1" }),
+    });
+
+    assert.deepEqual(started, ["resume"]);
+    assert.equal(built, 0);
+    assert.deepEqual(slept, []);
+    assert.equal(facts.restartCount, 1);
+    const markdown = readFileSync(join(dir, "runs", `morning-report-${facts.date}-shift-1.md`), "utf8");
+    assert.ok(markdown.includes("Shift restarted 1 time."));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("smoke shifts write the report under runs/dev from the shift start date and never publish", async () => {
   const dir = tmp();
   try {
@@ -683,8 +759,8 @@ test("smoke shifts write the report under runs/dev from the shift start date and
 
     assert.equal(publishCalls, 0);
     assert.equal(facts.date, "2026-01-01");
-    assert.ok(readFileSync(join(dir, "runs", "dev", "morning-report-2026-01-01.md"), "utf8").includes("# Morning report"));
-    assert.ok(!existsSync(join(dir, "runs", "morning-report-2026-01-01.md")));
+    assert.ok(readFileSync(join(dir, "runs", "dev", "morning-report-2026-01-01-smoke-6.md"), "utf8").includes("# Morning report"));
+    assert.ok(!existsSync(join(dir, "runs", "morning-report-2026-01-01-smoke-6.md")));
     assert.ok(logger.logs.some((log) => /not published \(smoke shift\)/.test(log.event)));
   } finally {
     rmSync(dir, { recursive: true, force: true });

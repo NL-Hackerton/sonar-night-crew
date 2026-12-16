@@ -62,7 +62,7 @@ test("runReportCommand rebuilds, writes, publishes and logs the report", async (
     assert.equal(result.facts.mainGates[0].status, "OK");
     assert.equal(result.published.url, "https://x/9");
     assert.equal(published[0].title, "Morning report 2026-01-01 (shift-1)");
-    assert.ok(readFileSync(join(dir, "morning-report-2026-01-01.md"), "utf8").includes("# Morning report 2026-01-01"));
+    assert.ok(readFileSync(join(dir, "morning-report-2026-01-01-shift-1.md"), "utf8").includes("# Morning report 2026-01-01"));
     assert.ok(logs.some((line) => /morning report written: /.test(line.event)));
     assert.ok(logs.some((line) => /morning report published: https:\/\/x\/9/.test(line.event)));
   } finally {
@@ -100,7 +100,7 @@ test("runReportCommand writes a smoke shift report under runs/dev and never publ
     assert.equal(publishCalls, 0);
     assert.equal(result.published, null);
     assert.ok(result.paths.md.startsWith(join(dir, "dev")));
-    assert.ok(readFileSync(join(dir, "dev", `morning-report-${result.facts.date}.md`), "utf8").includes("# Morning report"));
+    assert.ok(readFileSync(join(dir, "dev", `morning-report-${result.facts.date}-smoke-9.md`), "utf8").includes("# Morning report"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

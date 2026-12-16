@@ -730,6 +730,13 @@ export function loadCheckpoint(runsDir, itemId) {
   }
 }
 
+/** Completed workflow steps (excluding the synthetic input node) and next steps. */
+export function checkpointSteps(checkpoint) {
+  const completed = (checkpoint?.completedNodeIds ?? []).filter((id) => id !== "input");
+  const next = checkpoint?.nextNodeIds ?? [];
+  return { completed, next };
+}
+
 /**
  * The `onEvent` handler: saves each `workflow.checkpointed` checkpoint and, in a
  * drill, logs and waits 30s once the named step has been checkpointed.
@@ -763,9 +770,22 @@ export async function runOrResume(input, deps = {}) {
     logger?.log("Workflow", `skip ${itemId}: already finished`);
     return null;
   }
-  const result = saved && saved.checkpoint
-    ? await app.resumeWorkflow(workflow, saved.input ?? input, { checkpoint: saved.checkpoint, onEvent })
-    : await app.runWorkflow(workflow, input, { onEvent });
+
+  let result;
+  if (saved?.checkpoint) {
+    const { completed, next } = checkpointSteps(saved.checkpoint);
+    logger?.log("Workflow", `resumed ${itemId} at step ${next.join(", ")} (completed: ${completed.join(", ")})`, {
+      itemId,
+      completed,
+      next,
+    });
+    for (const step of completed) {
+      logger?.log("Workflow", `skipped ${step}: already done before the restart`);
+    }
+    result = await app.resumeWorkflow(workflow, saved.input ?? input, { checkpoint: saved.checkpoint, onEvent });
+  } else {
+    result = await app.runWorkflow(workflow, input, { onEvent });
+  }
 
   if (isCrewErrorResult(result)) {
     rmSync(checkpointFilePath(runsDir, itemId), { force: true });
