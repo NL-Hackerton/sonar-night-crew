@@ -1,0 +1,45 @@
+07:17:41  Shift       shift started
+07:17:42  Scout       baseline error for chancejs: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:
+07:17:46  Workflow    checkpoint saved: completed [input], next [triage]
+07:17:46  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:17:46  Triage      triaged chancejs:coverage:chance.js:18-1387: FIX
+07:17:46  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:17:47  Fixer       crew error for chancejs:coverage:chance.js:18-1387: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:17:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:17:51  Workflow    checkpoint saved: completed [input], next [triage]
+07:17:51  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:17:51  Triage      triaged chancejs:coverage:chance.js:18-1387: FIX
+07:17:51  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:17:52  Fixer       crew error for chancejs:coverage:chance.js:18-1387: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:
+07:17:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:17:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:17:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:17:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:17:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:17:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:17:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:17:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:17:57  Workflow    checkpoint saved: completed [input], next [triage]
+07:17:57  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:17:57  Triage      triaged chancejs:coverage:chance.js:1388-2374: FIX
+07:17:57  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:17:58  Fixer       crew error for chancejs:coverage:chance.js:1388-2374: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:
+07:17:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:17:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:17:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:17:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:17:58  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:17:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:17:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:17:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:18:00  Scout       shift gates
+07:18:01  Shift       morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/morning-report-2026-12-16.md
+07:18:03  Shift       morning report published: https://github.com/NL-Hackerton/sonar-night-crew/issues/4
+07:18:03  Shift       shift finished

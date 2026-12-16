@@ -1,0 +1,45 @@
+{"ts":"2026-12-16T22:17:41.816Z","shiftId":"smoke-6","role":"Shift","event":"shift started"}
+{"ts":"2026-12-16T22:17:42.346Z","shiftId":"smoke-6","role":"Scout","event":"baseline error for chancejs: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:"}
+{"ts":"2026-12-16T22:17:46.133Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T22:17:46.532Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T22:17:46.544Z","shiftId":"smoke-6","role":"Triage","event":"triaged chancejs:coverage:chance.js:18-1387: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T22:17:46.547Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T22:17:47.056Z","shiftId":"smoke-6","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:18-1387: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:","stderr":"error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:\n\t.scannerwork/report-task.txt\n브랜치를 전환하기 전에 변경 사항을 커밋하거나 스태시하십시오.\n중지함\n"}
+{"ts":"2026-12-16T22:17:47.058Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T22:17:47.062Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T22:17:47.065Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T22:17:47.068Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T22:17:47.071Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T22:17:47.528Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T22:17:47.529Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:17:47.531Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:17:51.375Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T22:17:51.825Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T22:17:51.831Z","shiftId":"smoke-6","role":"Triage","event":"triaged chancejs:coverage:chance.js:18-1387: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T22:17:51.835Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T22:17:52.332Z","shiftId":"smoke-6","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:18-1387: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:","stderr":"error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:\n\t.scannerwork/report-task.txt\n브랜치를 전환하기 전에 변경 사항을 커밋하거나 스태시하십시오.\n중지함\n"}
+{"ts":"2026-12-16T22:17:52.334Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T22:17:52.338Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T22:17:52.341Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T22:17:52.346Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T22:17:52.349Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T22:17:53.559Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T22:17:53.560Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:17:53.561Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:17:57.253Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T22:17:57.717Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T22:17:57.724Z","shiftId":"smoke-6","role":"Triage","event":"triaged chancejs:coverage:chance.js:1388-2374: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-16T22:17:57.728Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T22:17:58.250Z","shiftId":"smoke-6","role":"Fixer","event":"crew error for chancejs:coverage:chance.js:1388-2374: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:","stderr":"error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:\n\t.scannerwork/report-task.txt\n브랜치를 전환하기 전에 변경 사항을 커밋하거나 스태시하십시오.\n중지함\n"}
+{"ts":"2026-12-16T22:17:58.252Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T22:17:58.254Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T22:17:58.257Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T22:17:58.259Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T22:17:58.262Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T22:17:59.432Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T22:17:59.433Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:17:59.433Z","shiftId":"smoke-6","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:18:00.186Z","shiftId":"smoke-6","role":"Scout","event":"shift gates","gates":[{"target":"chancejs","status":"OK","sha":"f421451b0d1ecd1d042acc38e92f52408b44cc7b"}]}
+{"ts":"2026-12-16T22:18:01.483Z","shiftId":"smoke-6","role":"Shift","event":"morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/morning-report-2026-12-16.md"}
+{"ts":"2026-12-16T22:18:03.473Z","shiftId":"smoke-6","role":"Shift","event":"morning report published: https://github.com/NL-Hackerton/sonar-night-crew/issues/4"}
+{"ts":"2026-12-16T22:18:03.474Z","shiftId":"smoke-6","role":"Shift","event":"shift finished","totals":{"items":5,"merged":0,"skipped":0,"human":0,"failed":0,"crewErrors":5,"costUsd":0.003781,"startedAt":"2026-12-16T22:17:41.815Z","endedAt":"2026-12-16T22:17:59.434Z","durationMinutes":0}}

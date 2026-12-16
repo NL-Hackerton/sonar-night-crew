@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report 2026-12-16</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { border-bottom: 1px solid #888; padding-bottom: 0.4rem; }
+  h2 { margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+  th, td { border: 1px solid #888; padding: 0.35rem 0.5rem; text-align: left; font-size: 0.9rem; }
+  th { background: #eee; }
+  @media (prefers-color-scheme: dark) { th { background: #333; } }
+  .verdict { font-size: 1.2rem; font-weight: 600; }
+  p { margin: 0.25rem 0; }
+</style>
+</head>
+<body>
+<h1>Morning report 2026-12-16</h1>
+<p class="verdict">Verdict: Needs you</p>
+<p>**Verdict: Needs you — nothing merged; five crew-side errors on chancejs, no failures in the pipeline itself.**
+
+**Needs you:** none listed.
+
+**Merged:** nothing (0 merged, 0 skipped, 0 human, 0 failed).
+
+**Failed and why:** no pipeline failures were recorded.
+
+**Crew-side errors (5, all on chancejs — every item in this shift):**
+- `AaKApGLJzvkN8GK5D8ZI` — `gh pr create` failed after 2 attempts: it was run non-interactively without `--title`/`--body` (or `--fill`), so gh refused and printed its usage text.
+- `AaKApGLJzvkN8GK5D8ZK` — `gh pr merge` failed after 2 attempts: GraphQL reported &quot;Pull Request is still a draft&quot;.
+- `baseline:chancejs` — baseline error: `checkout main` failed because local changes to a file would be overwritten by checkout.
+- `coverage:chance.js:18-1387` — `checkout main` failed after 2 attempts for the same reason (local changes would be overwritten).
+- `coverage:chance.js:1388-2374` — `checkout main` failed after 1 attempt for the same reason.
+
+**Restarts:** none.
+
+**Quality gate:** chancejs main gate OK at sha `f421451b0d1ecd1d042acc38e92f52408b44cc7b`.
+
+**Cost:** $0.003781. Shift ran from 2026-12-16T22:17:41.815Z to 22:17:59.434Z (under a minute).</p>
+<section><h2>Needs you</h2><p>None.</p></section>
+<section><h2>Merged</h2><p>None.</p></section>
+<section><h2>Failures</h2><p>None.</p></section>
+<section><h2>Crew errors</h2><table><thead><tr><th>(item) =&gt; item.issueKey</th><th>(item) =&gt; item.target</th><th>(item) =&gt; item.reason</th><th>(item) =&gt; item.attempts</th></tr></thead><tbody><tr><td>AaKApGLJzvkN8GK5D8ZI</td><td>chancejs</td><td>gh pr create failed: must provide `--title` and `--body` (or `--fill` or `fill-first` or `--fillverbose`) when not running interactively
+
+Usage:  gh pr create [flags]
+
+Flags:
+  -a, --assignee login                    Assign people by their login. Use &quot;@me&quot; to self-assign.
+      --attach file                       Attach an image or video file, in '&lt;file&gt;#&lt;image alt text&gt;' format
+  -B, --base branch                       The branch into which you want your code merged
+  -b, --body string                       Body for the pull request
+  -F, --body-file file                    Read body text from file (use &quot;-&quot; to read from standard input)
+  -d, --draft[=true|false]                Mark pull request as a draft
+      --dry-run[=true|false]              Print details instead of creating the PR. May still push git changes.
+  -e, --editor[=true|false]               Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body.
+  -f, --fill[=true|false]                 Use commit info for title and body
+      --fill-first[=true|false]           Use first commit info for title and body
+      --fill-verbose[=true|false]         Use commits msg+body for description
+  -H, --head branch                       The branch that contains commits for your pull request (default [current branch])
+  -l, --label name                        Add labels by name
+  -m, --milestone name                    Add the pull request to a milestone by name
+      --no-maintainer-edit[=true|false]   Disable maintainer's ability to modify pull request
+  -p, --project title                     Add the pull request to projects by title
+      --recover string                    Recover input from a failed run of create
+  -r, --reviewer handle                   Request reviews from people or teams by their handle
+  -T, --template file                     Template file to use as starting body text
+  -t, --title string                      Title for the pull request
+  -w, --web[=true|false]                  Open the web browser to create a pull request</td><td>2</td></tr><tr><td>AaKApGLJzvkN8GK5D8ZK</td><td>chancejs</td><td>gh pr merge failed: GraphQL: Pull Request is still a draft (mergePullRequest)</td><td>2</td></tr><tr><td>baseline:chancejs</td><td>chancejs</td><td>baseline error: checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:</td><td></td></tr><tr><td>coverage:chance.js:18-1387</td><td>chancejs</td><td>checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:</td><td>2</td></tr><tr><td>coverage:chance.js:1388-2374</td><td>chancejs</td><td>checkout main failed: error: 다음 파일의 로컬 변경 사항을 체크아웃 때문에 덮어 쓰게 됩니다:</td><td>1</td></tr></tbody></table></section>
+<section><h2>Skipped</h2><p>None.</p></section>
+<section><h2>Restarts</h2><p>None.</p></section>
+<section><h2>Main gates</h2><table><thead><tr><th>Target</th><th>Gate</th><th>HEAD SHA</th></tr></thead><tbody><tr><td>chancejs</td><td>OK</td><td>f421451b0d1ecd1d042acc38e92f52408b44cc7b</td></tr></tbody></table></section>
+<section><h2>Totals</h2><table><thead><tr><th>Items</th><th>Merged</th><th>Skipped</th><th>Human</th><th>Failed</th><th>Crew errors</th><th>Cost (USD)</th><th>Started</th><th>Ended</th><th>Duration (min)</th></tr></thead><tbody><tr><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5</td><td>0.003781</td><td>2026-12-16T22:17:41.815Z</td><td>2026-12-16T22:17:59.434Z</td><td>0</td></tr></tbody></table></section>
+</body>
+</html>
