@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { firstMeaningfulLine, truncate } from "./log.mjs";
 import { runCommandSequence } from "./proc.mjs";
@@ -52,15 +52,29 @@ export async function cleanClone(target, run) {
   assertOk(await run("git", ["clean", "-fd"], { cwd: cloneDir }), "clean clone: clean -fd");
 }
 
+function isEmptyDirectory(path) {
+  try {
+    return statSync(path).isDirectory() && readdirSync(path).length === 0;
+  } catch {
+    return false;
+  }
+}
+
+async function cloneTarget(target, run, cloneDir) {
+  const url = `https://github.com/${target.repo}.git`;
+  assertOk(await run("git", ["clone", url, cloneDir], {}), `clone ${url}`);
+  excludeGenerated(target);
+  return { cloned: true };
+}
+
 /** Clone the target if missing, else fetch, clean and fast-forward `main`. */
 export async function ensureClone(target, deps) {
   const run = deps.run;
   const cloneDir = targetDir(target);
-  if (!existsSync(cloneDir)) {
-    const url = `https://github.com/${target.repo}.git`;
-    assertOk(await run("git", ["clone", url, cloneDir], {}), `clone ${url}`);
-    excludeGenerated(target);
-    return { cloned: true };
+  if (!existsSync(cloneDir)) return cloneTarget(target, run, cloneDir);
+  if (!existsSync(resolve(cloneDir, ".git"))) {
+    if (isEmptyDirectory(cloneDir)) return cloneTarget(target, run, cloneDir);
+    throw new Error(`target directory is not a git clone: ${cloneDir}`);
   }
   assertOk(await run("git", ["fetch", "origin"], { cwd: cloneDir }), "fetch origin");
   excludeGenerated(target);

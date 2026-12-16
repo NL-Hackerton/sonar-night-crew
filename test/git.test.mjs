@@ -56,8 +56,39 @@ test("ensureClone clones a missing directory", async () => {
   assert.deepEqual(calls[0].args, ["clone", "https://github.com/owner/repo.git", dir]);
 });
 
+test("ensureClone clones into an existing empty directory", async () => {
+  const dir = join(tmp(), "existing-empty");
+  mkdirSync(dir);
+  const calls = [];
+  const run = async (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    return ok();
+  };
+  const result = await ensureClone(target(dir), { run });
+  assert.deepEqual(result, { cloned: true });
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].args, ["clone", "https://github.com/owner/repo.git", dir]);
+});
+
+test("ensureClone errors on a non-empty directory that is not a clone", async () => {
+  const dir = tmp();
+  writeFileSync(join(dir, "stray.txt"), "content\n");
+  const calls = [];
+  const run = async (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    return ok();
+  };
+  await assert.rejects(ensureClone(target(dir), { run }), (error) => {
+    assert.ok(error.message.includes(dir));
+    assert.ok(!error.message.includes("\n"));
+    return true;
+  });
+  assert.equal(calls.length, 0);
+});
+
 test("ensureClone fetches and fast-forwards an existing clone", async () => {
   const dir = tmp();
+  mkdirSync(join(dir, ".git"));
   const calls = [];
   const run = async (cmd, args, opts) => {
     calls.push({ args, opts });
@@ -416,6 +447,7 @@ test("markReady marks a draft pull request ready", async () => {
 
 test("a failed checkout is a one-line crew error", async () => {
   const dir = tmp();
+  mkdirSync(join(dir, ".git"));
   try {
     const run = async (cmd, args) => {
       if (args[0] === "checkout") {
