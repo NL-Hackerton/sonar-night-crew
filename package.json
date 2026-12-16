@@ -1,0 +1,23 @@
+{
+  "name": "sonar-night-crew",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Overnight SonarQube backlog clearing crew",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "c8 --reporter=lcov --reporter=text node --test test/",
+    "shift": "node src/shift.mjs",
+    "sonar": "node scripts/sonar-scan.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3"
+  }
+}

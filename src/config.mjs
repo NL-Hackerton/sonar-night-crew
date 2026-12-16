@@ -1,0 +1,99 @@
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+export const DEFAULT_CONFIG_PATH = resolve(ROOT, "crew.config.json");
+
+const TARGET_STRING_FIELDS = [
+  "name",
+  "repo",
+  "cloneDir",
+  "sonarProjectKey",
+  "sources",
+  "tests",
+  "testCommand",
+  "constraints",
+];
+
+function isNonEmptyString(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+/**
+ * Pure validation: returns { ok, errors, config }. `config` is the input when
+ * valid, otherwise null.
+ */
+export function validateConfig(config) {
+  const errors = [];
+
+  if (typeof config !== "object" || config === null || Array.isArray(config)) {
+    return { ok: false, errors: ["config must be an object"], config: null };
+  }
+
+  const { targets, shift } = config;
+
+  if (!Array.isArray(targets) || targets.length === 0) {
+    errors.push("targets must be a non-empty array");
+  } else {
+    targets.forEach((target, index) => {
+      const prefix = `targets[${index}]`;
+      if (typeof target !== "object" || target === null || Array.isArray(target)) {
+        errors.push(`${prefix} must be an object`);
+        return;
+      }
+      for (const field of TARGET_STRING_FIELDS) {
+        if (!isNonEmptyString(target[field])) {
+          errors.push(`${prefix}.${field} must be a non-empty string`);
+        }
+      }
+      if (target.buildCommand !== null && !isNonEmptyString(target.buildCommand)) {
+        errors.push(`${prefix}.buildCommand must be a non-empty string or null`);
+      }
+    });
+  }
+
+  if (typeof shift !== "object" || shift === null || Array.isArray(shift)) {
+    errors.push("shift must be an object");
+  } else {
+    for (const [field, minimum] of [
+      ["shiftLengthMinutes", 1],
+      ["patrolIntervalMinutes", 1],
+      ["tirionTimeoutSeconds", 1],
+    ]) {
+      const value = shift[field];
+      if (typeof value !== "number" || !Number.isFinite(value) || value < minimum) {
+        errors.push(`shift.${field} must be a number >= ${minimum}`);
+      }
+    }
+    const budget = shift.budgetUSD;
+    if (typeof budget !== "number" || !Number.isFinite(budget) || budget < 0) {
+      errors.push("shift.budgetUSD must be a number >= 0");
+    }
+  }
+
+  return { ok: errors.length === 0, errors, config: errors.length === 0 ? config : null };
+}
+
+/** Read, parse and validate a crew.config.json file, returning it or throwing. */
+export function loadConfig(path = DEFAULT_CONFIG_PATH) {
+  let text;
+  try {
+    text = readFileSync(path, "utf8");
+  } catch (error) {
+    throw new Error(`Cannot read config ${path}: ${error.message}`);
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${path}: ${error.message}`);
+  }
+
+  const result = validateConfig(parsed);
+  if (!result.ok) {
+    throw new Error(`Invalid config ${path}: ${result.errors.join("; ")}`);
+  }
+  return result.config;
+}
