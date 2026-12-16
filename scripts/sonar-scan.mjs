@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv, requireEnv } from "../src/env.mjs";
+import { safeEnv } from "../src/proc.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const NODE_BIN = dirname(process.execPath);
@@ -24,7 +25,7 @@ const args = [
 const result = spawnSync(NPX, args, {
   cwd: ROOT,
   stdio: "inherit",
-  env: { PATH: NODE_BIN, SONAR_TOKEN },
+  env: safeEnv({ SONAR_TOKEN }),
 });
 
 if (result.error) {

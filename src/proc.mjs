@@ -1,10 +1,35 @@
 import { spawn } from "node:child_process";
+import { homedir } from "node:os";
+import { delimiter, dirname } from "node:path";
 
 /**
  * The only executables the crew may run. The crew builds every argument
  * itself; model output travels through stdin or files, never as an argument.
  */
 export const ALLOWED_COMMANDS = new Set(["git", "gh", "npx", "npm", "node", "tirion"]);
+
+/**
+ * The `PATH` child processes run with: the directory of the running Node binary
+ * plus the standard system directories. It never uses the inherited `PATH`, so
+ * a writable directory on the parent's path cannot swap in an attacker-controlled
+ * binary (javascript:S4036, jssecurity:S8705).
+ */
+export const FIXED_PATH = [
+  dirname(process.execPath),
+  "/usr/bin",
+  "/bin",
+  "/usr/sbin",
+  "/sbin",
+].join(delimiter);
+
+/**
+ * Environment for a child process: a fixed `PATH`, a `HOME` (npm, npx, git and
+ * gh all need it) and any extra variables such as `SONAR_TOKEN`. The extra
+ * variables cannot weaken `PATH` back to an inherited value.
+ */
+export function safeEnv(extra = {}) {
+  return { ...extra, HOME: extra.HOME ?? homedir(), PATH: FIXED_PATH };
+}
 
 function rejection(message) {
   return { code: null, stdout: "", stderr: message, timedOut: false, error: message };
@@ -25,19 +50,23 @@ export function run(cmd, args, { cwd, env, timeoutMs, input, modelArgs = false }
       resolvePromise(rejection(`command not allowed: ${cmd}`));
       return;
     }
-    if (modelArgs) {
-      for (const arg of args ?? []) {
-        if (typeof arg === "string" && arg.startsWith("-")) {
-          resolvePromise(rejection(`model-supplied argument must not start with "-": ${arg}`));
-          return;
-        }
+    const argv = [];
+    for (const arg of args ?? []) {
+      if (typeof arg !== "string" || !/^[\t\n\x20-\x7E]*$/.test(arg)) {
+        resolvePromise(rejection(`argument must be a plain text string: ${String(arg)}`));
+        return;
       }
+      if (modelArgs && !/^[^\s-][^\s]*$/.test(arg)) {
+        resolvePromise(rejection(`model-supplied argument must not start with "-" and must be a single value: ${arg}`));
+        return;
+      }
+      argv.push(arg);
     }
 
     const detached = process.platform !== "win32";
-    const child = spawn(cmd, args, {
+    const child = spawn(cmd, argv, {
       cwd,
-      env,
+      env: safeEnv(env),
       stdio: ["pipe", "pipe", "pipe"],
       detached,
     });

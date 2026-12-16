@@ -83,6 +83,7 @@ test("runScan runs npx with the token in env and parses the report", async () =>
     assert.equal(captured.cmd, "npx");
     assert.deepEqual(captured.args.slice(0, 2), ["--yes", "@sonar/scan@5.1.0"]);
     assert.equal(captured.opts.env.SONAR_TOKEN, "tok");
+    assert.equal(captured.opts.env.PATH, undefined);
     assert.ok(!captured.args.some((arg) => arg.includes("tok")));
   } finally {
     rmSync(dir, { recursive: true, force: true });

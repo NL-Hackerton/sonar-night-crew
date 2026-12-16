@@ -89,7 +89,7 @@ export async function runScan(target, { pullRequest } = {}, deps) {
   ];
   const result = await run("npx", args, {
     cwd: cloneDir,
-    env: { ...process.env, SONAR_TOKEN: token },
+    env: { SONAR_TOKEN: token },
     timeoutMs: deps.timeoutMs,
   });
 

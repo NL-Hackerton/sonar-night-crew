@@ -16,11 +16,12 @@ export function parseTriage(text) {
     return { decision: "HUMAN", reason: UNPARSEABLE_REASON };
   }
   for (const line of text.split("\n")) {
-    const match = /^\s*(FIX|SKIP|HUMAN)\s*:\s*(.*)$/.exec(line);
-    if (match) {
-      const reason = match[2].trim();
-      if (reason !== "") return { decision: match[1], reason };
-    }
+    const colon = line.indexOf(":");
+    if (colon === -1) continue;
+    const decision = line.slice(0, colon).trim();
+    if (decision !== "FIX" && decision !== "SKIP" && decision !== "HUMAN") continue;
+    const reason = line.slice(colon + 1).trim();
+    if (reason !== "") return { decision, reason };
   }
   return { decision: "HUMAN", reason: UNPARSEABLE_REASON };
 }
