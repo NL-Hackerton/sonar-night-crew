@@ -69,6 +69,42 @@ test("runReportCommand rebuilds, writes, publishes and logs the report", async (
   }
 });
 
+test("runReportCommand writes a smoke shift report under runs/dev and never publishes", async () => {
+  const dir = tmp();
+  try {
+    const logPath = join(dir, "smoke-9.jsonl");
+    writeFileSync(
+      logPath,
+      [
+        JSON.stringify({ ts: "2026-01-01T00:00:00.000Z", event: "shift started" }),
+        JSON.stringify({ ts: "2026-01-01T01:30:00.000Z", event: "shift finished" }),
+      ].join("\n") + "\n",
+    );
+    const ledger = { currentState: () => new Map(), all: () => [] };
+    let publishCalls = 0;
+    const result = await runReportCommand({
+      shiftId: "smoke-9",
+      runsDir: dir,
+      ledger,
+      config: { toolDirs: [] },
+      run: async () => ({ code: 0, stdout: "", stderr: "" }),
+      publish: async () => {
+        publishCalls += 1;
+        return { created: true, url: "https://x/9" };
+      },
+      hasLog: (path) => path === logPath,
+      readLog: (path) => (path === logPath ? readFileSync(path, "utf8") : ""),
+    });
+
+    assert.equal(publishCalls, 0);
+    assert.equal(result.published, null);
+    assert.ok(result.paths.md.startsWith(join(dir, "dev")));
+    assert.ok(readFileSync(join(dir, "dev", `morning-report-${result.facts.date}.md`), "utf8").includes("# Morning report"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("runReportCommand rejects a missing shift log", async () => {
   const dir = tmp();
   try {

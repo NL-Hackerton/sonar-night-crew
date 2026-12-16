@@ -13,7 +13,7 @@ import { REPORTER_AGENT_ID } from "./agents.mjs";
 import { Budget } from "./budget.mjs";
 import { loadConfig } from "./config.mjs";
 import { loadEnv, requireEnv } from "./env.mjs";
-import { ensureClone, ensureInstalled, headSha } from "./git.mjs";
+import { assertOk, cleanClone, ensureClone, ensureInstalled, headSha } from "./git.mjs";
 import { buildItems, SELF_REPAIR_TARGET } from "./lanes.mjs";
 import { Ledger } from "./ledger.mjs";
 import { ShiftLogger } from "./log.mjs";
@@ -21,10 +21,12 @@ import { crewModel } from "./models.mjs";
 import { run as procRun, runWithToolDirs } from "./proc.mjs";
 import {
   factsFromLedger,
+  isSmokeShift,
   publishReport,
   renderHtml,
   renderMarkdown,
   reportDate,
+  reportDirForShift,
   reportTitle,
   writeReportFiles,
 } from "./report.mjs";
@@ -215,8 +217,8 @@ export function saveBaselines(baselines, stateDir = DEFAULT_STATE_DIR) {
 export async function runTargetBaseline(target, deps = {}) {
   const run = deps.run;
   await ensureClone(target, { run });
-  await run("git", ["checkout", "main"], { cwd: resolve(target.cloneDir) });
-  await run("git", ["reset", "--hard", "origin/main"], { cwd: resolve(target.cloneDir) });
+  await cleanClone(target, run);
+  assertOk(await run("git", ["checkout", "main"], { cwd: resolve(target.cloneDir) }), "checkout main");
   await ensureInstalled(target, { run });
   const result = await runTests(target, { run });
   return { pass: result.pass, tail: result.tail };
@@ -360,7 +362,7 @@ export async function runShift(deps) {
   const endedAt = new Date(now()).toISOString();
   const mainGates = await mainGateStatuses(targets, sonar, { run: runDep });
   logger.log("Scout", "shift gates", { gates: mainGates });
-  const date = reportDate(new Date(now()));
+  const date = reportDate(new Date(startedAt ?? now()));
   const facts = factsFromLedger({
     ledger,
     mainGates,
@@ -373,10 +375,15 @@ export async function runShift(deps) {
   const narrative = await reporter(facts);
   const markdown = renderMarkdown(facts, narrative);
   const html = renderHtml(facts, narrative);
-  const paths = writeReportFiles({ runsDir: reportDir, date, markdown, html });
+  const outputDir = reportDirForShift(reportDir, shiftId);
+  const paths = writeReportFiles({ runsDir: outputDir, date, markdown, html });
   logger.log("Shift", `morning report written: ${paths.md}`);
-  const published = await publish({ repo, title: reportTitle(date, shiftId), body: markdown, run: runDep });
-  logger.log("Shift", `morning report published: ${published.url ?? ""}`);
+  if (isSmokeShift(shiftId)) {
+    logger.log("Shift", "morning report not published (smoke shift)");
+  } else {
+    const published = await publish({ repo, title: reportTitle(date, shiftId), body: markdown, run: runDep });
+    logger.log("Shift", `morning report published: ${published.url ?? ""}`);
+  }
   logger.log("Shift", "shift finished", { totals: facts.totals });
   return facts;
 }

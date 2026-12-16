@@ -87,7 +87,7 @@ export function tirionSandboxPolicy({ cwd, env = process.env, toolDirs = DEFAULT
     mode: "local",
     root: resolve(cwd),
     inheritEnv: false,
-    env: { PATH: buildPath(toolDirs) },
+    env: { PATH: buildPath(toolDirs), LC_ALL: "C", LANG: "C" },
     secretEnv: tirionEnvNames(env),
   };
 }

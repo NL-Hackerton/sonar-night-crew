@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -395,6 +395,53 @@ test("runShift counts every started item toward maxItems, even crew errors", asy
 
     assert.deepEqual(started, ["big-js:A-1", "big-js:A-2"]);
     assert.equal(built, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("smoke shifts write the report under runs/dev from the shift start date and never publish", async () => {
+  const dir = tmp();
+  try {
+    const ledger = { currentState: () => new Map(), all: () => [], append() {} };
+    const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+    const sonar = { async qualityGate() { return { projectStatus: { status: "OK" } }; } };
+    const budget = { canSpend: () => true, addModelCall() {} };
+    let publishCalls = 0;
+    const startedAt = new Date(2026, 0, 1, 23, 0).toISOString();
+    const now = () => new Date(2026, 0, 2, 1, 0);
+
+    const facts = await runShift({
+      config: { shift: { mcpConfigPath: "mcp.json", tirionTimeoutSeconds: 60, diffCaps: {} } },
+      targets: [target],
+      ledger,
+      logger,
+      sonar,
+      budget,
+      app: {},
+      workflow: {},
+      reporter: async () => "narrative",
+      runsDir: join(dir, "state", "runs"),
+      reportDir: join(dir, "runs"),
+      stateDir: join(dir, "state"),
+      shiftId: "smoke-6",
+      startedAt,
+      maxItems: 0,
+      repo: CREW_REPO,
+      run: async () => ({ code: 0, stdout: "", stderr: "" }),
+      publish: async () => {
+        publishCalls += 1;
+        return { created: true, url: "https://x/1" };
+      },
+      buildItemsFn: async () => [],
+      now,
+    });
+
+    assert.equal(publishCalls, 0);
+    assert.equal(facts.date, "2026-01-01");
+    assert.ok(readFileSync(join(dir, "runs", "dev", "morning-report-2026-01-01.md"), "utf8").includes("# Morning report"));
+    assert.ok(!existsSync(join(dir, "runs", "morning-report-2026-01-01.md")));
+    assert.ok(logger.logs.some((log) => /not published \(smoke shift\)/.test(log.event)));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -7,9 +7,11 @@ import { Ledger } from "../src/ledger.mjs";
 import { ShiftLogger } from "../src/log.mjs";
 import { runWithToolDirs } from "../src/proc.mjs";
 import {
+  isSmokeShift,
   parseReportArgs,
   publishReport,
   rebuildReport,
+  reportDirForShift,
   reportTitle,
   writeReportFiles,
 } from "../src/report.mjs";
@@ -34,7 +36,11 @@ export async function runReportCommand({
     throw new Error("--shift-id <id> is required");
   }
 
-  const logPath = resolve(runsDir, `${shiftId}.jsonl`);
+  let logPath = resolve(runsDir, `${shiftId}.jsonl`);
+  if (!hasLog(logPath) && isSmokeShift(shiftId)) {
+    const devLogPath = resolve(reportDirForShift(runsDir, shiftId), `${shiftId}.jsonl`);
+    if (hasLog(devLogPath)) logPath = devLogPath;
+  }
   if (!hasLog(logPath)) {
     throw new Error(`no shift log found for ${shiftId} at ${logPath}`);
   }
@@ -42,12 +48,17 @@ export async function runReportCommand({
   const rebuilt = rebuildReport({ ledger, logText, shiftId });
 
   const paths = writeReportFiles({
-    runsDir,
+    runsDir: reportDirForShift(runsDir, shiftId),
     date: rebuilt.date,
     markdown: rebuilt.markdown,
     html: rebuilt.html,
   });
   logger?.log("Shift", `morning report written: ${paths.md}`);
+
+  if (isSmokeShift(shiftId)) {
+    logger?.log("Shift", "morning report not published (smoke shift)");
+    return { facts: rebuilt.facts, paths, published: null };
+  }
 
   const runFn = run ?? runWithToolDirs(config.toolDirs);
   const published = await publish({

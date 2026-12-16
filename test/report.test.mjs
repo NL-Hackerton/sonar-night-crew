@@ -7,12 +7,15 @@ import {
   durationMinutes,
   factsFromLedger,
   findIssueByTitle,
+  formatReportTime,
+  isSmokeShift,
   parseReportArgs,
   publishReport,
   rebuildReport,
   renderHtml,
   renderMarkdown,
   reportDate,
+  reportDirForShift,
   reportPaths,
   reportTitle,
   timelineFromJsonl,
@@ -33,11 +36,27 @@ test("durationMinutes computes whole minutes and guards bad input", () => {
 });
 
 test("reportDate and reportTitle and reportPaths are stable", () => {
-  assert.equal(reportDate(new Date("2026-01-02T03:00:00Z")), "2026-01-02");
+  assert.equal(reportDate(new Date(2026, 0, 2, 12, 0, 0)), "2026-01-02");
+  assert.equal(reportDate(new Date("2026-12-16T22:17:00Z"), "Asia/Seoul"), "2026-12-17");
   assert.equal(reportTitle("2026-01-02", "shift-1"), "Morning report 2026-01-02 (shift-1)");
   const paths = reportPaths("/tmp/runs", "2026-01-02");
   assert.match(paths.md, /morning-report-2026-01-02\.md$/);
   assert.match(paths.html, /morning-report-2026-01-02\.html$/);
+});
+
+test("formatReportTime renders the local time with its zone", () => {
+  assert.equal(formatReportTime("2026-12-16T22:17:00Z", "Asia/Seoul"), "07:17 KST");
+  assert.equal(formatReportTime("2026-12-16T22:17:00Z", "UTC"), "22:17 UTC");
+  assert.equal(formatReportTime(""), "");
+});
+
+test("smoke and dev shifts are detected and write reports under runs/dev", () => {
+  assert.equal(isSmokeShift("smoke-6"), true);
+  assert.equal(isSmokeShift("dev-1"), true);
+  assert.equal(isSmokeShift("shift-1"), false);
+  assert.equal(reportDirForShift("/tmp/runs", "smoke-6"), "/tmp/runs/dev");
+  assert.equal(reportDirForShift("/tmp/runs/dev", "smoke-6"), "/tmp/runs/dev");
+  assert.equal(reportDirForShift("/tmp/runs", "shift-1"), "/tmp/runs");
 });
 
 test("parseReportArgs reads a shift id and rejects a missing one", () => {
@@ -77,6 +96,22 @@ test("rebuildReport builds facts and files from the ledger and log alone", () =>
   assert.equal(rebuilt.facts.mainGates[0].status, "OK");
   assert.match(rebuilt.markdown, /# Morning report 2026-01-01/);
   assert.match(rebuilt.html, /Morning report 2026-01-01/);
+});
+
+test("rebuildReport dates the report from the local date of the shift start", () => {
+  const start = new Date(2026, 0, 1, 0, 30);
+  const end = new Date(2026, 0, 1, 1, 30);
+  const log = [
+    JSON.stringify({ ts: start.toISOString(), event: "shift started" }),
+    JSON.stringify({ ts: end.toISOString(), event: "shift finished" }),
+  ].join("\n");
+  const rebuilt = rebuildReport({
+    ledger: fakeLedger([]),
+    logText: log,
+    shiftId: "shift-1",
+  });
+  assert.equal(rebuilt.date, reportDate(start));
+  assert.match(rebuilt.markdown, /\d{2}:\d{2} \S+/);
 });
 
 test("factsFromLedger splits merged, human, failed and skipped and totals cost", () => {
@@ -139,6 +174,8 @@ test("renderMarkdown includes every required section and the narrative", () => {
     ]),
     mainGates: [{ target: "big-js", status: "OK", sha: "abc123" }],
     restarts: [{ itemId: "big-js:A-2", step: "verify" }],
+    startedAt: new Date(2026, 0, 1, 7, 17).toISOString(),
+    endedAt: new Date(2026, 0, 1, 8, 17).toISOString(),
     date: "2026-01-01",
   });
   const markdown = renderMarkdown(facts, "The night was quiet.");
@@ -149,6 +186,7 @@ test("renderMarkdown includes every required section and the narrative", () => {
   }
   assert.match(markdown, /A-1/);
   assert.match(markdown, /abc123/);
+  assert.match(markdown, /07:17 \S+/);
 });
 
 test("renderHtml is a single page with inline CSS and no external assets", () => {

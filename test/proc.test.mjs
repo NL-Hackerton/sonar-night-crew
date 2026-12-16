@@ -60,28 +60,34 @@ test("run rejects an argument that is not a plain text string", async () => {
   assert.match(result.error, /plain text string/);
 });
 
-test("safeEnv uses a fixed PATH, a HOME and passes extra variables through", () => {
+test("safeEnv uses a fixed PATH, a HOME, an English locale and passes extra variables through", () => {
   const env = safeEnv({ SONAR_TOKEN: "tok" });
   assert.equal(env.SONAR_TOKEN, "tok");
   assert.equal(env.HOME, homedir());
   assert.equal(env.PATH, buildPath());
+  assert.equal(env.LC_ALL, "C");
+  assert.equal(env.LANG, "C");
 });
 
-test("safeEnv never inherits a caller-supplied PATH", () => {
-  const env = safeEnv({ PATH: "/attacker-controlled" });
+test("safeEnv never inherits a caller-supplied PATH or locale", () => {
+  const env = safeEnv({ PATH: "/attacker-controlled", LC_ALL: "ko_KR.UTF-8", LANG: "ko_KR.UTF-8" });
   assert.equal(env.PATH, buildPath());
   assert.equal(env.HOME, homedir());
+  assert.equal(env.LC_ALL, "C");
+  assert.equal(env.LANG, "C");
 });
 
-test("run passes the fixed PATH and HOME to the child", async () => {
+test("run passes the fixed PATH, HOME and locale to the child", async () => {
   const result = await run(
     "node",
-    ["-e", "console.log(JSON.stringify({ home: process.env.HOME, path: process.env.PATH }))"],
+    ["-e", "console.log(JSON.stringify({ home: process.env.HOME, path: process.env.PATH, lcAll: process.env.LC_ALL, lang: process.env.LANG }))"],
   );
   assert.equal(result.code, 0);
   const seen = JSON.parse(result.stdout.trim());
   assert.equal(seen.path, buildPath());
   assert.equal(seen.home, homedir());
+  assert.equal(seen.lcAll, "C");
+  assert.equal(seen.lang, "C");
 });
 
 test("buildPath puts the Node directory, tool dirs, then the system dirs", () => {

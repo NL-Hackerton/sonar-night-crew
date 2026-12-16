@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   branchName,
   changedPaths,
+  cleanClone,
   ensureClone,
   ensureInstalled,
   excludeGenerated,
@@ -24,6 +25,7 @@ import {
   commentPr,
   headSha,
 } from "../src/git.mjs";
+import { run as procRun } from "../src/proc.mjs";
 
 const ok = (stdout = "") => ({ code: 0, stdout, stderr: "" });
 
@@ -67,6 +69,8 @@ test("ensureClone fetches and fast-forwards an existing clone", async () => {
     calls.map((c) => c.args),
     [
       ["fetch", "origin"],
+      ["reset", "--hard"],
+      ["clean", "-fd"],
       ["checkout", "main"],
       ["merge", "--ff-only", "origin/main"],
     ],
@@ -117,8 +121,10 @@ test("prepareBranch reuses an existing branch and reports commits ahead", async 
   const result = await prepareBranch(target(dir), "A-1", { run });
   assert.deepEqual(result, { reused: true, hasCommits: true });
   assert.deepEqual(calls[0], ["rev-parse", "--verify", "nightshift/A-1"]);
-  assert.deepEqual(calls[1], ["checkout", "nightshift/A-1"]);
-  assert.deepEqual(calls[2], ["rev-list", "--count", "origin/main..HEAD"]);
+  assert.deepEqual(calls[1], ["reset", "--hard"]);
+  assert.deepEqual(calls[2], ["clean", "-fd"]);
+  assert.deepEqual(calls[3], ["checkout", "nightshift/A-1"]);
+  assert.deepEqual(calls[4], ["rev-list", "--count", "origin/main..HEAD"]);
 });
 
 test("prepareBranch creates a new branch from origin/main", async () => {
@@ -131,7 +137,9 @@ test("prepareBranch creates a new branch from origin/main", async () => {
   };
   const result = await prepareBranch(target(dir), "A-1", { run });
   assert.deepEqual(result, { reused: false, hasCommits: false });
-  assert.deepEqual(calls[1], ["checkout", "-b", "nightshift/A-1", "origin/main"]);
+  assert.deepEqual(calls[1], ["reset", "--hard"]);
+  assert.deepEqual(calls[2], ["clean", "-fd"]);
+  assert.deepEqual(calls[3], ["checkout", "-b", "nightshift/A-1", "origin/main"]);
 });
 
 test("resetBranch checks out then hard-resets to origin/main", async () => {
@@ -144,6 +152,8 @@ test("resetBranch checks out then hard-resets to origin/main", async () => {
   const result = await resetBranch(target(dir), "A-1", { run });
   assert.deepEqual(result, { branch: "nightshift/A-1" });
   assert.deepEqual(calls, [
+    ["reset", "--hard"],
+    ["clean", "-fd"],
     ["checkout", "nightshift/A-1"],
     ["reset", "--hard", "origin/main"],
   ]);
@@ -402,6 +412,54 @@ test("markReady marks a draft pull request ready", async () => {
   };
   assert.deepEqual(await markReady(target(tmp()), 7, { run }), { draft: false });
   assert.deepEqual(calls[0], ["pr", "ready", "7"]);
+});
+
+test("a failed checkout is a one-line crew error", async () => {
+  const dir = tmp();
+  try {
+    const run = async (cmd, args) => {
+      if (args[0] === "checkout") {
+        return {
+          code: 1,
+          stdout: "",
+          stderr: "error: local changes would be overwritten\nPlease commit or stash\n",
+        };
+      }
+      return ok();
+    };
+    await assert.rejects(ensureClone(target(dir), { run }), (error) => {
+      assert.equal(error.message, "checkout main failed: error: local changes would be overwritten");
+      assert.ok(!error.message.includes("\n"));
+      return true;
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("cleanClone discards changes and untracked files but keeps ignored node_modules", async () => {
+  const dir = tmp();
+  const git = (args) => procRun("git", args, { cwd: dir });
+  try {
+    assert.equal((await git(["init", "-q"])).code, 0);
+    writeFileSync(join(dir, "tracked.txt"), "original\n");
+    assert.equal((await git(["add", "tracked.txt"])).code, 0);
+    assert.equal(
+      (await git(["-c", "user.name=test", "-c", "user.email=test@example.invalid", "commit", "-q", "-m", "init"])).code,
+      0,
+    );
+    writeFileSync(join(dir, "tracked.txt"), "modified\n");
+    writeFileSync(join(dir, "untracked.txt"), "junk\n");
+    mkdirSync(join(dir, "node_modules"));
+    writeFileSync(join(dir, "node_modules", "dep.js"), "kept\n");
+    excludeGenerated(target(dir));
+    await cleanClone(target(dir), procRun);
+    assert.equal(readFileSync(join(dir, "tracked.txt"), "utf8"), "original\n");
+    assert.equal(existsSync(join(dir, "untracked.txt")), false);
+    assert.equal(readFileSync(join(dir, "node_modules", "dep.js"), "utf8"), "kept\n");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("findPr returns the existing pull request or null", async () => {

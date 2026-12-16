@@ -12,7 +12,7 @@ function targetDir(target) {
   return resolve(target.cloneDir);
 }
 
-function assertOk(result, action) {
+export function assertOk(result, action) {
   if (result.code !== 0) {
     const stderr = result.stderr ?? "";
     const stdout = result.stdout ?? "";
@@ -45,7 +45,14 @@ export function excludeGenerated(target) {
   return { written: true };
 }
 
-/** Clone the target if missing, else fetch and fast-forward `main`. */
+/** Discard local changes and untracked (non-ignored) files in a clone. */
+export async function cleanClone(target, run) {
+  const cloneDir = targetDir(target);
+  assertOk(await run("git", ["reset", "--hard"], { cwd: cloneDir }), "clean clone: reset --hard");
+  assertOk(await run("git", ["clean", "-fd"], { cwd: cloneDir }), "clean clone: clean -fd");
+}
+
+/** Clone the target if missing, else fetch, clean and fast-forward `main`. */
 export async function ensureClone(target, deps) {
   const run = deps.run;
   const cloneDir = targetDir(target);
@@ -56,12 +63,13 @@ export async function ensureClone(target, deps) {
     return { cloned: true };
   }
   assertOk(await run("git", ["fetch", "origin"], { cwd: cloneDir }), "fetch origin");
+  excludeGenerated(target);
+  await cleanClone(target, run);
   assertOk(await run("git", ["checkout", "main"], { cwd: cloneDir }), "checkout main");
   assertOk(
     await run("git", ["merge", "--ff-only", "origin/main"], { cwd: cloneDir }),
     "fast-forward main",
   );
-  excludeGenerated(target);
   return { cloned: false };
 }
 
@@ -82,6 +90,7 @@ export async function prepareBranch(target, issueKey, deps) {
   const cloneDir = targetDir(target);
 
   const probe = await run("git", ["rev-parse", "--verify", branch], { cwd: cloneDir });
+  await cleanClone(target, run);
   if (probe.code === 0) {
     assertOk(await run("git", ["checkout", branch], { cwd: cloneDir }), `checkout ${branch}`);
     const ahead = assertOk(
@@ -103,6 +112,7 @@ export async function resetBranch(target, issueKey, deps) {
   const run = deps.run;
   const branch = branchName(issueKey);
   const cloneDir = targetDir(target);
+  await cleanClone(target, run);
   assertOk(await run("git", ["checkout", branch], { cwd: cloneDir }), `checkout ${branch}`);
   assertOk(await run("git", ["reset", "--hard", "origin/main"], { cwd: cloneDir }), "reset branch");
   return { branch };

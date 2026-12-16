@@ -34,11 +34,18 @@ export function buildPath(toolDirs = DEFAULT_TOOL_DIRS) {
 
 /**
  * Environment for a child process: a fixed `PATH`, a `HOME` (npm, npx, git and
- * gh all need it) and any extra variables such as `SONAR_TOKEN`. The extra
- * variables cannot weaken `PATH` back to an inherited value.
+ * gh all need it), an English locale and any extra variables such as
+ * `SONAR_TOKEN`. The extra variables cannot weaken `PATH` back to an inherited
+ * value or change the locale.
  */
 export function safeEnv(extra = {}, toolDirs = DEFAULT_TOOL_DIRS) {
-  return { ...extra, HOME: extra.HOME ?? homedir(), PATH: buildPath(toolDirs) };
+  return {
+    ...extra,
+    HOME: extra.HOME ?? homedir(),
+    PATH: buildPath(toolDirs),
+    LC_ALL: "C",
+    LANG: "C",
+  };
 }
 
 /**

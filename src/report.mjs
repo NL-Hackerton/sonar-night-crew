@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { sumTirionUsd } from "./budget.mjs";
 
@@ -24,9 +24,62 @@ export function durationMinutes(startedAt, endedAt) {
   return Math.round((end - start) / 60000);
 }
 
-/** The `YYYY-MM-DD` the morning report is dated with. */
-export function reportDate(date = new Date()) {
-  return date.toISOString().slice(0, 10);
+const ZONE_ABBREVIATIONS = {
+  "Asia/Seoul": "KST",
+  "Asia/Tokyo": "JST",
+  "Asia/Shanghai": "CST",
+  "Europe/London": "GMT",
+  UTC: "UTC",
+  "Etc/UTC": "UTC",
+};
+
+/** The `YYYY-MM-DD` the morning report is dated with (local date, not UTC). */
+export function reportDate(date = new Date(), timeZone) {
+  const value = date instanceof Date ? date : new Date(date);
+  if (!Number.isFinite(value.getTime())) return "";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(value);
+}
+
+function zoneLabel(value, timeZone) {
+  const resolved = timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (ZONE_ABBREVIATIONS[resolved]) return ZONE_ABBREVIATIONS[resolved];
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    timeZoneName: "short",
+  }).formatToParts(value);
+  return parts.find((part) => part.type === "timeZoneName")?.value ?? "";
+}
+
+/** A report timestamp such as `07:17 KST` in the machine's time zone. */
+export function formatReportTime(iso, timeZone) {
+  const value = new Date(iso);
+  if (!Number.isFinite(value.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(value);
+  const hour = parts.find((part) => part.type === "hour")?.value ?? "00";
+  const minute = parts.find((part) => part.type === "minute")?.value ?? "00";
+  return `${hour}:${minute} ${zoneLabel(value, timeZone)}`;
+}
+
+/** True for smoke-test shifts, which never publish a GitHub issue. */
+export function isSmokeShift(shiftId) {
+  return /^(smoke-|dev-)/.test(String(shiftId ?? ""));
+}
+
+/** Smoke-test shifts write their reports under `<runsDir>/dev/`. */
+export function reportDirForShift(runsDir, shiftId) {
+  if (!isSmokeShift(shiftId)) return runsDir;
+  const base = resolve(runsDir);
+  return basename(base) === "dev" ? base : resolve(base, "dev");
 }
 
 /** The two file paths a report writes. */
@@ -70,7 +123,8 @@ export function timelineFromJsonl(text) {
 /** Rebuild the report facts and files for a shift from the ledger and its log alone. */
 export function rebuildReport({ ledger, logText, shiftId, now = () => new Date() } = {}) {
   const timeline = timelineFromJsonl(logText);
-  const date = timeline.endedAt ? reportDate(new Date(timeline.endedAt)) : reportDate(now());
+  const start = timeline.startedAt ?? timeline.endedAt;
+  const date = start ? reportDate(new Date(start)) : reportDate(now());
   const facts = factsFromLedger({
     ledger,
     mainGates: timeline.gates,
@@ -293,8 +347,8 @@ export function renderMarkdown(facts, narrative = "") {
         totals.failed,
         totals.crewErrors,
         typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
-        totals.startedAt ?? "",
-        totals.endedAt ?? "",
+        formatReportTime(totals.startedAt),
+        formatReportTime(totals.endedAt),
         totals.durationMinutes,
       ]],
     ),
@@ -381,8 +435,8 @@ export function renderHtml(facts, narrative = "") {
       totals.failed,
       totals.crewErrors,
       typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
-      totals.startedAt,
-      totals.endedAt,
+      formatReportTime(totals.startedAt),
+      formatReportTime(totals.endedAt),
       totals.durationMinutes,
     ]],
   );
