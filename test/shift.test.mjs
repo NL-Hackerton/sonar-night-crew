@@ -14,6 +14,7 @@ import {
   ensureMainAnalyses,
   formatClock,
   loadBaselines,
+  loadShiftState,
   mainGateStatuses,
   makeReporter,
   parseShiftArgs,
@@ -765,4 +766,94 @@ test("smoke shifts write the report under runs/dev from the shift start date and
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("loadShiftState reads the state file and tolerates corruption", () => {
+  const dir = tmp();
+  try {
+    assert.equal(loadShiftState(dir), null);
+    writeFileSync(join(dir, "shift.json"), "not json");
+    assert.equal(loadShiftState(dir), null);
+    writeFileSync(join(dir, "shift.json"), JSON.stringify({ shiftId: "shift-1" }));
+    assert.deepEqual(loadShiftState(dir), { shiftId: "shift-1" });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("unfinishedCheckpoints ignores corrupt checkpoint files", () => {
+  const dir = tmp();
+  try {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "a.json"), JSON.stringify({ phase: "after_superstep", input: { id: "a" }, savedAt: "2026-01-01T00:00:01Z" }));
+    writeFileSync(join(dir, "bad.json"), "{not json");
+    assert.deepEqual(unfinishedCheckpoints(dir).map((r) => r.input.id), ["a"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("loadBaselines tolerates a corrupt baseline file", () => {
+  const dir = tmp();
+  try {
+    writeFileSync(join(dir, "baselines.json"), "{not json");
+    assert.deepEqual(loadBaselines(dir), {});
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("ensureBaselines records a crew error when the baseline run throws", async () => {
+  const dir = tmp();
+  const ledger = { records: [], append(record) { this.records.push(record); } };
+  const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+  const run = async (cmd, args) =>
+    cmd === "git" && args[0] === "checkout"
+      ? { code: 1, stdout: "", stderr: "checkout boom" }
+      : { code: 0, stdout: "", stderr: "" };
+  try {
+    const blocked = await ensureBaselines({
+      targets: [{ ...target, cloneDir: join(dir, "target") }],
+      ledger,
+      logger,
+      run,
+      shiftId: "shift-1",
+      stateDir: dir,
+    });
+    assert.deepEqual([...blocked], ["big-js"]);
+    assert.equal(ledger.records.length, 1);
+    assert.equal(ledger.records[0].issueKey, "baseline:big-js");
+    assert.equal(ledger.records[0].status, "crew_error");
+    assert.match(ledger.records[0].reason, /baseline error: checkout main failed: checkout boom/);
+    assert.ok(logger.logs.some((log) => /baseline error for big-js: checkout main failed: checkout boom/.test(log.event)));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("mainGateStatuses falls back to an empty sha when reading HEAD fails", async () => {
+  const sonar = {
+    async qualityGate() { return { projectStatus: { status: "OK" } }; },
+  };
+  const run = async () => ({ code: 1, stdout: "", stderr: "rev-parse boom" });
+  const gates = await mainGateStatuses([target], sonar, { run });
+  assert.deepEqual(gates, [{ target: "big-js", status: "OK", sha: "", sonarProjectKey: "nightshift-crew_big-js" }]);
+});
+
+test("ensureMainAnalyses stops analysing when the gate read throws mid-analysis", async () => {
+  const calls = [];
+  let qualityGates = 0;
+  const sonar = {
+    async qualityGate() {
+      qualityGates += 1;
+      if (qualityGates === 1) return { projectStatus: { status: "NONE" } };
+      throw new Error("gate gone");
+    },
+    async waitForTask(id) { calls.push(`wait ${id}`); },
+  };
+  const analyze = async () => { calls.push("analyze"); return { ceTaskId: "t1" }; };
+  const logger = { log() {} };
+  await ensureMainAnalyses({ targets: [target], sonar, logger, analyze, run: async () => ({ code: 0, stdout: "", stderr: "" }), token: "t" });
+  assert.equal(calls.filter((c) => c === "analyze").length, 1);
+  assert.equal(calls.filter((c) => c === "wait t1").length, 1);
 });
