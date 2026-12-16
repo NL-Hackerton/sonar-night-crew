@@ -41,6 +41,27 @@ export function redact(text, secrets = collectSecretValues()) {
   return result;
 }
 
+/** Maximum length of a one-line error message kept in the log and ledger. */
+export const ERROR_MESSAGE_LIMIT = 300;
+
+/** Maximum length of a command's full stderr kept in the JSONL log only. */
+export const STDERR_LIMIT = 4000;
+
+/** Cut text to `limit` characters without adding an ellipsis. */
+export function truncate(text, limit = ERROR_MESSAGE_LIMIT) {
+  const value = String(text ?? "");
+  return value.length > limit ? value.slice(0, limit) : value;
+}
+
+/** The first non-blank trimmed line of text, or "" when there is none. */
+export function firstMeaningfulLine(text) {
+  for (const line of String(text ?? "").split("\n")) {
+    const trimmed = line.trim();
+    if (trimmed !== "") return trimmed;
+  }
+  return "";
+}
+
 function redactValue(value, secrets) {
   if (typeof value === "string") return redact(value, secrets);
   if (Array.isArray(value)) return value.map((entry) => redactValue(entry, secrets));

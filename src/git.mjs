@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { firstMeaningfulLine, truncate } from "./log.mjs";
 import { runCommandSequence } from "./proc.mjs";
 
 const CONTEXT = "sonarqube/quality-gate";
@@ -10,8 +11,14 @@ function targetDir(target) {
 
 function assertOk(result, action) {
   if (result.code !== 0) {
-    const detail = (result.stderr || result.stdout || "").trim();
-    throw new Error(`${action} failed: ${detail}`);
+    const stderr = result.stderr ?? "";
+    const stdout = result.stdout ?? "";
+    const line = firstMeaningfulLine(stderr) || firstMeaningfulLine(stdout) || "unknown error";
+    const error = new Error(truncate(`${action} failed: ${line}`));
+    error.stderr = stderr;
+    error.stdout = stdout;
+    error.code = result.code;
+    throw error;
   }
   return result;
 }
@@ -160,10 +167,16 @@ export async function findOrCreatePr(target, branch, { title, body, draft } = {}
   const existing = await listPrs(run, cloneDir, branch);
   if (existing.length > 0) return { ...prSummary(existing[0]), created: false };
 
-  const createArgs = ["pr", "create", "--head", branch, "--title", title];
-  if (body) createArgs.push("--body", body);
+  if (typeof title !== "string" || title.trim() === "") {
+    throw new Error("findOrCreatePr: title must be a non-empty string");
+  }
+  if (typeof body !== "string" || body.trim() === "") {
+    throw new Error("findOrCreatePr: body must be a non-empty string");
+  }
+
+  const createArgs = ["pr", "create", "--base", "main", "--head", branch, "--title", title, "--body-file", "-"];
   if (draft) createArgs.push("--draft");
-  assertOk(await run("gh", createArgs, { cwd: cloneDir }), "gh pr create");
+  assertOk(await run("gh", createArgs, { cwd: cloneDir, input: body }), "gh pr create");
 
   const after = await listPrs(run, cloneDir, branch);
   if (after.length === 0) throw new Error("gh pr create produced no pull request");

@@ -44,8 +44,14 @@ import {
   resetBranch,
   setGateStatus,
 } from "./git.mjs";
-import { redact } from "./log.mjs";
-import { coverage, lastLines, runTests } from "./scanner.mjs";
+import {
+  ERROR_MESSAGE_LIMIT,
+  STDERR_LIMIT,
+  firstMeaningfulLine,
+  redact,
+  truncate,
+} from "./log.mjs";
+import { coverage, runTests } from "./scanner.mjs";
 import { coveragePrompt, issuePrompt, reworkPrompt, runTirion } from "./tirion.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -101,18 +107,32 @@ export function nextCrewErrorAttempt(ledger, issueKey) {
   return previous + 1;
 }
 
+/** One-line, truncated reason for a crew error (written to the log and ledger). */
+export function errorReason(error) {
+  return truncate(firstMeaningfulLine(error?.message ?? String(error ?? "")), ERROR_MESSAGE_LIMIT);
+}
+
+/** The full stderr carried by a command error, truncated for the JSONL log only. */
+export function errorStderr(error) {
+  const stderr = error?.stderr;
+  if (typeof stderr !== "string" || stderr === "") return undefined;
+  return truncate(stderr, STDERR_LIMIT);
+}
+
 /** Record one crew-side error in the ledger and return the non-final step result. */
 export function recordCrewError({ item, ledger, logger, role, error }) {
   const attempt = nextCrewErrorAttempt(ledger, item?.issueKey);
+  const reason = errorReason(error);
+  const stderr = errorStderr(error);
   ledger?.append({
     issueKey: item?.issueKey,
     target: item?.target,
     status: "crew_error",
-    reason: error?.message ?? String(error),
+    reason,
     crewErrorAttempts: attempt,
   });
-  logger?.log(role, `crew error for ${item?.id}: ${error?.message ?? error}`);
-  return { decision: CREW_ERROR_DECISION, reason: error?.message ?? String(error), crewError: true };
+  logger?.log(role, `crew error for ${item?.id}: ${reason}`, stderr === undefined ? {} : { stderr });
+  return { decision: CREW_ERROR_DECISION, reason, crewError: true };
 }
 
 /** True when a finished workflow run ended on a retryable crew-side error. */
@@ -273,10 +293,11 @@ export async function fixImpl({ input, previous }, deps = {}) {
         { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs, model: shift.tirionModel },
       );
     } catch (error) {
+      const recorded = recordCrewError({ item, ledger, logger, role: "Fixer", error });
       return {
         ...previous,
-        ...recordCrewError({ item, ledger, logger, role: "Fixer", error }),
-        reason: `tirion error: ${error.message}`,
+        ...recorded,
+        reason: `tirion error: ${recorded.reason}`,
       };
     }
     ledger?.append({
@@ -288,13 +309,16 @@ export async function fixImpl({ input, previous }, deps = {}) {
       exitCode: tirionResult.exitCode,
     });
     if (tirionResult.exitCode !== 0) {
-      const tail = redact(lastLines(tirionResult.stderr ?? tirionResult.stdout ?? ""));
-      const reason = `tirion failed exit ${tirionResult.exitCode ?? "unknown"}: ${tail}`;
-      logger?.log("Fixer", `tirion failed ${item.id} exit ${tirionResult.exitCode ?? "unknown"}: ${tail}`);
+      const stderr = redact(tirionResult.stderr ?? tirionResult.stdout ?? "");
+      const line = firstMeaningfulLine(stderr);
+      const reason = truncate(`tirion failed exit ${tirionResult.exitCode ?? "unknown"}: ${line}`);
+      const error = new Error(reason);
+      error.stderr = stderr;
+      logger?.log("Fixer", `tirion failed ${item.id} exit ${tirionResult.exitCode ?? "unknown"}: ${line}`);
       return {
         ...previous,
         branch,
-        ...recordCrewError({ item, ledger, logger, role: "Fixer", error: new Error(reason) }),
+        ...recordCrewError({ item, ledger, logger, role: "Fixer", error }),
         reason,
       };
     }
@@ -317,6 +341,35 @@ export async function fixImpl({ input, previous }, deps = {}) {
       ? { sessionId: tirionResult.sessionId, usd: tirionResult.usd }
       : previous.tirion,
   };
+}
+
+/** "3-7" for a chunk of uncovered lines, or "" when there are none. */
+export function lineRange(lines) {
+  const nums = (lines ?? []).filter((line) => Number.isInteger(line) && line > 0);
+  if (nums.length === 0) return "";
+  const first = Math.min(...nums);
+  const last = Math.max(...nums);
+  return first === last ? String(first) : `${first}-${last}`;
+}
+
+/** The pull request body describing what the crew did for one item. */
+export function prBody({ item, target, tirion } = {}) {
+  const lines = [];
+  if (item?.lane === "coverage") {
+    const range = lineRange(item?.uncoveredLines);
+    lines.push(`Add tests for the uncovered lines of ${item?.file ?? "the file"}${range ? ` (lines ${range})` : ""}.`);
+  } else {
+    const file = item?.file ?? "";
+    const location = file && item?.line != null ? `${file}:${item.line}` : file;
+    lines.push(`Fixes SonarQube issue ${item?.issueKey ?? ""}.`);
+    lines.push(`Rule: ${item?.rule ?? ""}`);
+    lines.push(`Message: ${item?.message ?? ""}`);
+    lines.push(`Location: ${location}`);
+    lines.push(`Link: https://sonarcloud.io/project/issues?id=${target?.sonarProjectKey ?? ""}&open=${item?.issueKey ?? ""}`);
+  }
+  lines.push(`Tirion session ${tirion?.sessionId ?? "unknown"} $${tirion?.usd ?? 0}`);
+  lines.push("This pull request is merged only if the SonarQube quality gate passes on it (required status check sonarqube/quality-gate).");
+  return lines.join("\n");
 }
 
 /** Run the tests, push a PR, scan it and read the gate and the new issues. */
@@ -345,7 +398,11 @@ export async function verifyImpl({ input, previous }, deps = {}) {
     pr = await findOrCreatePr(
       target,
       branch,
-      { title: `nightshift: ${item.issueKey} ${item.rule || "coverage"}`, draft: true },
+      {
+        title: `nightshift: ${item.issueKey} ${item.rule || "coverage"}`,
+        body: prBody({ item, target, tirion: previous.tirion }),
+        draft: true,
+      },
       { run },
     );
     scanResult = await deps.scan(
@@ -447,19 +504,23 @@ export async function reworkImpl({ input, previous }, deps = {}) {
       { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs, model: shift.tirionModel },
     );
   } catch (error) {
+    const recorded = recordCrewError({ item, ledger, logger, role: "Reworker", error });
     return {
       ...previous,
-      ...recordCrewError({ item, ledger, logger, role: "Reworker", error }),
-      reason: `rework tirion error: ${error.message}`,
+      ...recorded,
+      reason: `rework tirion error: ${recorded.reason}`,
     };
   }
   if (reworkResult.exitCode !== 0) {
-    const tail = redact(lastLines(reworkResult.stderr ?? reworkResult.stdout ?? ""));
-    const reason = `rework tirion failed exit ${reworkResult.exitCode ?? "unknown"}: ${tail}`;
-    logger?.log("Reworker", `rework tirion failed ${item.id} exit ${reworkResult.exitCode ?? "unknown"}: ${tail}`);
+    const stderr = redact(reworkResult.stderr ?? reworkResult.stdout ?? "");
+    const line = firstMeaningfulLine(stderr);
+    const reason = truncate(`rework tirion failed exit ${reworkResult.exitCode ?? "unknown"}: ${line}`);
+    const error = new Error(reason);
+    error.stderr = stderr;
+    logger?.log("Reworker", `rework tirion failed ${item.id} exit ${reworkResult.exitCode ?? "unknown"}: ${line}`);
     return {
       ...previous,
-      ...recordCrewError({ item, ledger, logger, role: "Reworker", error: new Error(reason) }),
+      ...recordCrewError({ item, ledger, logger, role: "Reworker", error }),
       reason,
     };
   }

@@ -218,10 +218,10 @@ test("findOrCreatePr reuses an existing pull request", async () => {
 
 test("findOrCreatePr creates and reports a new pull request", async () => {
   const calls = [];
-  const run = async (cmd, args) => {
-    calls.push(args);
+  const run = async (cmd, args, opts) => {
+    calls.push({ args, opts });
     if (args[1] === "list") {
-      const items = calls.filter((c) => c[1] === "list").length === 1
+      const items = calls.filter((c) => c.args[1] === "list").length === 1
         ? []
         : [{ number: 9, state: "OPEN", url: "https://github.com/o/r/pull/9", isDraft: false }];
       return ok(JSON.stringify(items));
@@ -240,9 +240,44 @@ test("findOrCreatePr creates and reports a new pull request", async () => {
     url: "https://github.com/o/r/pull/9",
     created: true,
   });
-  const create = calls.find((c) => c[1] === "create");
-  assert.ok(create.includes("--draft"));
-  assert.ok(create.includes("--title") && create.includes("fix"));
+  const create = calls.find((c) => c.args[1] === "create");
+  assert.deepEqual(create.args, ["pr", "create", "--base", "main", "--head", "nightshift/A-1", "--title", "fix", "--body-file", "-", "--draft"]);
+  assert.equal(create.opts.input, "body");
+});
+
+test("findOrCreatePr rejects an empty title or body", async () => {
+  const run = async (cmd, args) => {
+    if (args[1] === "list") return ok("[]");
+    return ok();
+  };
+  await assert.rejects(
+    findOrCreatePr(target(tmp()), "nightshift/A-1", { title: "", body: "body" }, { run }),
+    /title must be a non-empty string/,
+  );
+  await assert.rejects(
+    findOrCreatePr(target(tmp()), "nightshift/A-1", { title: "fix", body: "   " }, { run }),
+    /body must be a non-empty string/,
+  );
+});
+
+test("findOrCreatePr reports a one-line gh error with the full stderr attached", async () => {
+  const run = async (cmd, args) => {
+    if (args[1] === "list") return ok("[]");
+    return {
+      code: 1,
+      stdout: "",
+      stderr: "must provide `--title` and `--body` when not running interactively\n\nUsage: gh pr create [flags]\n  -a, --assignee login\n",
+    };
+  };
+  await assert.rejects(
+    findOrCreatePr(target(tmp()), "nightshift/A-1", { title: "fix", body: "body" }, { run }),
+    (error) => {
+      assert.equal(error.message, "gh pr create failed: must provide `--title` and `--body` when not running interactively");
+      assert.match(error.stderr, /^must provide/);
+      assert.ok(!error.message.includes("\n"));
+      return true;
+    },
+  );
 });
 
 test("setGateStatus posts the quality-gate status", async () => {

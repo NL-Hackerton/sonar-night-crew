@@ -15,16 +15,20 @@ import {
   createApp,
   createToolkit,
   diffCapFor,
+  errorReason,
+  errorStderr,
   fixImpl,
   fixPrompt,
   gateStatus,
   guardImpl,
   isCrewErrorResult,
   isFixDecision,
+  lineRange,
   loadCheckpoint,
   mergeImpl,
   nextCrewErrorAttempt,
   prepareImpl,
+  prBody,
   recordCrewError,
   reworkFailure,
   reworkImpl,
@@ -139,6 +143,33 @@ test("recordCrewError and nextCrewErrorAttempt track the retry count", () => {
   assert.equal(logger.logs.at(-1).role, "Fixer");
 });
 
+test("errorReason and errorStderr collapse multi-line output to the limits", () => {
+  const error = new Error(`  first line  \nsecond line\n${"z".repeat(500)}`);
+  error.stderr = `usage line\n${"y".repeat(5000)}`;
+  assert.equal(errorReason(error), "first line");
+  assert.equal(errorStderr(error).length, 4000);
+  assert.match(errorStderr(error), /^usage line/);
+});
+
+test("recordCrewError keeps the message on one line and stores stderr only in the log", () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  const error = new Error("must provide --title\nUsage: gh pr create");
+  error.stderr = "x".repeat(5000);
+  const result = recordCrewError({
+    item: { id: "big-js:A-1", issueKey: "A-1", target: "big-js" },
+    ledger,
+    logger,
+    role: "Verifier",
+    error,
+  });
+  assert.equal(result.reason, "must provide --title");
+  assert.equal(ledger.records.at(-1).reason, "must provide --title");
+  assert.ok(!("stderr" in ledger.records.at(-1)));
+  assert.equal(logger.logs.at(-1).event, "crew error for big-js:A-1: must provide --title");
+  assert.equal(logger.logs.at(-1).data.stderr.length, 4000);
+});
+
 test("isCrewErrorResult detects a crew error in the final workflow output", () => {
   assert.equal(isCrewErrorResult({ output: { result: { decision: CREW_ERROR_DECISION } } }), true);
   assert.equal(isCrewErrorResult({ output: { result: { crewError: true } } }), true);
@@ -173,6 +204,35 @@ test("triagePrompt and fixPrompt include the lane-appropriate details", () => {
   );
   assert.match(coverageFix, /Add tests only/);
   assert.match(coverageFix, /3, 7/);
+});
+
+test("prBody describes an issue fix and the quality-gate requirement", () => {
+  const body = prBody({
+    item: issueItem,
+    target,
+    tirion: { sessionId: "sess-1", usd: 0.5 },
+  });
+  assert.match(body, /Fixes SonarQube issue A-1/);
+  assert.match(body, /Rule: javascript:S7767/);
+  assert.match(body, /Message: remove this/);
+  assert.match(body, /Location: big\.js:12/);
+  assert.match(body, /https:\/\/sonarcloud\.io\/project\/issues\?id=proj&open=A-1/);
+  assert.match(body, /Tirion session sess-1 \$0\.5/);
+  assert.match(body, /required status check sonarqube\/quality-gate/);
+});
+
+test("prBody and lineRange describe coverage items by file and line range", () => {
+  assert.equal(lineRange([]), "");
+  assert.equal(lineRange([7]), "7");
+  assert.equal(lineRange([3, 7]), "3-7");
+  const body = prBody({
+    item: { lane: "coverage", file: "big.js", uncoveredLines: [3, 7] },
+    target,
+    tirion: { sessionId: "sess-2", usd: 0.25 },
+  });
+  assert.match(body, /uncovered lines of big\.js \(lines 3-7\)/);
+  assert.match(body, /Tirion session sess-2 \$0\.25/);
+  assert.match(body, /required status check sonarqube\/quality-gate/);
 });
 
 test("gateStatus reads both response shapes", () => {
@@ -392,6 +452,7 @@ test("verifyImpl runs the full PR gate path when tests pass", async () => {
   const ledger = recordingLedger();
   const logger = recordingLogger();
   let listCount = 0;
+  const createCalls = [];
   const run = fakeRun({
     "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
     test: () => ok("all tests passed\n"),
@@ -400,6 +461,10 @@ test("verifyImpl runs the full PR gate path when tests pass", async () => {
       return listCount === 1
         ? ok("[]")
         : ok(JSON.stringify([{ number: 7, state: "OPEN", url: "https://github.com/o/r/pull/7", isDraft: true }]));
+    },
+    "pr create --base main --head nightshift/A-1 --title nightshift: A-1 javascript:S7767 --body-file - --draft": (cmd, args, opts) => {
+      createCalls.push({ args, opts });
+      return ok();
     },
     "rev-parse HEAD": () => ok("abc123\n"),
   });
@@ -422,6 +487,10 @@ test("verifyImpl runs the full PR gate path when tests pass", async () => {
   assert.equal(result.sha, "abc123");
   assert.equal(result.pr.number, 7);
   assert.equal(ledger.records[0].status, "verifying");
+  assert.equal(createCalls.length, 1);
+  assert.deepEqual(createCalls[0].args.slice(0, 6), ["pr", "create", "--base", "main", "--head", "nightshift/A-1"]);
+  assert.ok(createCalls[0].opts.input.includes("Fixes SonarQube issue A-1"));
+  assert.ok(createCalls[0].opts.input.includes("required status check sonarqube/quality-gate"));
 });
 
 test("verifyImpl records failing tests without pushing a PR", async () => {
