@@ -81,6 +81,27 @@ test("loadConfig reads and validates a file", () => {
   }
 });
 
+test("validateConfig accepts allowList and alwaysHuman arrays", () => {
+  const config = validConfig();
+  config.targets[0].allowList = ["javascript:S7767"];
+  config.targets[0].alwaysHuman = ["javascript:S6534"];
+  const result = validateConfig(config);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.config.targets[0].allowList, ["javascript:S7767"]);
+});
+
+test("validateConfig rejects malformed allowList and alwaysHuman", () => {
+  const config = validConfig();
+  config.targets[0].allowList = "javascript:S7767";
+  assert.equal(validateConfig(config).ok, false);
+
+  const config2 = validConfig();
+  config2.targets[0].alwaysHuman = [""];
+  const result = validateConfig(config2);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes("targets[0].alwaysHuman")));
+});
+
 test("loadConfig throws on invalid JSON and invalid config", () => {
   const dir = mkdtempSync(join(tmpdir(), "crew-config-"));
   const badJson = join(dir, "bad.json");

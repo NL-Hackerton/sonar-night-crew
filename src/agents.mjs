@@ -1,0 +1,95 @@
+import { agent } from "@future-agi/omega-core";
+import { CREW_ROUTER_ID } from "./models.mjs";
+
+export const TRIAGE_AGENT_ID = "triage";
+export const NOTE_AGENT_ID = "note";
+export const REPORTER_AGENT_ID = "reporter";
+
+const UNPARSEABLE_REASON = "unparseable triage output";
+
+/**
+ * Parse a one-line triage decision. Accepts `FIX: ...`, `SKIP: ...` or
+ * `HUMAN: ...` (leading whitespace tolerated); anything else is `HUMAN`.
+ */
+export function parseTriage(text) {
+  if (typeof text !== "string") {
+    return { decision: "HUMAN", reason: UNPARSEABLE_REASON };
+  }
+  for (const line of text.split("\n")) {
+    const match = /^\s*(FIX|SKIP|HUMAN)\s*:\s*(.+?)\s*$/.exec(line);
+    if (match) return { decision: match[1], reason: match[2] };
+  }
+  return { decision: "HUMAN", reason: UNPARSEABLE_REASON };
+}
+
+/**
+ * Deterministic override for the triage model: a rule not on the allow-list is
+ * `SKIP`, a rule on the always-human list is `HUMAN`, and otherwise there is no
+ * override (null, let the model decide).
+ */
+export function ruleGuard({ ruleKey, allowList = [], alwaysHuman = [] } = {}) {
+  if (!Array.isArray(allowList) || !allowList.includes(ruleKey)) {
+    return { decision: "SKIP", reason: `${ruleKey} is not on the allow-list` };
+  }
+  if (Array.isArray(alwaysHuman) && alwaysHuman.includes(ruleKey)) {
+    return { decision: "HUMAN", reason: `${ruleKey} always requires a human` };
+  }
+  return null;
+}
+
+export function triageInstructions() {
+  return [
+    "You are the triage agent of the Sonar Night Crew.",
+    "You are given one SonarQube issue (rule key, rule name, message, file, line and code excerpt),",
+    "the target's constraints, an allow-list of rule keys and an always-human list of rule keys.",
+    "Answer with exactly one line in one of these three forms:",
+    "  FIX: <a short, minimal instruction for Tirion that fixes only this issue>",
+    "  SKIP: <reason>",
+    "  HUMAN: <reason>",
+    "A rule not on the allow-list is SKIP. A rule on the always-human list is HUMAN.",
+    "Public API changes, behaviour changes and numeric precision changes (for example javascript:S6534) are always HUMAN.",
+    "Respect the target constraints (for example 'ECMAScript 3 only': no let/const/arrow functions/template strings).",
+    "A FIX instruction must keep the change minimal, touch no unrelated code and change no public behaviour.",
+    "Output nothing else.",
+  ].join("\n");
+}
+
+export function noteInstructions() {
+  return [
+    "You are the note agent of the Sonar Night Crew.",
+    "Write a two-sentence factual result note from the facts you are given only.",
+    "Do not invent facts, do not add commentary, and keep it to exactly two sentences.",
+  ].join("\n");
+}
+
+export function reporterInstructions() {
+  return [
+    "You are the reporter agent of the Sonar Night Crew.",
+    "Write the morning report narrative from the JSON fact sheet you are given, and nothing else.",
+    "Include, in order: a one-line verdict; the needs-you list; what was merged;",
+    "what failed and why; restarts; the quality gate status; and the cost.",
+    "State failures plainly and honestly; never soften or omit a failure.",
+    "Do not invent facts beyond the fact sheet.",
+  ].join("\n");
+}
+
+export const triageAgent = agent({
+  id: TRIAGE_AGENT_ID,
+  name: "Triage",
+  model: CREW_ROUTER_ID,
+  instructions: triageInstructions(),
+});
+
+export const noteAgent = agent({
+  id: NOTE_AGENT_ID,
+  name: "Note",
+  model: CREW_ROUTER_ID,
+  instructions: noteInstructions(),
+});
+
+export const reporterAgent = agent({
+  id: REPORTER_AGENT_ID,
+  name: "Reporter",
+  model: CREW_ROUTER_ID,
+  instructions: reporterInstructions(),
+});

@@ -16,6 +16,8 @@ const TARGET_STRING_FIELDS = [
   "constraints",
 ];
 
+const TARGET_STRING_ARRAY_FIELDS = ["allowList", "alwaysHuman"];
+
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
@@ -49,6 +51,13 @@ export function validateConfig(config) {
       }
       if (target.buildCommand !== null && !isNonEmptyString(target.buildCommand)) {
         errors.push(`${prefix}.buildCommand must be a non-empty string or null`);
+      }
+      for (const field of TARGET_STRING_ARRAY_FIELDS) {
+        const value = target[field];
+        if (value === undefined) continue;
+        if (!Array.isArray(value) || value.some((item) => !isNonEmptyString(item))) {
+          errors.push(`${prefix}.${field} must be an array of non-empty strings`);
+        }
       }
     });
   }
