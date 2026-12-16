@@ -1,0 +1,35 @@
+{"ts":"2026-12-16T22:07:13.281Z","shiftId":"smoke-5","role":"Shift","event":"shift started"}
+{"ts":"2026-12-16T22:07:15.878Z","shiftId":"smoke-5","role":"Scout","event":"baseline chancejs: pass"}
+{"ts":"2026-12-16T22:07:20.128Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T22:07:20.616Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T22:07:20.625Z","shiftId":"smoke-5","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZK: FIX","decision":"FIX","reason":"On line 730 of chance.js, replace `isNaN(x)` with `Number.isNaN(x)`, keeping everything else identical."}
+{"ts":"2026-12-16T22:07:20.627Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T22:07:21.155Z","shiftId":"smoke-5","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZK on nightshift/AaKApGLJzvkN8GK5D8ZK","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T22:07:21.157Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T22:07:28.768Z","shiftId":"smoke-5","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZK session sess_1d196e5a1d3e812d $0.001853"}
+{"ts":"2026-12-16T22:07:28.816Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T22:08:09.806Z","shiftId":"smoke-5","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZK","tests":"pass","gate":"OK","pr":1}
+{"ts":"2026-12-16T22:08:09.814Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T22:08:09.824Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T22:08:12.468Z","shiftId":"smoke-5","role":"Merger","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZK: gh pr merge failed: GraphQL: Pull Request is still a draft (mergePullRequest)","stderr":"GraphQL: Pull Request is still a draft (mergePullRequest)\n"}
+{"ts":"2026-12-16T22:08:12.473Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T22:08:13.046Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T22:08:13.049Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:08:13.053Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:08:16.074Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T22:08:16.677Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T22:08:16.683Z","shiftId":"smoke-5","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZK: FIX","decision":"FIX","reason":"replace the global `isNaN(...)` call on line 730 of chance.js with `Number.isNaN(...)` (arguably `x !== x` if the argument may be non-numeric), keeping the surrounding logic identical."}
+{"ts":"2026-12-16T22:08:16.687Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T22:08:17.308Z","shiftId":"smoke-5","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZK on nightshift/AaKApGLJzvkN8GK5D8ZK","reused":true,"hasCommits":true}
+{"ts":"2026-12-16T22:08:17.309Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T22:08:17.311Z","shiftId":"smoke-5","role":"Fixer","event":"fix already committed for chancejs:AaKApGLJzvkN8GK5D8ZK; skipping Tirion"}
+{"ts":"2026-12-16T22:08:17.363Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T22:08:52.872Z","shiftId":"smoke-5","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZK","tests":"pass","gate":"OK","pr":1}
+{"ts":"2026-12-16T22:08:52.881Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T22:08:52.891Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T22:08:54.637Z","shiftId":"smoke-5","role":"Merger","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZK: gh pr merge failed: GraphQL: Pull Request is still a draft (mergePullRequest)","stderr":"GraphQL: Pull Request is still a draft (mergePullRequest)\n"}
+{"ts":"2026-12-16T22:08:54.643Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T22:08:55.153Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T22:08:55.156Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:08:55.158Z","shiftId":"smoke-5","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T22:08:58.901Z","shiftId":"smoke-5","role":"Shift","event":"shift finished","totals":{"items":2,"merged":0,"skipped":0,"human":0,"failed":0,"crewErrors":2,"costUsd":0.003781,"startedAt":"2026-12-16T22:07:13.280Z","endedAt":"2026-12-16T22:08:55.158Z","durationMinutes":2}}
