@@ -1,0 +1,29 @@
+{"ts":"2026-12-16T20:50:01.259Z","shiftId":"smoke-1","role":"Shift","event":"shift started"}
+{"ts":"2026-12-16T20:50:04.623Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T20:50:05.177Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T20:50:05.182Z","shiftId":"smoke-1","role":"Triage","event":"triaged big-js:AaKAaBVSQCxxvXHh7zQp: FIX","decision":"FIX","reason":"In big.js:708, replace the `| 0` truncation with `Math.trunc(...)`, and apply the identical change at the matching spot in big.mjs."}
+{"ts":"2026-12-16T20:50:05.183Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T20:50:07.002Z","shiftId":"smoke-1","role":"Scout","event":"prepared big-js:AaKAaBVSQCxxvXHh7zQp on nightshift/AaKAaBVSQCxxvXHh7zQp","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T20:50:07.003Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T20:50:07.031Z","shiftId":"smoke-1","role":"Fixer","event":"tirion failed for big-js:AaKAaBVSQCxxvXHh7zQp: deps.mcpConfigPath is required"}
+{"ts":"2026-12-16T20:50:07.032Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T20:50:07.033Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T20:50:07.034Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T20:50:07.034Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T20:50:07.532Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T20:50:07.533Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T20:50:07.533Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T20:50:09.451Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T20:50:10.095Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T20:50:10.097Z","shiftId":"smoke-1","role":"Triage","event":"triaged big-js:AaKAaBVSQCxxvXHh7zQo: FIX","decision":"FIX","reason":"In big.js line 353, replace `~~` with `Math.trunc` equivalent for ES3 — since Math.trunc is ES6, use a minimal ES3-compatible truncation (e.g. `x < 0 ? Math.ceil(x) : Math.floor(x)`) and apply the identical change to big.mjs."}
+{"ts":"2026-12-16T20:50:10.098Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T20:50:10.667Z","shiftId":"smoke-1","role":"Scout","event":"prepared big-js:AaKAaBVSQCxxvXHh7zQo on nightshift/AaKAaBVSQCxxvXHh7zQo","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T20:50:10.668Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T20:50:10.690Z","shiftId":"smoke-1","role":"Fixer","event":"tirion failed for big-js:AaKAaBVSQCxxvXHh7zQo: deps.mcpConfigPath is required"}
+{"ts":"2026-12-16T20:50:10.690Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T20:50:10.691Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T20:50:10.692Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T20:50:10.693Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T20:50:11.279Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T20:50:11.281Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T20:50:11.283Z","shiftId":"smoke-1","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
