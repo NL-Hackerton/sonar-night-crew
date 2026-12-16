@@ -1,0 +1,136 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { redact } from "./log.mjs";
+
+const DEFAULT_ORGANIZATION = "nightshift-crew";
+const TAIL_LINES = 30;
+
+/** Last `count` lines of output, joined together (a run's tail). */
+export function lastLines(output, count = TAIL_LINES) {
+  return String(output).split("\n").slice(-count).join("\n");
+}
+
+/**
+ * Build the `-D...` argument list for `npx --yes @sonar/scan@5.1.0`. The
+ * token is never included here: it travels in the environment instead.
+ */
+export function scanArgs({
+  organization,
+  projectKey,
+  sources,
+  tests,
+  exclusions,
+  lcovPath,
+  pullRequest,
+} = {}) {
+  const args = [
+    `-Dsonar.organization=${organization}`,
+    `-Dsonar.projectKey=${projectKey}`,
+    `-Dsonar.sources=${sources}`,
+    `-Dsonar.tests=${tests}`,
+  ];
+  if (exclusions) args.push(`-Dsonar.exclusions=${exclusions}`);
+  if (lcovPath) args.push(`-Dsonar.javascript.lcov.reportPaths=${lcovPath}`);
+  if (pullRequest) {
+    args.push(`-Dsonar.pullrequest.key=${pullRequest.key}`);
+    args.push(`-Dsonar.pullrequest.branch=${pullRequest.branch}`);
+    args.push("-Dsonar.pullrequest.base=main");
+  }
+  args.push("-Dsonar.qualitygate.wait=true");
+  args.push("-Dsonar.qualitygate.timeout=300");
+  return args;
+}
+
+/** Parse the `key=value` lines of `.scannerwork/report-task.txt`. */
+export function parseReportTask(text) {
+  const result = {};
+  for (const line of String(text).split("\n")) {
+    const index = line.indexOf("=");
+    if (index === -1) continue;
+    const key = line.slice(0, index).trim();
+    if (key !== "") result[key] = line.slice(index + 1).trim();
+  }
+  return result;
+}
+
+function combinedOutput(result) {
+  return [result.stdout, result.stderr].filter((part) => part).join("\n");
+}
+
+function resultOf(result) {
+  return {
+    pass: result.code === 0,
+    code: result.code,
+    tail: redact(lastLines(combinedOutput(result))),
+  };
+}
+
+/** Run `npx @sonar/scan` in the target and read its report-task file. */
+export async function runScan(target, { pullRequest } = {}, deps) {
+  const run = deps.run;
+  const token = deps.token ?? process.env.SONAR_TOKEN;
+  if (typeof token !== "string" || token.length === 0) {
+    throw new Error("SONAR_TOKEN is required");
+  }
+
+  const cloneDir = resolve(target.cloneDir);
+  const args = [
+    "--yes",
+    "@sonar/scan@5.1.0",
+    ...scanArgs({
+      organization: deps.organization ?? DEFAULT_ORGANIZATION,
+      projectKey: target.sonarProjectKey,
+      sources: target.sources,
+      tests: target.tests,
+      exclusions: target.exclusions,
+      lcovPath: target.lcovPath ?? "coverage/lcov.info",
+      pullRequest,
+    }),
+  ];
+  const result = await run("npx", args, {
+    cwd: cloneDir,
+    env: { ...process.env, SONAR_TOKEN: token },
+    timeoutMs: deps.timeoutMs,
+  });
+
+  let ceTaskId;
+  let dashboardUrl;
+  const reportPath = resolve(cloneDir, ".scannerwork", "report-task.txt");
+  if (result.code === 0 && existsSync(reportPath)) {
+    const report = parseReportTask(readFileSync(reportPath, "utf8"));
+    ceTaskId = report.ceTaskId;
+    dashboardUrl = report.dashboardUrl;
+  }
+
+  return {
+    ok: result.code === 0,
+    ceTaskId,
+    dashboardUrl,
+    code: result.code,
+    tail: redact(lastLines(combinedOutput(result))),
+  };
+}
+
+/** Run the target's build command (if any) then its test command via a shell. */
+export async function runTests(target, deps) {
+  const run = deps.run;
+  const cloneDir = resolve(target.cloneDir);
+  if (target.buildCommand) {
+    const build = await run("sh", ["-c", target.buildCommand], { cwd: cloneDir });
+    if (build.code !== 0) return resultOf(build);
+  }
+  const test = await run("sh", ["-c", target.testCommand], { cwd: cloneDir });
+  return resultOf(test);
+}
+
+/** Run the tests under c8 so `coverage/lcov.info` exists for the scanner. */
+export async function coverage(target, deps) {
+  const run = deps.run;
+  const cloneDir = resolve(target.cloneDir);
+  const result = await run(
+    "npx",
+    ["--yes", "c8", "--reporter=lcov", "--", "sh", "-c", target.testCommand],
+    { cwd: cloneDir },
+  );
+  return resultOf(result);
+}

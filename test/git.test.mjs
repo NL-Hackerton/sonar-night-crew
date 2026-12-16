@@ -1,0 +1,271 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  branchName,
+  ensureClone,
+  prepareBranch,
+  resetBranch,
+  diffStat,
+  changedFiles,
+  commitAll,
+  push,
+  findOrCreatePr,
+  setGateStatus,
+  mergePr,
+  markDraft,
+  commentPr,
+  headSha,
+} from "../src/git.mjs";
+
+const ok = (stdout = "") => ({ code: 0, stdout, stderr: "" });
+
+function tmp() {
+  return mkdtempSync(join(tmpdir(), "crew-git-"));
+}
+
+function target(dir) {
+  return { repo: "owner/repo", cloneDir: dir };
+}
+
+test("branchName keeps only safe characters", () => {
+  assert.equal(branchName("java:S1234"), "nightshift/java-S1234");
+  assert.equal(branchName("abc.def_x-y"), "nightshift/abc.def_x-y");
+});
+
+test("ensureClone clones a missing directory", async () => {
+  const dir = join(tmp(), "missing");
+  const calls = [];
+  const run = async (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    return ok();
+  };
+  const result = await ensureClone(target(dir), { run });
+  assert.deepEqual(result, { cloned: true });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].cmd, "git");
+  assert.deepEqual(calls[0].args, ["clone", "https://github.com/owner/repo.git", dir]);
+});
+
+test("ensureClone fetches and fast-forwards an existing clone", async () => {
+  const dir = tmp();
+  const calls = [];
+  const run = async (cmd, args, opts) => {
+    calls.push({ args, opts });
+    return ok();
+  };
+  const result = await ensureClone(target(dir), { run });
+  assert.deepEqual(result, { cloned: false });
+  assert.deepEqual(
+    calls.map((c) => c.args),
+    [
+      ["fetch", "origin"],
+      ["checkout", "main"],
+      ["merge", "--ff-only", "origin/main"],
+    ],
+  );
+  assert.ok(calls.every((c) => c.opts.cwd === dir));
+});
+
+test("prepareBranch reuses an existing branch and reports commits ahead", async () => {
+  const dir = tmp();
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    if (args[0] === "rev-parse") return ok();
+    if (args[0] === "rev-list") return ok("3\n");
+    return ok();
+  };
+  const result = await prepareBranch(target(dir), "A-1", { run });
+  assert.deepEqual(result, { reused: true, hasCommits: true });
+  assert.deepEqual(calls[0], ["rev-parse", "--verify", "nightshift/A-1"]);
+  assert.deepEqual(calls[1], ["checkout", "nightshift/A-1"]);
+  assert.deepEqual(calls[2], ["rev-list", "--count", "origin/main..HEAD"]);
+});
+
+test("prepareBranch creates a new branch from origin/main", async () => {
+  const dir = tmp();
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    if (args[0] === "rev-parse") return { code: 128, stdout: "", stderr: "not found" };
+    return ok();
+  };
+  const result = await prepareBranch(target(dir), "A-1", { run });
+  assert.deepEqual(result, { reused: false, hasCommits: false });
+  assert.deepEqual(calls[1], ["checkout", "-b", "nightshift/A-1", "origin/main"]);
+});
+
+test("resetBranch checks out then hard-resets to origin/main", async () => {
+  const dir = tmp();
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok();
+  };
+  const result = await resetBranch(target(dir), "A-1", { run });
+  assert.deepEqual(result, { branch: "nightshift/A-1" });
+  assert.deepEqual(calls, [
+    ["checkout", "nightshift/A-1"],
+    ["reset", "--hard", "origin/main"],
+  ]);
+});
+
+test("diffStat sums the numstat output", async () => {
+  const run = async () => ok("3\t2\tsrc/a.mjs\n1\t0\tsrc/b.mjs\n");
+  const result = await diffStat(target(tmp()), { run });
+  assert.deepEqual(result, { files: 2, added: 4, removed: 2 });
+});
+
+test("changedFiles lists file names", async () => {
+  const run = async () => ok("src/a.mjs\nsrc/b.mjs\n");
+  const result = await changedFiles(target(tmp()), { run });
+  assert.deepEqual(result, ["src/a.mjs", "src/b.mjs"]);
+});
+
+test("commitAll is a no-op when nothing changed", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok("");
+  };
+  const result = await commitAll(target(tmp()), "fix", { run });
+  assert.deepEqual(result, { committed: false });
+  assert.equal(calls.length, 1);
+});
+
+test("commitAll stages and commits when there are changes", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    if (args[0] === "status") return ok(" M src/a.mjs\n");
+    return ok();
+  };
+  const result = await commitAll(target(tmp()), "fix issue", { run });
+  assert.deepEqual(result, { committed: true });
+  assert.deepEqual(calls, [
+    ["status", "--porcelain"],
+    ["add", "-A"],
+    ["commit", "-m", "fix issue"],
+  ]);
+});
+
+test("push force-with-lease", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok();
+  };
+  const result = await push(target(tmp()), "nightshift/A-1", { run });
+  assert.deepEqual(result, { pushed: true });
+  assert.deepEqual(calls[0], ["push", "--force-with-lease", "origin", "nightshift/A-1"]);
+});
+
+test("findOrCreatePr reuses an existing pull request", async () => {
+  const run = async (cmd, args) => {
+    if (args[1] === "list") {
+      return ok(JSON.stringify([{ number: 7, state: "OPEN", url: "https://github.com/o/r/pull/7", isDraft: false }]));
+    }
+    return ok();
+  };
+  const result = await findOrCreatePr(
+    target(tmp()),
+    "nightshift/A-1",
+    { title: "fix", body: "b", draft: false },
+    { run },
+  );
+  assert.deepEqual(result, {
+    number: 7,
+    state: "OPEN",
+    url: "https://github.com/o/r/pull/7",
+    created: false,
+  });
+});
+
+test("findOrCreatePr creates and reports a new pull request", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    if (args[1] === "list") {
+      const items = calls.filter((c) => c[1] === "list").length === 1
+        ? []
+        : [{ number: 9, state: "OPEN", url: "https://github.com/o/r/pull/9", isDraft: false }];
+      return ok(JSON.stringify(items));
+    }
+    return ok();
+  };
+  const result = await findOrCreatePr(
+    target(tmp()),
+    "nightshift/A-1",
+    { title: "fix", body: "body", draft: true },
+    { run },
+  );
+  assert.deepEqual(result, {
+    number: 9,
+    state: "OPEN",
+    url: "https://github.com/o/r/pull/9",
+    created: true,
+  });
+  const create = calls.find((c) => c[1] === "create");
+  assert.ok(create.includes("--draft"));
+  assert.ok(create.includes("--title") && create.includes("fix"));
+});
+
+test("setGateStatus posts the quality-gate status", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok();
+  };
+  const result = await setGateStatus(
+    target(tmp()),
+    "abc123",
+    { state: "success", description: "gate ok", targetUrl: "https://sonarcloud.io/x" },
+    { run },
+  );
+  assert.equal(result.state, "success");
+  assert.equal(result.context, "sonarqube/quality-gate");
+  const args = calls[0];
+  assert.deepEqual(args.slice(0, 4), ["api", "repos/owner/repo/statuses/abc123", "-X", "POST"]);
+  assert.ok(args.includes("state=success"));
+  assert.ok(args.includes("context=sonarqube/quality-gate"));
+  assert.ok(args.includes("description=gate ok"));
+  assert.ok(args.includes("target_url=https://sonarcloud.io/x"));
+});
+
+test("mergePr returns alreadyMerged without merging", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok(JSON.stringify({ state: "MERGED" }));
+  };
+  const result = await mergePr(target(tmp()), 7, { run });
+  assert.deepEqual(result, { alreadyMerged: true });
+  assert.equal(calls.length, 1);
+});
+
+test("mergePr squashes and deletes the branch", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return args[1] === "view" ? ok(JSON.stringify({ state: "OPEN" })) : ok();
+  };
+  const result = await mergePr(target(tmp()), 7, { run });
+  assert.deepEqual(result, { alreadyMerged: false, merged: true });
+  assert.deepEqual(calls[1], ["pr", "merge", "7", "--squash", "--delete-branch"]);
+});
+
+test("markDraft and commentPr and headSha use the expected commands", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok(args[0] === "rev-parse" ? "deadbeef\n" : "");
+  };
+  assert.deepEqual(await markDraft(target(tmp()), 7, { run }), { draft: true });
+  assert.deepEqual(await commentPr(target(tmp()), 7, "hello", { run }), { commented: true });
+  assert.equal(await headSha(target(tmp()), { run }), "deadbeef");
+  assert.ok(calls.some((c) => c[0] === "pr" && c[1] === "ready" && c[3] === "--undo"));
+  assert.ok(calls.some((c) => c[0] === "pr" && c[1] === "comment" && c[3] === "--body"));
+});
