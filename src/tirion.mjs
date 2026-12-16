@@ -47,14 +47,17 @@ export function tirionArgs({ timeoutSec, mcpConfigPath, model = DEFAULT_TIRION_M
 }
 
 /**
- * The only host environment names Tirion gets: `HOME` and `PATH` always, plus
- * `TIRION_HOME` when it is set. The sandbox copies these by name with
- * `inheritEnv: false`, so nothing else (no tokens) leaks into the worker.
+ * The host environment names Tirion gets: `HOME` and `PATH` always, plus
+ * `TIRION_HOME` and `SONAR_TOKEN` when set. The Sonar token reaches the worker
+ * only so the hosted SonarQube MCP server can authenticate; it is never logged.
+ * The sandbox copies these by name with `inheritEnv: false`, so nothing else leaks in.
  */
 export function tirionEnvNames(env = process.env) {
   const names = ["HOME", "PATH"];
-  if (env && typeof env.TIRION_HOME === "string" && env.TIRION_HOME !== "") {
-    names.push("TIRION_HOME");
+  for (const name of ["TIRION_HOME", "SONAR_TOKEN"]) {
+    if (env && typeof env[name] === "string" && env[name] !== "") {
+    	names.push(name);
+    }
   }
   return names;
 }

@@ -4,6 +4,15 @@ function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 }
 
+/** Strip every trailing slash without a backtracking regular expression. */
+export function stripTrailingSlashes(value) {
+  let result = String(value);
+  while (result.endsWith("/")) {
+    result = result.slice(0, -1);
+  }
+  return result;
+}
+
 export class SonarClient {
   constructor({
     baseUrl = DEFAULT_BASE_URL,
@@ -14,7 +23,7 @@ export class SonarClient {
     if (typeof token !== "string" || token.length === 0) {
       throw new Error("SONAR_TOKEN is required");
     }
-    this.baseUrl = baseUrl.replace(/\/+$/, "");
+    this.baseUrl = stripTrailingSlashes(baseUrl);
     this.token = token;
     this.organization = organization;
     this.fetch = fetchImpl;
@@ -120,5 +129,18 @@ export class SonarClient {
     if (to !== undefined) params.to = to;
     const data = await this.#request("api/sources/lines", params);
     return Array.isArray(data.sources) ? data.sources : [];
+  }
+
+  /** `api/measures/component_tree` for one component (files by default). */
+  async componentTree({ component, metricKeys, qualifiers = "FIL" } = {}) {
+    if (!component) throw new Error("component is required");
+    const data = await this.#request("api/measures/component_tree", {
+      component,
+      metricKeys,
+      qualifiers,
+      ps: 500,
+      p: 1,
+    });
+    return data;
   }
 }

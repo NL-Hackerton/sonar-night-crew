@@ -37,13 +37,14 @@ test("tirionArgs defaults the base model and rejects bad input", () => {
   assert.throws(() => tirionArgs({ timeoutSec: 10, mcpConfigPath: "m.json", model: "" }), /model/);
 });
 
-test("tirionEnvNames includes HOME and PATH, plus TIRION_HOME only when set", () => {
+test("tirionEnvNames includes HOME and PATH plus TIRION_HOME and SONAR_TOKEN when set", () => {
   assert.deepEqual(tirionEnvNames({}), ["HOME", "PATH"]);
-  assert.deepEqual(tirionEnvNames({ TIRION_HOME: "" }), ["HOME", "PATH"]);
-  assert.deepEqual(tirionEnvNames({ TIRION_HOME: "/home/tirion" }), [
+  assert.deepEqual(tirionEnvNames({ TIRION_HOME: "", SONAR_TOKEN: "" }), ["HOME", "PATH"]);
+  assert.deepEqual(tirionEnvNames({ TIRION_HOME: "/home/tirion", SONAR_TOKEN: "tok" }), [
     "HOME",
     "PATH",
     "TIRION_HOME",
+    "SONAR_TOKEN",
   ]);
 });
 

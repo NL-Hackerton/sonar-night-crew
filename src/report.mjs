@@ -1,0 +1,377 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { sumTirionUsd } from "./budget.mjs";
+
+/** Whole minutes between two ISO timestamps (0 when either is missing or out of order). */
+export function durationMinutes(startedAt, endedAt) {
+  const start = Date.parse(startedAt);
+  const end = Date.parse(endedAt);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) return 0;
+  return Math.round((end - start) / 60000);
+}
+
+/** The `YYYY-MM-DD` the morning report is dated with. */
+export function reportDate(date = new Date()) {
+  return date.toISOString().slice(0, 10);
+}
+
+/** The two file paths a report writes. */
+export function reportPaths(runsDir, date) {
+  return {
+    md: resolve(runsDir, `morning-report-${date}.md`),
+    html: resolve(runsDir, `morning-report-${date}.html`),
+  };
+}
+
+/** The GitHub issue title for a published report. */
+export function reportTitle(date, shiftId) {
+  return `Morning report ${date} (${shiftId})`;
+}
+
+/** A report fact sheet derived only from the ledger and the shift's own records. */
+export function factsFromLedger({
+  ledger,
+  mainGates = [],
+  restarts = [],
+  startedAt,
+  endedAt,
+  shiftId,
+  date,
+} = {}) {
+  const state = [...ledger.currentState().values()];
+  const merged = state.filter((record) => record.status === "merged");
+  const human = state.filter((record) => record.status === "human");
+  const failed = state.filter((record) => record.status === "failed");
+  const skipped = state.filter((record) => record.status === "skipped");
+
+  const verdict =
+    human.length === 0 && failed.length === 0 ? "All clear" : "Needs you";
+
+  return {
+    shiftId,
+    date,
+    startedAt,
+    endedAt,
+    verdict,
+    needsYou: human.map((record) => ({
+      issueKey: record.issueKey,
+      target: record.target,
+      rule: record.rule,
+      reason: record.reason,
+      prUrl: record.prUrl,
+    })),
+    merged: merged.map((record) => ({
+      issueKey: record.issueKey,
+      target: record.target,
+      rule: record.rule,
+      prUrl: record.prUrl,
+      sessionId: record.sessionId,
+      costUsd: record.usd,
+    })),
+    failures: failed.map((record) => ({
+      issueKey: record.issueKey,
+      target: record.target,
+      reason: record.reason,
+    })),
+    skips: skipped.map((record) => ({
+      issueKey: record.issueKey,
+      target: record.target,
+      rule: record.rule,
+      reason: record.reason,
+    })),
+    restarts,
+    mainGates,
+    totals: {
+      items: state.length,
+      merged: merged.length,
+      skipped: skipped.length,
+      human: human.length,
+      failed: failed.length,
+      costUsd: sumTirionUsd(ledger.all()),
+      startedAt,
+      endedAt,
+      durationMinutes: durationMinutes(startedAt, endedAt),
+    },
+  };
+}
+
+function table(headers, rows) {
+  const header = `| ${headers.join(" | ")} |`;
+  const divider = `| ${headers.map(() => "---").join(" | ")} |`;
+  const body = rows.map((row) => `| ${row.join(" | ")} |`);
+  return [header, divider, ...body].join("\n");
+}
+
+/** A one-page Markdown morning report from the fact sheet and the narrative. */
+export function renderMarkdown(facts, narrative = "") {
+  const lines = [
+    `# Morning report ${facts.date ?? ""}`,
+    "",
+    `**Verdict:** ${facts.verdict}`,
+    "",
+  ];
+  if (narrative) lines.push(narrative, "");
+
+  lines.push("## Needs you");
+  if (facts.needsYou.length === 0) {
+    lines.push("None.");
+  } else {
+    lines.push(
+      table(
+        ["Item", "Target", "Rule", "Reason", "PR"],
+        facts.needsYou.map((item) => [
+          `\`${item.issueKey}\``,
+          item.target ?? "",
+          item.rule ?? "",
+          item.reason ?? "",
+          item.prUrl ?? "",
+        ]),
+      ),
+    );
+  }
+
+  lines.push("", "## Merged");
+  if (facts.merged.length === 0) {
+    lines.push("None.");
+  } else {
+    lines.push(
+      table(
+        ["Item", "Target", "Rule", "PR", "Tirion session", "Cost (USD)"],
+        facts.merged.map((item) => [
+          `\`${item.issueKey}\``,
+          item.target ?? "",
+          item.rule ?? "",
+          item.prUrl ?? "",
+          item.sessionId ?? "",
+          typeof item.costUsd === "number" ? item.costUsd.toFixed(6) : "",
+        ]),
+      ),
+    );
+  }
+
+  lines.push("", "## Failures");
+  if (facts.failures.length === 0) {
+    lines.push("None.");
+  } else {
+    lines.push(
+      table(
+        ["Item", "Target", "Reason"],
+        facts.failures.map((item) => [`\`${item.issueKey}\``, item.target ?? "", item.reason ?? ""]),
+      ),
+    );
+  }
+
+  lines.push("", "## Skipped");
+  if (facts.skips.length === 0) {
+    lines.push("None.");
+  } else {
+    lines.push(
+      table(
+        ["Item", "Target", "Rule", "Reason"],
+        facts.skips.map((item) => [
+          `\`${item.issueKey}\``,
+          item.target ?? "",
+          item.rule ?? "",
+          item.reason ?? "",
+        ]),
+      ),
+    );
+  }
+
+  lines.push("", "## Restarts");
+  if (facts.restarts.length === 0) {
+    lines.push("None.");
+  } else {
+    lines.push(
+      table(
+        ["Item", "Step"],
+        facts.restarts.map((restart) => [restart.itemId ?? "", restart.step ?? ""]),
+      ),
+    );
+  }
+
+  lines.push("", "## Main gates");
+  lines.push(
+    table(
+      ["Target", "Gate", "HEAD SHA"],
+      facts.mainGates.map((gate) => [gate.target ?? "", gate.status ?? "", gate.sha ?? ""]),
+    ),
+  );
+
+  const totals = facts.totals;
+  lines.push("", "## Totals");
+  lines.push(
+    table(
+      ["Items", "Merged", "Skipped", "Human", "Failed", "Cost (USD)", "Started", "Ended", "Duration (min)"],
+      [[
+        totals.items,
+        totals.merged,
+        totals.skipped,
+        totals.human,
+        totals.failed,
+        typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
+        totals.startedAt ?? "",
+        totals.endedAt ?? "",
+        totals.durationMinutes,
+      ]],
+    ),
+  );
+
+  return `${lines.join("\n")}\n`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function htmlTable(headers, rows) {
+  const head = `<tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+  const body = rows
+    .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)
+    .join("");
+  return `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+}
+
+function section(title, content) {
+  return `<section><h2>${escapeHtml(title)}</h2>${content}</section>`;
+}
+
+/** A one-page HTML morning report with inline CSS and no external assets. */
+export function renderHtml(facts, narrative = "") {
+  const rows = (list, columns) =>
+    list.length === 0
+      ? "<p>None.</p>"
+      : htmlTable(columns, list.map((item) => columns.map((column) => column(item))));
+
+  const mergedRows = rows(facts.merged, [
+    (item) => item.issueKey,
+    (item) => item.target,
+    (item) => item.rule,
+    (item) => item.prUrl,
+    (item) => item.sessionId,
+    (item) => (typeof item.costUsd === "number" ? item.costUsd.toFixed(6) : ""),
+  ]);
+  const needsYouRows = rows(facts.needsYou, [
+    (item) => item.issueKey,
+    (item) => item.target,
+    (item) => item.rule,
+    (item) => item.reason,
+    (item) => item.prUrl,
+  ]);
+  const failureRows = rows(facts.failures, [
+    (item) => item.issueKey,
+    (item) => item.target,
+    (item) => item.reason,
+  ]);
+  const skipRows = rows(facts.skips, [
+    (item) => item.issueKey,
+    (item) => item.target,
+    (item) => item.rule,
+    (item) => item.reason,
+  ]);
+  const restartRows = rows(facts.restarts, [
+    (item) => item.itemId,
+    (item) => item.step,
+  ]);
+  const gateRows = htmlTable(
+    ["Target", "Gate", "HEAD SHA"],
+    facts.mainGates.map((gate) => [gate.target, gate.status, gate.sha]),
+  );
+  const totals = facts.totals;
+  const totalRows = htmlTable(
+    ["Items", "Merged", "Skipped", "Human", "Failed", "Cost (USD)", "Started", "Ended", "Duration (min)"],
+    [[
+      totals.items,
+      totals.merged,
+      totals.skipped,
+      totals.human,
+      totals.failed,
+      typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
+      totals.startedAt,
+      totals.endedAt,
+      totals.durationMinutes,
+    ]],
+  );
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report ${escapeHtml(facts.date ?? "")}</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { border-bottom: 1px solid #888; padding-bottom: 0.4rem; }
+  h2 { margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+  th, td { border: 1px solid #888; padding: 0.35rem 0.5rem; text-align: left; font-size: 0.9rem; }
+  th { background: #eee; }
+  @media (prefers-color-scheme: dark) { th { background: #333; } }
+  .verdict { font-size: 1.2rem; font-weight: 600; }
+  p { margin: 0.25rem 0; }
+</style>
+</head>
+<body>
+<h1>Morning report ${escapeHtml(facts.date ?? "")}</h1>
+<p class="verdict">Verdict: ${escapeHtml(facts.verdict)}</p>
+${narrative ? `<p>${escapeHtml(narrative)}</p>` : ""}
+${section("Needs you", needsYouRows)}
+${section("Merged", mergedRows)}
+${section("Failures", failureRows)}
+${section("Skipped", skipRows)}
+${section("Restarts", restartRows)}
+${section("Main gates", gateRows)}
+${section("Totals", totalRows)}
+</body>
+</html>
+`;
+}
+
+/** Write the `.md` and `.html` report files; returns the two paths. */
+export function writeReportFiles({ runsDir, date, markdown, html }) {
+  const paths = reportPaths(runsDir, date);
+  mkdirSync(dirname(paths.md), { recursive: true });
+  writeFileSync(paths.md, markdown);
+  writeFileSync(paths.html, html);
+  return paths;
+}
+
+/** Find a GitHub issue with exactly this title, or null. */
+export async function findIssueByTitle(repo, title, run) {
+  const result = await run(
+    "gh",
+    ["issue", "list", "--repo", repo, "--state", "all", "--search", title, "--json", "number,title,url"],
+    {},
+  );
+  if (result.code !== 0) {
+    throw new Error(`gh issue list failed: ${(result.stderr || "").trim()}`);
+  }
+  let items;
+  try {
+    items = JSON.parse(result.stdout.trim() || "[]");
+  } catch {
+    items = [];
+  }
+  return (items ?? []).find((item) => item.title === title) ?? null;
+}
+
+/** Publish the report as a GitHub issue unless one with that title already exists. */
+export async function publishReport({ repo, title, body, run }) {
+  const existing = await findIssueByTitle(repo, title, run);
+  if (existing) return { created: false, number: existing.number, url: existing.url };
+  const result = await run(
+    "gh",
+    ["issue", "create", "--repo", repo, "--title", title, "--body", body],
+    {},
+  );
+  if (result.code !== 0) {
+    throw new Error(`gh issue create failed: ${(result.stderr || "").trim()}`);
+  }
+  const url = result.stdout.trim().split("\n").pop();
+  return { created: true, url };
+}

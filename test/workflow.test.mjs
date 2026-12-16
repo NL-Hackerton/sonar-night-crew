@@ -1,0 +1,562 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  DEFAULT_DIFF_CAP,
+  DEFAULT_RUNS_DIR,
+  buildWorkflow,
+  buildWorkflowInput,
+  checkpointFilePath,
+  checkpointSaver,
+  createApp,
+  createToolkit,
+  diffCapFor,
+  fixImpl,
+  fixPrompt,
+  gateStatus,
+  guardImpl,
+  isFixDecision,
+  loadCheckpoint,
+  mergeImpl,
+  prepareImpl,
+  reworkFailure,
+  reworkImpl,
+  runOrResume,
+  saveCheckpoint,
+  triagePrompt,
+  verifyImpl,
+} from "../src/workflow.mjs";
+import { crewModel } from "../src/models.mjs";
+
+const target = {
+  name: "big-js",
+  repo: "owner/repo",
+  cloneDir: "/tmp/target",
+  sonarProjectKey: "proj",
+  sources: "src",
+  tests: "test",
+  testCommand: "npm test",
+  buildCommand: null,
+  constraints: "ES3 only",
+  allowList: ["javascript:S7767"],
+  alwaysHuman: ["javascript:S6534"],
+};
+
+const shift = { mcpConfigPath: "mcp.json", tirionTimeoutSeconds: 60 };
+
+const issueItem = {
+  id: "big-js:A-1",
+  lane: "issue",
+  target: "big-js",
+  issueKey: "A-1",
+  rule: "javascript:S7767",
+  ruleName: "no unused",
+  message: "remove this",
+  file: "big.js",
+  line: 12,
+  excerpt: "var x = 1;",
+};
+
+function workflowInput(item = issueItem, overrides = {}) {
+  return buildWorkflowInput({
+    item,
+    target,
+    shift: { ...shift, ...overrides },
+  });
+}
+
+function recordingLedger() {
+  const records = [];
+  return {
+    records,
+    append(record) {
+      records.push(record);
+      return record;
+    },
+    all: () => records,
+  };
+}
+
+function recordingLogger() {
+  const logs = [];
+  return {
+    logs,
+    log(role, event, data = {}) {
+      logs.push({ role, event, data });
+    },
+  };
+}
+
+const ok = (stdout = "") => ({ code: 0, stdout, stderr: "" });
+
+function fakeRun(handlers = {}) {
+  return async (cmd, args, opts) => {
+    const key = args.join(" ");
+    if (handlers[key]) return handlers[key](cmd, args, opts);
+    return ok();
+  };
+}
+
+test("diffCapFor uses the lane cap and falls back to the default", () => {
+  assert.equal(diffCapFor({ diffCaps: { issue: 5 } }, "issue"), 5);
+  assert.equal(diffCapFor({ diffCaps: { issue: 5 } }, "coverage"), DEFAULT_DIFF_CAP);
+  assert.equal(diffCapFor({}, "issue"), DEFAULT_DIFF_CAP);
+});
+
+test("isFixDecision recognises only FIX", () => {
+  assert.equal(isFixDecision({ decision: "FIX" }), true);
+  for (const decision of ["SKIP", "HUMAN", "BUDGET", "FAILED", undefined]) {
+    assert.equal(isFixDecision({ decision }), false);
+  }
+});
+
+test("triagePrompt and fixPrompt include the lane-appropriate details", () => {
+  const prompt = triagePrompt(issueItem, target);
+  assert.match(prompt, /A-1/);
+  assert.match(prompt, /javascript:S7767 \(no unused\)/);
+  assert.match(prompt, /big\.js:12/);
+  assert.match(prompt, /ES3 only/);
+
+  const fix = fixPrompt(workflowInput(), { instruction: "drop the variable" });
+  assert.match(fix, /drop the variable/);
+  assert.match(fix, /A-1/);
+
+  const coverageFix = fixPrompt(
+    workflowInput({
+      id: "big-js:coverage:big.js",
+      lane: "coverage",
+      target: "big-js",
+      issueKey: "coverage:big.js",
+      rule: "coverage",
+      ruleName: "Coverage",
+      message: "",
+      file: "big.js",
+      uncoveredLines: [3, 7],
+    }),
+    { instruction: "unused" },
+  );
+  assert.match(coverageFix, /Add tests only/);
+  assert.match(coverageFix, /3, 7/);
+});
+
+test("gateStatus reads both response shapes", () => {
+  assert.equal(gateStatus({ projectStatus: { status: "OK" } }), "OK");
+  assert.equal(
+    gateStatus({ component: { measures: [{ metric: "quality_gate_details", value: "ERROR" }] } }),
+    "ERROR",
+  );
+  assert.equal(
+    gateStatus({ component: { measures: [{ metric: "quality_gate_details", value: '{"level":"OK"}' }] } }),
+    "OK",
+  );
+  assert.equal(gateStatus(null), undefined);
+  assert.equal(gateStatus({}), undefined);
+});
+
+test("guardImpl covers coverage items and rule-guard overrides", () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+
+  const coverage = guardImpl(
+    { input: workflowInput({ ...issueItem, lane: "coverage", uncoveredLines: [1] }), triage: "" },
+    { ledger, logger },
+  );
+  assert.deepEqual(coverage, { decision: "FIX", reason: "coverage lane: add tests for uncovered lines", instruction: coverage.instruction, diffCap: DEFAULT_DIFF_CAP });
+  assert.equal(ledger.records[0].status, "triaged");
+
+  const skipped = guardImpl(
+    { input: workflowInput({ ...issueItem, rule: "javascript:S9999" }), triage: "FIX: do it" },
+    { ledger: recordingLedger(), logger: recordingLogger() },
+  );
+  assert.equal(skipped.decision, "SKIP");
+  assert.match(skipped.reason, /not on the allow-list/);
+
+  const humanInput = buildWorkflowInput({
+    item: { ...issueItem, rule: "javascript:S6534" },
+    target: { ...target, allowList: ["javascript:S7767", "javascript:S6534"], alwaysHuman: ["javascript:S6534"] },
+    shift,
+  });
+  const human = guardImpl(
+    { input: humanInput, triage: "FIX: do it" },
+    { ledger: recordingLedger(), logger: recordingLogger() },
+  );
+  assert.equal(human.decision, "HUMAN");
+});
+
+test("guardImpl defers to the model when the rule is allowed and writes ledger statuses", () => {
+  const ledger = recordingLedger();
+  const fix = guardImpl({ input: workflowInput(), triage: "FIX: drop it" }, { ledger });
+  assert.deepEqual(fix, { decision: "FIX", reason: "drop it", instruction: "drop it", diffCap: DEFAULT_DIFF_CAP });
+  assert.equal(ledger.records.length, 1);
+
+  const ledger2 = recordingLedger();
+  guardImpl({ input: workflowInput(), triage: "SKIP: too risky" }, { ledger: ledger2 });
+  assert.deepEqual(ledger2.records.map((r) => r.status), ["triaged", "skipped"]);
+
+  const ledger3 = recordingLedger();
+  guardImpl({ input: workflowInput(), triage: "HUMAN: public API" }, { ledger: ledger3 });
+  assert.deepEqual(ledger3.records.map((r) => r.status), ["triaged", "human"]);
+});
+
+test("prepareImpl passes non-FIX through and otherwise clones and branches", async () => {
+  const passthrough = { decision: "SKIP" };
+  assert.deepEqual(await prepareImpl({ input: workflowInput(), previous: passthrough }, {}), passthrough);
+
+  const run = fakeRun({
+    "rev-parse --verify nightshift/A-1": () => ({ code: 128, stdout: "", stderr: "not found" }),
+  });
+  const result = await prepareImpl({ input: workflowInput(), previous: { decision: "FIX", instruction: "x" } }, { run });
+  assert.equal(result.decision, "FIX");
+  assert.equal(result.branch, "nightshift/A-1");
+  assert.equal(result.hasCommits, false);
+});
+
+test("fixImpl passes non-FIX through and stops on budget", async () => {
+  const passthrough = { decision: "SKIP" };
+  assert.equal((await fixImpl({ input: workflowInput(), previous: passthrough }, {})).decision, "SKIP");
+
+  const ledger = recordingLedger();
+  const result = await fixImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
+    { ledger, budget: { canSpend: () => false } },
+  );
+  assert.equal(result.decision, "BUDGET");
+  assert.equal(ledger.records[0].status, "failed");
+});
+
+test("fixImpl reuses an already-committed fix and commits the message", async () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args.join(" "));
+    if (args[0] === "status") return ok(" M big.js\n");
+    return ok();
+  };
+  const result = await fixImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x", hasCommits: true } },
+    { ledger, logger, run, tirion: async () => { throw new Error("should not run"); } },
+  );
+  assert.equal(result.committed, true);
+  assert.ok(calls.some((c) => c.startsWith("commit -m nightshift: A-1 javascript:S7767")));
+});
+
+test("fixImpl resets, runs Tirion and records its session and cost", async () => {
+  const ledger = recordingLedger();
+  const run = fakeRun({
+    "status --porcelain": () => ok(" M big.js\n"),
+  });
+  let tirionArgs;
+  const tirion = async (args, deps) => {
+    tirionArgs = { args, deps };
+    return { sessionId: "sess-1", usd: 0.001, exitCode: 0 };
+  };
+  const result = await fixImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "drop it" } },
+    { ledger, run, tirion },
+  );
+  assert.equal(result.committed, true);
+  assert.equal(result.tirion.sessionId, "sess-1");
+  assert.equal(tirionArgs.args.cwd, "/tmp/target");
+  assert.equal(tirionArgs.deps.mcpConfigPath, "mcp.json");
+  assert.equal(ledger.records[0].status, "fixing");
+  assert.equal(ledger.records[0].usd, 0.001);
+});
+
+test("fixImpl records a failure when Tirion throws", async () => {
+  const ledger = recordingLedger();
+  const run = fakeRun();
+  const result = await fixImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
+    { ledger, run, tirion: async () => { throw new Error("boom"); } },
+  );
+  assert.equal(result.decision, "FAILED");
+  assert.equal(ledger.records[0].status, "failed");
+});
+
+test("reworkFailure lists the failing checks", () => {
+  const failure = reworkFailure({
+    tests: "fail",
+    testsTail: "AssertionError",
+    gate: "FAIL",
+    gateValue: "ERROR",
+    newIssues: ["N-1"],
+    withinCap: false,
+    diff: { added: 10, removed: 5 },
+  });
+  assert.match(failure, /Tests failed/);
+  assert.match(failure, /Quality gate: ERROR/);
+  assert.match(failure, /N-1/);
+  assert.match(failure, /15 lines/);
+});
+
+test("verifyImpl passes non-FIX through", async () => {
+  const previous = { decision: "SKIP" };
+  assert.equal((await verifyImpl({ input: workflowInput(), previous }, {})).decision, "SKIP");
+});
+
+test("verifyImpl runs the full PR gate path when tests pass", async () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  let listCount = 0;
+  const run = fakeRun({
+    "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
+    "-c npm test": () => ok("all tests passed\n"),
+    "pr list --head nightshift/A-1 --state all --json number,state,url,isDraft": () => {
+      listCount += 1;
+      return listCount === 1
+        ? ok("[]")
+        : ok(JSON.stringify([{ number: 7, state: "OPEN", url: "https://github.com/o/r/pull/7", isDraft: true }]));
+    },
+    "rev-parse HEAD": () => ok("abc123\n"),
+  });
+  const scan = async (t, opts, deps) => ({ ceTaskId: "task1", dashboardUrl: "https://sonar/dashboard" });
+  const sonar = {
+    async waitForTask(id) { assert.equal(id, "task1"); },
+    async qualityGate() { return { projectStatus: { status: "OK" } }; },
+    async searchIssues() { return [{ key: "N-1" }]; },
+  };
+
+  const result = await verifyImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x", branch: "nightshift/A-1" } },
+    { ledger, logger, run, scan, sonar, token: "tok" },
+  );
+
+  assert.equal(result.tests, "pass");
+  assert.equal(result.gate, "OK");
+  assert.equal(result.withinCap, true);
+  assert.deepEqual(result.newIssues, ["N-1"]);
+  assert.equal(result.sha, "abc123");
+  assert.equal(result.pr.number, 7);
+  assert.equal(ledger.records[0].status, "verifying");
+});
+
+test("verifyImpl records failing tests without pushing a PR", async () => {
+  const ledger = recordingLedger();
+  const run = fakeRun({
+    "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
+    "-c npm test": () => ({ code: 1, stdout: "", stderr: "boom" }),
+  });
+  const result = await verifyImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
+    { ledger, run, scan: async () => { throw new Error("must not scan"); }, sonar: {} },
+  );
+  assert.equal(result.tests, "fail");
+  assert.equal(result.pr, undefined);
+  assert.equal(ledger.records[0].tests, "fail");
+});
+
+test("reworkImpl passes through a clean verify and reworks a failed one once", async () => {
+  const clean = { decision: "FIX", tests: "pass", gate: "OK", withinCap: true };
+  assert.equal((await reworkImpl({ input: workflowInput(), previous: clean }, {})).reworked, false);
+
+  const ledger = recordingLedger();
+  let listCount = 0;
+  const run = fakeRun({
+    "status --porcelain": () => ok(" M big.js\n"),
+    "pr list --head nightshift/A-1 --state all --json number,state,url,isDraft": () => {
+      listCount += 1;
+      return listCount === 1
+        ? ok("[]")
+        : ok(JSON.stringify([{ number: 7, state: "OPEN", url: "https://github.com/o/r/pull/7", isDraft: true }]));
+    },
+  });
+  const tirion = async () => ({ sessionId: "r1", usd: 0.002, exitCode: 0 });
+  const scan = async () => ({ ceTaskId: "task2" });
+  const sonar = {
+    async waitForTask() {},
+    async qualityGate() { return { projectStatus: { status: "OK" } }; },
+    async searchIssues() { return []; },
+  };
+  const failed = { decision: "FIX", instruction: "x", tests: "fail", testsTail: "boom", gate: "FAIL", withinCap: true, diff: { added: 1, removed: 0 }, newIssues: [] };
+  const result = await reworkImpl(
+    { input: workflowInput(), previous: failed },
+    { ledger, run, tirion, scan, sonar, token: "tok" },
+  );
+  assert.equal(result.reworked, true);
+  assert.equal(result.tests, "pass");
+  assert.ok(ledger.records.some((r) => r.status === "reworking"));
+});
+
+test("mergeImpl passes non-FIX through and merges a green PR", async () => {
+  assert.equal((await mergeImpl({ input: workflowInput(), previous: { decision: "HUMAN" } }, {})).decision, "HUMAN");
+
+  const ledger = recordingLedger();
+  const run = fakeRun();
+  const scan = async () => ({ ceTaskId: "task3" });
+  const sonar = { async waitForTask() {} };
+  const result = await mergeImpl(
+    {
+      input: workflowInput(),
+      previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "pass", withinCap: true, gate: "OK", tirion: { sessionId: "s1", usd: 0.001 } },
+    },
+    { ledger, run, scan, sonar, token: "tok" },
+  );
+  assert.equal(result.merged, true);
+  assert.equal(ledger.records[0].status, "merged");
+  assert.equal(ledger.records[0].sessionId, "s1");
+});
+
+test("mergeImpl marks a failed PR draft and stops human or failed", async () => {
+  const ledger = recordingLedger();
+  const run = fakeRun();
+  const human = await mergeImpl(
+    {
+      input: workflowInput(),
+      previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "fail", testsTail: "boom", withinCap: true, gate: "FAIL" },
+    },
+    { ledger, run, scan: async () => ({ ceTaskId: "x" }), sonar: { async waitForTask() {} } },
+  );
+  assert.equal(human.finalStatus, "human");
+  assert.equal(ledger.records[0].status, "human");
+
+  const ledger2 = recordingLedger();
+  await mergeImpl(
+    {
+      input: workflowInput(),
+      previous: { decision: "FIX", pr: { number: 8, url: "https://x/8" }, tests: "pass", withinCap: false, gate: "OK", diff: { added: 500, removed: 0 } },
+    },
+    { ledger: ledger2, run: fakeRun(), scan: async () => ({ ceTaskId: "x" }), sonar: { async waitForTask() {} } },
+  );
+  assert.equal(ledger2.records[0].status, "failed");
+});
+
+test("checkpointFilePath sanitises and checkpoint save/load round-trips", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-checkpoint-"));
+  try {
+    const itemId = "big-js:A-1";
+    const file = checkpointFilePath(dir, itemId);
+    assert.match(file, /big-js-A-1\.json$/);
+
+    const event = {
+      kind: "workflow.checkpointed",
+      workflowRunId: "run-1",
+      checkpoint: {
+        id: "cp-1",
+        phase: "after_superstep",
+        superstep: 2,
+        completedNodeIds: ["guard", "prepare"],
+        nextNodeIds: ["fix"],
+        scheduledNodeIds: [],
+        matchedEdgeIds: [],
+        state: { input: {} },
+        createdAt: "2026-01-01T00:00:00Z",
+      },
+    };
+    const logger = recordingLogger();
+    saveCheckpoint({ runsDir: dir, itemId, input: { item: { id: itemId } }, event, logger });
+
+    const loaded = loadCheckpoint(dir, itemId);
+    assert.equal(loaded.phase, "after_superstep");
+    assert.equal(loaded.workflowRunId, "run-1");
+    assert.equal(loaded.itemId, itemId);
+    assert.match(logger.logs[0].event, /checkpoint saved/);
+    assert.equal(loadCheckpoint(dir, "missing"), null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("checkpointSaver ignores non-checkpoint events and drills on the named step", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-checkpoint-"));
+  try {
+    const logger = recordingLogger();
+    const saver = checkpointSaver({ runsDir: dir, itemId: "x", input: { item: { id: "x" } }, logger, drillPauseStepId: "fix", drillPauseMs: 0 });
+    await saver({ kind: "workflow.step.finished" });
+    assert.equal(logger.logs.length, 0);
+
+    const event = {
+      kind: "workflow.checkpointed",
+      workflowRunId: "r",
+      checkpoint: {
+        phase: "after_superstep",
+        completedNodeIds: ["fix"],
+        nextNodeIds: ["verify"],
+        state: {},
+      },
+    };
+    await saver(event);
+    assert.match(logger.logs[0].event, /checkpoint saved/);
+    assert.match(logger.logs[1].event, /drill_pause after fix/);
+    assert.equal(existsSync(checkpointFilePath(dir, "x")), true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("runOrResume runs fresh, skips finished and resumes an unfinished checkpoint", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-runorresume-"));
+  const logger = recordingLogger();
+  const calls = [];
+  const app = {
+    async runWorkflow(workflow, input, opts) { calls.push(["run", input, opts]); return { status: "success" }; },
+    async resumeWorkflow(workflow, input, opts) { calls.push(["resume", input, opts]); return { status: "success" }; },
+  };
+  try {
+    const input = { item: { id: "big-js:A-1" } };
+    await runOrResume(input, { app, workflow: {}, logger, runsDir: dir });
+    assert.equal(calls[0][0], "run");
+
+    const finished = {
+      kind: "workflow.checkpointed",
+      workflowRunId: "r",
+      checkpoint: { phase: "finished", completedNodeIds: [], nextNodeIds: [], state: {} },
+    };
+    saveCheckpoint({ runsDir: dir, itemId: "big-js:A-1", input, event: finished, logger });
+    assert.equal(await runOrResume(input, { app, workflow: {}, logger, runsDir: dir }), null);
+    assert.equal(calls.length, 1);
+
+    const mid = {
+      kind: "workflow.checkpointed",
+      workflowRunId: "r2",
+      checkpoint: {
+        phase: "after_superstep",
+        completedNodeIds: ["guard"],
+        nextNodeIds: ["prepare"],
+        state: { input },
+      },
+    };
+    saveCheckpoint({ runsDir: dir, itemId: "big-js:A-1", input, event: mid, logger });
+    await runOrResume(input, { app, workflow: {}, logger, runsDir: dir });
+    assert.equal(calls[1][0], "resume");
+    assert.equal(calls[1][2].checkpoint.phase, "after_superstep");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("buildWorkflow lays out the steps in order", () => {
+  const workflow = buildWorkflow();
+  assert.deepEqual(
+    workflow.workflow.nodes.map((node) => node.id),
+    ["input", "triage", "guard", "prepare", "fix", "verify", "rework", "merge", "note", "final"],
+  );
+});
+
+test("createToolkit registers the six tool names and calls impls", async () => {
+  const tools = createToolkit({ ledger: recordingLedger() });
+  assert.deepEqual(tools.map((t) => t.name), ["guard", "prepare", "fix", "verify", "rework", "merge"]);
+
+  const guard = tools.find((t) => t.name === "guard");
+  const result = await guard.execute({ input: workflowInput({ ...issueItem, rule: "javascript:S9999" }), triage: "FIX: x" });
+  assert.equal(result.decision, "SKIP");
+});
+
+test("createApp builds an Omega app without sending a request", () => {
+  const app = createApp({ model: crewModel({}, { groq: false }) });
+  assert.equal(typeof app.runWorkflow, "function");
+  assert.equal(typeof app.run, "function");
+});
+
+test("DEFAULT_RUNS_DIR lives under the repo state directory", () => {
+  assert.match(DEFAULT_RUNS_DIR, /state[/\\]runs$/);
+});
+
+test("buildWorkflowInput resolves the per-lane diff cap and default cost estimate", () => {
+  const input = buildWorkflowInput({ item: issueItem, target, shift: { ...shift, diffCaps: { issue: 12 } } });
+  assert.equal(input.shift.diffCap, 12);
+  assert.equal(input.item.id, "big-js:A-1");
+  assert.match(input.triagePrompt, /A-1/);
+});

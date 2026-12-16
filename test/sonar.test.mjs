@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SonarClient } from "../src/sonar.mjs";
+import { SonarClient, stripTrailingSlashes } from "../src/sonar.mjs";
+
+test("stripTrailingSlashes removes every trailing slash", () => {
+  assert.equal(stripTrailingSlashes("https://sonarcloud.io/"), "https://sonarcloud.io");
+  assert.equal(stripTrailingSlashes("https://sonarcloud.io//"), "https://sonarcloud.io");
+  assert.equal(stripTrailingSlashes("https://sonarcloud.io"), "https://sonarcloud.io");
+  assert.equal(stripTrailingSlashes("///"), "");
+});
 
 function jsonResponse(body, { ok = true, status = 200, statusText = "OK" } = {}) {
   return { ok, status, statusText, json: async () => body };
@@ -124,6 +131,23 @@ test("waitForTask throws after the timeout", async () => {
     client.waitForTask("x", { timeoutMs: 20, intervalMs: 1 }),
     /Timed out/,
   );
+});
+
+test("componentTree requests file measures", async () => {
+  const client = new SonarClient({
+    token: "t",
+    fetch: async (url) => {
+      const u = new URL(url);
+      assert.equal(u.pathname, "/api/measures/component_tree");
+      assert.equal(u.searchParams.get("component"), "proj");
+      assert.equal(u.searchParams.get("metricKeys"), "uncovered_lines,coverage");
+      assert.equal(u.searchParams.get("qualifiers"), "FIL");
+      return jsonResponse({ components: [] });
+    },
+  });
+  const data = await client.componentTree({ component: "proj", metricKeys: "uncovered_lines,coverage" });
+  assert.deepEqual(data, { components: [] });
+  await assert.rejects(client.componentTree({}), /component/);
 });
 
 test("client throws when the token is missing", () => {

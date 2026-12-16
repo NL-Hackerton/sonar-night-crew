@@ -69,4 +69,9 @@ export class Ledger {
   byStatus(status) {
     return this.#records().filter((record) => record.status === status);
   }
+
+  /** Every raw record, oldest first. */
+  all() {
+    return this.#records();
+  }
 }

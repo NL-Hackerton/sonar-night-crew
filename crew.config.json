@@ -43,6 +43,11 @@
     "shiftLengthMinutes": 390,
     "patrolIntervalMinutes": 30,
     "tirionTimeoutSeconds": 900,
-    "budgetUSD": 3
+    "budgetUSD": 3,
+    "diffCaps": {
+      "issue": 200,
+      "coverage": 200,
+      "selfrepair": 200
+    }
   }
 }

@@ -1,0 +1,560 @@
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  agentStep,
+  createOmega,
+  defineWorkflow,
+  inputStep,
+  outputStep,
+  tool,
+  toolStep,
+} from "@future-agi/omega-core";
+import { noteAgent, parseTriage, ruleGuard, triageAgent } from "./agents.mjs";
+import {
+  branchName,
+  commentPr,
+  commitAll,
+  diffStat,
+  ensureClone,
+  findOrCreatePr,
+  headSha,
+  markDraft,
+  mergePr,
+  prepareBranch,
+  push,
+  resetBranch,
+  setGateStatus,
+} from "./git.mjs";
+import { runTests } from "./scanner.mjs";
+import { coveragePrompt, issuePrompt, reworkPrompt, runTirion } from "./tirion.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+export const DEFAULT_RUNS_DIR = resolve(ROOT, "state", "runs");
+export const DEFAULT_DIFF_CAP = 200;
+export const DEFAULT_FIX_COST_ESTIMATE_USD = 0.5;
+
+const DRILL_PAUSE_MS = 30000;
+
+function sleep(ms) {
+  return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
+}
+
+/** The per-lane diff cap, defaulting to a shared cap. */
+export function diffCapFor(shift, lane) {
+  const cap = shift?.diffCaps?.[lane];
+  return typeof cap === "number" && cap > 0 ? cap : DEFAULT_DIFF_CAP;
+}
+
+/** Whether a step still wants the crew to try to fix and merge the item. */
+export function isFixDecision(step) {
+  return step?.decision === "FIX";
+}
+
+/** The instruction text for the fix step (coverage or issue lane). */
+export function fixPrompt(input, previous) {
+  const { item, target } = input;
+  if (item.lane === "coverage") {
+    return coveragePrompt({
+      target,
+      file: item.file,
+      uncoveredLines: item.uncoveredLines,
+    });
+  }
+  return issuePrompt({
+    target,
+    issue: { key: item.issueKey, message: item.message, file: item.file, line: item.line },
+    rule: { key: item.rule, name: item.ruleName },
+    excerpt: item.excerpt,
+    instruction: previous.instruction,
+  });
+}
+
+/** The triage agent's one-issue fact sheet. */
+export function triagePrompt(item, target) {
+  const lines = [
+    "One SonarQube issue to triage.",
+    `Issue key: ${item.issueKey ?? ""}`,
+    `Rule: ${item.rule ?? ""}${item.ruleName ? ` (${item.ruleName})` : ""}`,
+    `Message: ${item.message ?? ""}`,
+    `Location: ${item.file ?? ""}${item.line ? `:${item.line}` : ""}`,
+  ];
+  if (item.excerpt) lines.push("", "Code excerpt:", String(item.excerpt));
+  if (target?.constraints) lines.push("", `Target constraints: ${target.constraints}`);
+  lines.push(`Allow-list: ${(target?.allowList ?? []).join(", ")}`);
+  lines.push(`Always-human: ${(target?.alwaysHuman ?? []).join(", ")}`);
+  return lines.join("\n");
+}
+
+/** Assemble the workflow input from a work item, its target config and shift settings. */
+export function buildWorkflowInput({ item, target, shift }) {
+  return {
+    item,
+    target,
+    shift: {
+      mcpConfigPath: shift?.mcpConfigPath,
+      tirionTimeoutSeconds: shift?.tirionTimeoutSeconds,
+      diffCap: diffCapFor(shift, item.lane),
+      fixCostEstimateUSD: shift?.fixCostEstimateUSD ?? DEFAULT_FIX_COST_ESTIMATE_USD,
+    },
+    triagePrompt: triagePrompt(item, target),
+  };
+}
+
+/** Extract the quality-gate level from either gate response shape. */
+export function gateStatus(gate) {
+  if (!gate || typeof gate !== "object") return undefined;
+  const status = gate.projectStatus?.status;
+  if (typeof status === "string") return status;
+  const measure = (gate.component?.measures ?? []).find(
+    (entry) => entry.metric === "quality_gate_details",
+  );
+  const value = measure?.value;
+  if (typeof value !== "string") return value?.level;
+  if (value.startsWith("{")) {
+    try {
+      return JSON.parse(value).level;
+    } catch {
+      return undefined;
+    }
+  }
+  return value;
+}
+
+/**
+ * The triage/guard step: a deterministic override on top of the triage model.
+ * Coverage items skip the model entirely and get a tests-only instruction.
+ */
+export function guardImpl({ input, triage }, deps = {}) {
+  const { item, target } = input;
+  const { ledger, logger } = deps;
+
+  let decision;
+  let reason;
+  let instruction;
+  if (item.lane === "coverage") {
+    decision = "FIX";
+    reason = "coverage lane: add tests for uncovered lines";
+    instruction = coveragePrompt({
+      target,
+      file: item.file,
+      uncoveredLines: item.uncoveredLines,
+    });
+  } else {
+    const override = ruleGuard({
+      ruleKey: item.rule,
+      allowList: target.allowList,
+      alwaysHuman: target.alwaysHuman,
+    });
+    const final = override ?? parseTriage(triage);
+    decision = final.decision;
+    reason = final.reason;
+    instruction = decision === "FIX" ? final.reason : undefined;
+  }
+
+  const base = { issueKey: item.issueKey, target: item.target, lane: item.lane, rule: item.rule };
+  ledger?.append({ ...base, status: "triaged", decision, reason });
+  if (decision === "SKIP") ledger?.append({ ...base, status: "skipped", reason });
+  if (decision === "HUMAN") ledger?.append({ ...base, status: "human", reason });
+  logger?.log("Triage", `triaged ${item.id}: ${decision}`, { decision, reason });
+
+  return { decision, reason, instruction, diffCap: diffCapFor(input.shift, item.lane) };
+}
+
+/** Clone the target (if needed) and prepare an idempotent branch. */
+export async function prepareImpl({ input, previous }, deps = {}) {
+  if (!isFixDecision(previous)) return previous;
+  const target = input.target;
+  const run = deps.run;
+  const clone = await ensureClone(target, { run });
+  const prepared = await prepareBranch(target, input.item.issueKey, { run });
+  const branch = branchName(input.item.issueKey);
+  deps.logger?.log("Scout", `prepared ${input.item.id} on ${branch}`, prepared);
+  return { ...previous, branch, cloned: clone.cloned, hasCommits: prepared.hasCommits };
+}
+
+/** Run Tirion (or reuse an earlier committed fix) and commit the result. */
+export async function fixImpl({ input, previous }, deps = {}) {
+  if (!isFixDecision(previous)) return previous;
+  const { item, target, shift } = input;
+  const { ledger, logger, budget } = deps;
+  const run = deps.run;
+
+  if (budget && !budget.canSpend(shift.fixCostEstimateUSD)) {
+    ledger?.append({ issueKey: item.issueKey, target: item.target, status: "failed", reason: "budget exhausted" });
+    logger?.log("Fixer", `budget exhausted for ${item.id}`);
+    return { ...previous, decision: "BUDGET", reason: "budget exhausted" };
+  }
+
+  const branch = branchName(item.issueKey);
+  let tirionResult = null;
+  if (previous.hasCommits) {
+    logger?.log("Fixer", `fix already committed for ${item.id}; skipping Tirion`);
+  } else {
+    await resetBranch(target, item.issueKey, { run });
+    const task = fixPrompt(input, previous);
+    try {
+      tirionResult = await deps.tirion(
+        { cwd: target.cloneDir, task, timeoutSec: shift.tirionTimeoutSeconds },
+        { mcpConfigPath: shift.mcpConfigPath },
+      );
+    } catch (error) {
+      ledger?.append({ issueKey: item.issueKey, target: item.target, status: "failed", reason: `tirion error: ${error.message}` });
+      logger?.log("Fixer", `tirion failed for ${item.id}: ${error.message}`);
+      return { ...previous, decision: "FAILED", reason: error.message };
+    }
+    ledger?.append({
+      issueKey: item.issueKey,
+      target: item.target,
+      status: "fixing",
+      sessionId: tirionResult.sessionId,
+      usd: tirionResult.usd,
+      exitCode: tirionResult.exitCode,
+    });
+    logger?.log("Fixer", `tirion fixed ${item.id}`, { sessionId: tirionResult.sessionId, usd: tirionResult.usd });
+  }
+
+  const message = `nightshift: ${item.issueKey} ${item.rule || "coverage"}`;
+  const committed = await commitAll(target, message, { run });
+  return {
+    ...previous,
+    branch,
+    committed: committed.committed,
+    message,
+    tirion: tirionResult
+      ? { sessionId: tirionResult.sessionId, usd: tirionResult.usd }
+      : previous.tirion,
+  };
+}
+
+/** Run the tests, push a PR, scan it and read the gate and the new issues. */
+export async function verifyImpl({ input, previous }, deps = {}) {
+  if (!isFixDecision(previous)) return previous;
+  const { item, target, shift } = input;
+  const { ledger, logger, sonar } = deps;
+  const run = deps.run;
+
+  const testResult = await runTests(target, { run });
+  const diff = await diffStat(target, { run });
+  const diffCap = previous.diffCap ?? diffCapFor(shift, item.lane);
+  const withinCap = diff.added + diff.removed <= diffCap;
+  const branch = previous.branch ?? branchName(item.issueKey);
+
+  let pr = null;
+  let gate = null;
+  let newIssues = [];
+  let scanResult = null;
+  if (testResult.pass && withinCap) {
+    await push(target, branch, { run });
+    pr = await findOrCreatePr(
+      target,
+      branch,
+      { title: `nightshift: ${item.issueKey} ${item.rule || "coverage"}`, draft: true },
+      { run },
+    );
+    scanResult = await deps.scan(
+      target,
+      { pullRequest: { key: String(pr.number), branch } },
+      { run, token: deps.token },
+    );
+    if (scanResult?.ceTaskId) await sonar.waitForTask(scanResult.ceTaskId);
+    gate = await sonar.qualityGate({ projectKey: target.sonarProjectKey, pullRequest: String(pr.number) });
+    newIssues = await sonar.searchIssues({ projectKey: target.sonarProjectKey, pullRequest: String(pr.number) });
+  }
+
+  const testsPass = testResult.pass;
+  const level = gateStatus(gate);
+  const gateOk = level === "OK";
+  const sha = testsPass ? await headSha(target, { run }) : previous.sha;
+
+  if (sha) {
+    let description = "quality gate OK";
+    let state = "success";
+    if (!testsPass) {
+      description = "tests failed";
+      state = "failure";
+    } else if (!withinCap) {
+      description = "diff exceeds cap";
+      state = "failure";
+    } else if (!gateOk) {
+      description = "quality gate failed";
+      state = "failure";
+    }
+    await setGateStatus(target, sha, { state, description, targetUrl: scanResult?.dashboardUrl }, { run });
+  }
+
+  ledger?.append({
+    issueKey: item.issueKey,
+    target: item.target,
+    status: "verifying",
+    tests: testsPass ? "pass" : "fail",
+    gate: gateOk ? "OK" : (level ?? "no analysis"),
+    diffAdded: diff.added,
+    diffRemoved: diff.removed,
+    withinCap,
+    prNumber: pr?.number,
+    prUrl: pr?.url,
+  });
+  logger?.log("Verifier", `verified ${item.id}`, {
+    tests: testsPass ? "pass" : "fail",
+    gate: gateOk ? "OK" : level,
+    pr: pr?.number,
+  });
+
+  return {
+    ...previous,
+    branch,
+    sha,
+    tests: testsPass ? "pass" : "fail",
+    testsTail: testResult.tail,
+    gate: gateOk ? "OK" : "FAIL",
+    gateValue: level,
+    newIssues: newIssues.map((issue) => issue.key),
+    diff,
+    withinCap,
+    pr: pr ? { number: pr.number, url: pr.url } : previous.pr,
+  };
+}
+
+/** The failure description passed to Tirion for one rework pass. */
+export function reworkFailure(previous) {
+  const parts = [];
+  if (previous.tests === "fail") parts.push(`Tests failed:\n${previous.testsTail ?? ""}`);
+  if (previous.gate !== "OK") parts.push(`Quality gate: ${previous.gateValue ?? previous.gate}`);
+  if (Array.isArray(previous.newIssues) && previous.newIssues.length > 0) {
+    parts.push(`New issues: ${previous.newIssues.join(", ")}`);
+  }
+  if (previous.withinCap === false) {
+    parts.push(`Diff exceeds cap: ${(previous.diff?.added ?? 0) + (previous.diff?.removed ?? 0)} lines`);
+  }
+  return parts.join("\n");
+}
+
+/** One rework pass when verify failed, then verify again; otherwise pass through. */
+export async function reworkImpl({ input, previous }, deps = {}) {
+  if (!isFixDecision(previous)) return previous;
+  const verifyFailed =
+    previous.tests !== "pass" || previous.gate !== "OK" || previous.withinCap !== true;
+  if (!verifyFailed) return { ...previous, reworked: false };
+
+  const { item, target, shift } = input;
+  const { ledger, logger } = deps;
+  const run = deps.run;
+  ledger?.append({ issueKey: item.issueKey, target: item.target, status: "reworking", reason: reworkFailure(previous) });
+  logger?.log("Reworker", `reworking ${item.id}`);
+
+  const task = reworkPrompt({ previousPrompt: fixPrompt(input, previous), failure: reworkFailure(previous) });
+  let reworkResult;
+  try {
+    reworkResult = await deps.tirion(
+      { cwd: target.cloneDir, task, timeoutSec: shift.tirionTimeoutSeconds },
+      { mcpConfigPath: shift.mcpConfigPath },
+    );
+  } catch (error) {
+    ledger?.append({ issueKey: item.issueKey, target: item.target, status: "failed", reason: `rework tirion error: ${error.message}` });
+    return { ...previous, decision: "FAILED", reason: error.message };
+  }
+  ledger?.append({
+    issueKey: item.issueKey,
+    target: item.target,
+    status: "reworking",
+    sessionId: reworkResult.sessionId,
+    usd: reworkResult.usd,
+  });
+  await commitAll(target, `nightshift: rework ${item.issueKey} ${item.rule || "coverage"}`, { run });
+
+  const reVerified = await verifyImpl({ input, previous: { ...previous } }, deps);
+  return { ...reVerified, reworked: true };
+}
+
+/** Merge only when everything is green; otherwise mark the PR a draft and stop. */
+export async function mergeImpl({ input, previous }, deps = {}) {
+  const { item, target } = input;
+  const { ledger, logger, sonar } = deps;
+  const run = deps.run;
+
+  if (!isFixDecision(previous)) return previous;
+
+  const mergeable =
+    previous.pr?.number != null &&
+    previous.tests === "pass" &&
+    previous.withinCap === true &&
+    previous.gate === "OK";
+
+  if (mergeable) {
+    await mergePr(target, previous.pr.number, { run });
+    ledger?.append({
+      issueKey: item.issueKey,
+      target: item.target,
+      status: "merged",
+      prNumber: previous.pr.number,
+      prUrl: previous.pr.url,
+      sessionId: previous.tirion?.sessionId,
+      usd: previous.tirion?.usd,
+    });
+    logger?.log("Merger", `merged ${item.id}`);
+    const mainScan = await deps.scan(target, {}, { run, token: deps.token });
+    if (mainScan?.ceTaskId) await sonar.waitForTask(mainScan.ceTaskId);
+    return { ...previous, merged: true };
+  }
+
+  const why = reworkFailure(previous);
+  if (previous.pr?.number != null) {
+    await markDraft(target, previous.pr.number, { run });
+    await commentPr(target, previous.pr.number, `Not merged: ${why}`, { run });
+  }
+  const finalStatus = previous.withinCap === true ? "human" : "failed";
+  ledger?.append({
+    issueKey: item.issueKey,
+    target: item.target,
+    status: finalStatus,
+    reason: why,
+    prNumber: previous.pr?.number,
+    prUrl: previous.pr?.url,
+  });
+  logger?.log("Merger", `not merging ${item.id}: ${finalStatus}`, { reason: why });
+  return { ...previous, merged: false, finalStatus, reason: why };
+}
+
+function stepSchema(...fields) {
+  const properties = { input: { type: "object" } };
+  for (const field of fields) properties[field] = {};
+  return { type: "object", properties, required: ["input"] };
+}
+
+/** The six deterministic tools the workflow runs, wired to the injected deps. */
+export function createToolkit(deps = {}) {
+  const d = { tirion: runTirion, ...deps };
+  const step = (name, impl, fields) => tool({
+    name,
+    description: `${name} step of the night shift workflow`,
+    inputSchema: stepSchema(...fields),
+    execute: (args) => impl(args, d),
+  });
+  return [
+    step("guard", guardImpl, ["triage"]),
+    step("prepare", prepareImpl, ["previous"]),
+    step("fix", fixImpl, ["previous"]),
+    step("verify", verifyImpl, ["previous"]),
+    step("rework", reworkImpl, ["previous"]),
+    step("merge", mergeImpl, ["previous"]),
+  ];
+}
+
+/** The per-item Omega workflow: triage -> guard -> prepare -> fix -> verify -> rework -> merge -> note -> final. */
+export function buildWorkflow() {
+  return defineWorkflow({
+    id: "nightshift-fix-item",
+    name: "Night shift fix one work item",
+    steps: [
+      inputStep(),
+      agentStep("triage", triageAgent, { input: "{{input.triagePrompt}}" }),
+      toolStep("guard", "guard", {
+        arguments: { input: "{{input}}", triage: "{{nodes.triage.content}}" },
+      }),
+      toolStep("prepare", "prepare", { arguments: { input: "{{input}}", previous: "{{nodes.guard.content}}" } }),
+      toolStep("fix", "fix", { arguments: { input: "{{input}}", previous: "{{nodes.prepare.content}}" } }),
+      toolStep("verify", "verify", { arguments: { input: "{{input}}", previous: "{{nodes.fix.content}}" } }),
+      toolStep("rework", "rework", { arguments: { input: "{{input}}", previous: "{{nodes.verify.content}}" } }),
+      toolStep("merge", "merge", { arguments: { input: "{{input}}", previous: "{{nodes.rework.content}}" } }),
+      agentStep("note", noteAgent, { input: "Facts: {{nodes.merge.content}}" }),
+      outputStep("final", { input: { result: "{{nodes.merge.content}}", note: "{{nodes.note.content}}" } }),
+    ],
+  });
+}
+
+/** Build the Omega app that runs the workflow (and the crew's own agents). */
+export function createApp({ model, deps = {} } = {}) {
+  return createOmega({
+    providers: [model],
+    agents: [triageAgent, noteAgent],
+    tools: createToolkit(deps),
+  });
+}
+
+/** Path of a work item's checkpoint file (safe for any item id). */
+export function checkpointFilePath(runsDir, itemId) {
+  const safe = String(itemId).replace(/[^A-Za-z0-9._-]/g, "-");
+  return resolve(runsDir, `${safe}.json`);
+}
+
+/** Persist one checkpoint atomically (temp file, then rename). */
+export function saveCheckpoint({ runsDir, itemId, input, event, logger, now = () => new Date() }) {
+  const file = checkpointFilePath(runsDir, itemId);
+  const record = {
+    itemId,
+    workflowRunId: event.workflowRunId,
+    phase: event.checkpoint.phase,
+    input,
+    checkpoint: event.checkpoint,
+    savedAt: now().toISOString(),
+  };
+  mkdirSync(dirname(file), { recursive: true });
+  const tmp = `${file}.tmp`;
+  writeFileSync(tmp, JSON.stringify(record));
+  renameSync(tmp, file);
+  logger?.log(
+    "Workflow",
+    `checkpoint saved: completed [${event.checkpoint.completedNodeIds.join(", ")}], next [${event.checkpoint.nextNodeIds.join(", ")}]`,
+  );
+  return record;
+}
+
+/** Load a work item's saved checkpoint, or null. */
+export function loadCheckpoint(runsDir, itemId) {
+  const file = checkpointFilePath(runsDir, itemId);
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The `onEvent` handler: saves each `workflow.checkpointed` checkpoint and, in a
+ * drill, logs and waits 30s once the named step has been checkpointed.
+ */
+export function checkpointSaver({ runsDir, itemId, input, logger, drillPauseStepId, drillPauseMs = DRILL_PAUSE_MS, now }) {
+  return (event) => {
+    if (event.kind !== "workflow.checkpointed") return;
+    saveCheckpoint({ runsDir, itemId, input, event, logger, now });
+    if (drillPauseStepId && event.checkpoint.completedNodeIds.includes(drillPauseStepId)) {
+      logger?.log("Workflow", `drill_pause after ${drillPauseStepId}: safe to kill now`);
+      return sleep(drillPauseMs);
+    }
+  };
+}
+
+/** Run a work item, or resume it from its last checkpoint; skip finished items. */
+export async function runOrResume(input, deps = {}) {
+  const {
+    app,
+    workflow,
+    logger,
+    runsDir = DEFAULT_RUNS_DIR,
+    drillPauseStepId,
+    drillPauseMs,
+  } = deps;
+  const itemId = input.item?.id ?? input.id;
+  const saved = loadCheckpoint(runsDir, itemId);
+  const onEvent = checkpointSaver({ runsDir, itemId, input, logger, drillPauseStepId, drillPauseMs });
+
+  if (saved && saved.phase === "finished") {
+    logger?.log("Workflow", `skip ${itemId}: already finished`);
+    return null;
+  }
+  if (saved && saved.checkpoint) {
+    const next = saved.checkpoint.nextNodeIds.join(", ");
+    logger?.log("Workflow", `resumed ${itemId} at step ${next}`);
+    return app.resumeWorkflow(workflow, saved.input ?? input, { checkpoint: saved.checkpoint, onEvent });
+  }
+  return app.runWorkflow(workflow, input, { onEvent });
+}

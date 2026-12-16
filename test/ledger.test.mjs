@@ -78,6 +78,18 @@ test("byStatus returns only matching records", () => {
   }
 });
 
+test("all returns every raw record", () => {
+  const { dir, ledger } = makeLedger();
+  try {
+    ledger.append({ issueKey: "A-1", target: "big-js", status: "queued" });
+    ledger.append({ issueKey: "A-2", target: "big-js", status: "merged" });
+    assert.equal(ledger.all().length, 2);
+    assert.deepEqual(ledger.all().map((r) => r.issueKey), ["A-1", "A-2"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("STATUSES contains all required statuses", () => {
   assert.deepEqual(STATUSES, [
     "queued",

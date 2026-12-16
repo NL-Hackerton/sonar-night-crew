@@ -1,0 +1,172 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  durationMinutes,
+  factsFromLedger,
+  findIssueByTitle,
+  publishReport,
+  renderHtml,
+  renderMarkdown,
+  reportDate,
+  reportPaths,
+  reportTitle,
+  writeReportFiles,
+} from "../src/report.mjs";
+
+function fakeLedger(records) {
+  return {
+    currentState: () => new Map(records.map((record) => [record.issueKey, record])),
+    all: () => records,
+  };
+}
+
+test("durationMinutes computes whole minutes and guards bad input", () => {
+  assert.equal(durationMinutes("2026-01-01T00:00:00Z", "2026-01-01T01:30:00Z"), 90);
+  assert.equal(durationMinutes(undefined, "2026-01-01T00:00:00Z"), 0);
+  assert.equal(durationMinutes("2026-01-01T01:00:00Z", "2026-01-01T00:00:00Z"), 0);
+});
+
+test("reportDate and reportTitle and reportPaths are stable", () => {
+  assert.equal(reportDate(new Date("2026-01-02T03:00:00Z")), "2026-01-02");
+  assert.equal(reportTitle("2026-01-02", "shift-1"), "Morning report 2026-01-02 (shift-1)");
+  const paths = reportPaths("/tmp/runs", "2026-01-02");
+  assert.match(paths.md, /morning-report-2026-01-02\.md$/);
+  assert.match(paths.html, /morning-report-2026-01-02\.html$/);
+});
+
+test("factsFromLedger splits merged, human, failed and skipped and totals cost", () => {
+  const ledger = fakeLedger([
+    { issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 },
+    { issueKey: "A-2", target: "big-js", rule: "js:S2", status: "human", reason: "gate failed", prUrl: "https://x/2" },
+    { issueKey: "A-3", target: "big-js", status: "failed", reason: "budget exhausted" },
+    { issueKey: "A-4", target: "big-js", rule: "js:S3", status: "skipped", reason: "not allow-listed" },
+  ]);
+  const facts = factsFromLedger({
+    ledger,
+    mainGates: [{ target: "big-js", status: "OK", sha: "abc" }],
+    restarts: [{ itemId: "big-js:A-2", step: "verify" }],
+    startedAt: "2026-01-01T00:00:00Z",
+    endedAt: "2026-01-01T01:00:00Z",
+    shiftId: "shift-1",
+    date: "2026-01-01",
+  });
+  assert.equal(facts.verdict, "Needs you");
+  assert.equal(facts.needsYou.length, 1);
+  assert.equal(facts.merged.length, 1);
+  assert.equal(facts.failures.length, 1);
+  assert.equal(facts.skips.length, 1);
+  assert.equal(facts.totals.costUsd, 0.001);
+  assert.equal(facts.totals.merged, 1);
+  assert.equal(facts.totals.durationMinutes, 60);
+});
+
+test("factsFromLedger verdict is All clear without human or failed items", () => {
+  const ledger = fakeLedger([
+    { issueKey: "A-1", target: "big-js", status: "merged" },
+    { issueKey: "A-4", target: "big-js", status: "skipped", reason: "not allow-listed" },
+  ]);
+  const facts = factsFromLedger({ ledger, mainGates: [], restarts: [] });
+  assert.equal(facts.verdict, "All clear");
+});
+
+test("renderMarkdown includes every required section and the narrative", () => {
+  const facts = factsFromLedger({
+    ledger: fakeLedger([
+      { issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 },
+      { issueKey: "A-2", target: "big-js", status: "human", reason: "gate failed", prUrl: "https://x/2" },
+      { issueKey: "A-3", target: "big-js", status: "failed", reason: "budget exhausted" },
+      { issueKey: "A-4", target: "big-js", status: "skipped", reason: "not allow-listed" },
+    ]),
+    mainGates: [{ target: "big-js", status: "OK", sha: "abc123" }],
+    restarts: [{ itemId: "big-js:A-2", step: "verify" }],
+    date: "2026-01-01",
+  });
+  const markdown = renderMarkdown(facts, "The night was quiet.");
+  assert.match(markdown, /# Morning report 2026-01-01/);
+  assert.match(markdown, /The night was quiet\./);
+  for (const heading of ["Needs you", "Merged", "Failures", "Skipped", "Restarts", "Main gates", "Totals"]) {
+    assert.match(markdown, new RegExp(`## ${heading}`));
+  }
+  assert.match(markdown, /A-1/);
+  assert.match(markdown, /abc123/);
+});
+
+test("renderHtml is a single page with inline CSS and no external assets", () => {
+  const facts = factsFromLedger({
+    ledger: fakeLedger([
+      { issueKey: "A-1", target: "big-js", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 },
+    ]),
+    mainGates: [{ target: "big-js", status: "OK", sha: "abc" }],
+    restarts: [],
+    date: "2026-01-01",
+  });
+  const html = renderHtml(facts, "Quiet night.");
+  assert.match(html, /<style>/);
+  assert.match(html, /<table>/);
+  assert.match(html, /Needs you/);
+  assert.match(html, /Quiet night\./);
+  assert.ok(!/<link|src=/i.test(html));
+});
+
+test("writeReportFiles writes both files and returns their paths", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-report-"));
+  try {
+    const paths = writeReportFiles({
+      runsDir: dir,
+      date: "2026-01-02",
+      markdown: "# report",
+      html: "<html></html>",
+    });
+    assert.equal(readFileSync(paths.md, "utf8"), "# report");
+    assert.equal(readFileSync(paths.html, "utf8"), "<html></html>");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("findIssueByTitle returns an exact-title match or null", async () => {
+  const run = async (cmd, args) => {
+    assert.equal(cmd, "gh");
+    assert.equal(args[0], "issue");
+    return {
+      code: 0,
+      stdout: JSON.stringify([
+        { number: 5, title: "Morning report 2026-01-01 (shift-1)", url: "https://x/5" },
+        { number: 6, title: "other", url: "https://x/6" },
+      ]),
+      stderr: "",
+    };
+  };
+  const found = await findIssueByTitle("o/r", "Morning report 2026-01-01 (shift-1)", run);
+  assert.deepEqual(found, { number: 5, title: "Morning report 2026-01-01 (shift-1)", url: "https://x/5" });
+  assert.equal(await findIssueByTitle("o/r", "missing", run), null);
+});
+
+test("publishReport reuses an existing issue or creates a new one", async () => {
+  const existing = { number: 5, title: "t", url: "https://x/5" };
+  const reused = await publishReport({
+    repo: "o/r",
+    title: "t",
+    body: "b",
+    run: async () => ({ code: 0, stdout: JSON.stringify([existing]), stderr: "" }),
+  });
+  assert.deepEqual(reused, { created: false, number: 5, url: "https://x/5" });
+
+  let created = false;
+  const fresh = await publishReport({
+    repo: "o/r",
+    title: "t",
+    body: "b",
+    run: async (cmd, args) => {
+      if (args[1] === "list") return { code: 0, stdout: "[]", stderr: "" };
+      created = true;
+      assert.equal(args[1], "create");
+      return { code: 0, stdout: "https://github.com/o/r/issues/7\n", stderr: "" };
+    },
+  });
+  assert.equal(created, true);
+  assert.deepEqual(fresh, { created: true, url: "https://github.com/o/r/issues/7" });
+});
