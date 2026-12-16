@@ -25,6 +25,13 @@ export const SELF_REPAIR_TARGET = Object.freeze({
     "javascript:S8786",
   ],
   alwaysHuman: ["javascript:S6534"],
+  humanWhen: [
+    {
+      rule: "javascript:S7773",
+      messageIncludes: ["isNaN", "isFinite"],
+      reason: "Number.isNaN/isFinite do not coerce their argument; this can change behaviour for non-number input",
+    },
+  ],
 });
 
 const TERMINAL_STATUSES = new Set(["merged", "skipped", "human", "failed"]);

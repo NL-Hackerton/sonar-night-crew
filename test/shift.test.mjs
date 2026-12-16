@@ -300,7 +300,8 @@ test("runShift processes one item, patrols, then writes and publishes the report
       app,
       workflow: {},
       reporter: async () => "narrative",
-      runsDir: join(dir, "runs"),
+      runsDir: join(dir, "state", "runs"),
+      reportDir: join(dir, "runs"),
       stateDir: join(dir, "state"),
       shiftId: "shift-1",
       startedAt: "2026-01-01T00:00:00Z",
@@ -321,6 +322,8 @@ test("runShift processes one item, patrols, then writes and publishes the report
     assert.equal(facts.verdict, "All clear");
     assert.ok(logger.logs.some((log) => log.role === "Scout" && /patrol/.test(log.event)));
     assert.match(logger.logs.at(-1).event, /shift finished/);
+    assert.ok(logger.logs.some((log) => /morning report written: /.test(log.event)));
+    assert.ok(logger.logs.some((log) => /morning report published: https:\/\/x\/1/.test(log.event)));
     assert.ok(readFileSync(join(dir, "runs", "morning-report-2026-01-01.md"), "utf8").includes("# Morning report"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -374,7 +377,8 @@ test("runShift counts every started item toward maxItems, even crew errors", asy
       app,
       workflow: {},
       reporter: async () => "narrative",
-      runsDir: join(dir, "runs"),
+      runsDir: join(dir, "state", "runs"),
+      reportDir: join(dir, "runs"),
       stateDir: join(dir, "state"),
       shiftId: "shift-1",
       startedAt: "2026-01-01T00:00:00Z",

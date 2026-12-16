@@ -7,12 +7,15 @@ import {
   durationMinutes,
   factsFromLedger,
   findIssueByTitle,
+  parseReportArgs,
   publishReport,
+  rebuildReport,
   renderHtml,
   renderMarkdown,
   reportDate,
   reportPaths,
   reportTitle,
+  timelineFromJsonl,
   writeReportFiles,
 } from "../src/report.mjs";
 
@@ -35,6 +38,45 @@ test("reportDate and reportTitle and reportPaths are stable", () => {
   const paths = reportPaths("/tmp/runs", "2026-01-02");
   assert.match(paths.md, /morning-report-2026-01-02\.md$/);
   assert.match(paths.html, /morning-report-2026-01-02\.html$/);
+});
+
+test("parseReportArgs reads a shift id and rejects a missing one", () => {
+  assert.deepEqual(parseReportArgs(["--shift-id", "smoke-5"]), { shiftId: "smoke-5" });
+  assert.throws(() => parseReportArgs([]), /--shift-id/);
+  assert.throws(() => parseReportArgs(["--shift-id", " "]), /--shift-id/);
+});
+
+test("timelineFromJsonl reads start, end, gates and restarts from a shift log", () => {
+  const log = [
+    JSON.stringify({ ts: "2026-01-01T00:00:00Z", event: "shift started" }),
+    JSON.stringify({ ts: "2026-01-01T00:05:00Z", event: "resumed big-js:A-1 at step fix" }),
+    JSON.stringify({ ts: "2026-01-01T01:00:00Z", event: "shift gates", gates: [{ target: "big-js", status: "OK", sha: "abc" }] }),
+    JSON.stringify({ ts: "2026-01-01T01:30:00Z", event: "shift finished" }),
+  ].join("\n");
+  assert.deepEqual(timelineFromJsonl(log), {
+    startedAt: "2026-01-01T00:00:00Z",
+    endedAt: "2026-01-01T01:30:00Z",
+    gates: [{ target: "big-js", status: "OK", sha: "abc" }],
+    restarts: [{ itemId: "big-js:A-1", step: "fix" }],
+  });
+});
+
+test("rebuildReport builds facts and files from the ledger and log alone", () => {
+  const log = [
+    JSON.stringify({ ts: "2026-01-01T00:00:00Z", event: "shift started" }),
+    JSON.stringify({ ts: "2026-01-01T01:00:00Z", event: "shift gates", gates: [{ target: "big-js", status: "OK", sha: "abc" }] }),
+    JSON.stringify({ ts: "2026-01-01T01:30:00Z", event: "shift finished" }),
+  ].join("\n");
+  const rebuilt = rebuildReport({
+    ledger: fakeLedger([{ issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", sessionId: "s1", usd: 0.001 }]),
+    logText: log,
+    shiftId: "shift-1",
+  });
+  assert.equal(rebuilt.date, "2026-01-01");
+  assert.equal(rebuilt.facts.totals.merged, 1);
+  assert.equal(rebuilt.facts.mainGates[0].status, "OK");
+  assert.match(rebuilt.markdown, /# Morning report 2026-01-01/);
+  assert.match(rebuilt.html, /Morning report 2026-01-01/);
 });
 
 test("factsFromLedger splits merged, human, failed and skipped and totals cost", () => {

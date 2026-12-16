@@ -74,6 +74,32 @@ export function validateConfig(config) {
       ) {
         errors.push(`${prefix}.skipRulesReason must be a non-empty string when skipRules is set`);
       }
+      if (target.humanWhen !== undefined) {
+        if (!Array.isArray(target.humanWhen)) {
+          errors.push(`${prefix}.humanWhen must be an array`);
+        } else {
+          target.humanWhen.forEach((entry, entryIndex) => {
+            const p = `${prefix}.humanWhen[${entryIndex}]`;
+            if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
+              errors.push(`${p} must be an object`);
+              return;
+            }
+            if (!isNonEmptyString(entry.rule)) {
+              errors.push(`${p}.rule must be a non-empty string`);
+            }
+            if (
+              !Array.isArray(entry.messageIncludes) ||
+              entry.messageIncludes.length === 0 ||
+              entry.messageIncludes.some((item) => !isNonEmptyString(item))
+            ) {
+              errors.push(`${p}.messageIncludes must be a non-empty array of non-empty strings`);
+            }
+            if (!isNonEmptyString(entry.reason)) {
+              errors.push(`${p}.reason must be a non-empty string`);
+            }
+          });
+        }
+      }
     });
   }
 

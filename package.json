@@ -10,7 +10,8 @@
   "scripts": {
     "test": "c8 --reporter=lcov --reporter=text node --test test/",
     "shift": "node src/shift.mjs",
-    "sonar": "node scripts/sonar-scan.mjs"
+    "sonar": "node scripts/sonar-scan.mjs",
+    "report": "node scripts/report.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",

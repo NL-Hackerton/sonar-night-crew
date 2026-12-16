@@ -1,6 +1,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { sumTirionUsd } from "./budget.mjs";
+
+/** Parse `npm run report -- --shift-id <id>` arguments. */
+export function parseReportArgs(argv = []) {
+  const { values } = parseArgs({
+    args: argv,
+    options: { "shift-id": { type: "string" } },
+  });
+  const shiftId = values["shift-id"];
+  if (typeof shiftId !== "string" || shiftId.trim() === "") {
+    throw new Error("--shift-id <id> is required");
+  }
+  return { shiftId };
+}
 
 /** Whole minutes between two ISO timestamps (0 when either is missing or out of order). */
 export function durationMinutes(startedAt, endedAt) {
@@ -26,6 +40,47 @@ export function reportPaths(runsDir, date) {
 /** The GitHub issue title for a published report. */
 export function reportTitle(date, shiftId) {
   return `Morning report ${date} (${shiftId})`;
+}
+
+/** Shift timing, gates and restart events parsed from a shift's JSONL log. */
+export function timelineFromJsonl(text) {
+  let startedAt;
+  let endedAt;
+  let gates = [];
+  const restarts = [];
+  for (const line of String(text ?? "").split("\n")) {
+    if (line.trim() === "") continue;
+    let record;
+    try {
+      record = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if ((record.event === "shift started" || record.event === "shift resumed") && !startedAt && typeof record.ts === "string") {
+      startedAt = record.ts;
+    }
+    if (record.event === "shift finished" && typeof record.ts === "string") endedAt = record.ts;
+    if (record.event === "shift gates" && Array.isArray(record.gates)) gates = record.gates;
+    const match = /resumed (\S+) at step (.*)/.exec(record.event ?? "");
+    if (match) restarts.push({ itemId: match[1], step: match[2] });
+  }
+  return { startedAt, endedAt, gates, restarts };
+}
+
+/** Rebuild the report facts and files for a shift from the ledger and its log alone. */
+export function rebuildReport({ ledger, logText, shiftId, now = () => new Date() } = {}) {
+  const timeline = timelineFromJsonl(logText);
+  const date = timeline.endedAt ? reportDate(new Date(timeline.endedAt)) : reportDate(now());
+  const facts = factsFromLedger({
+    ledger,
+    mainGates: timeline.gates,
+    restarts: timeline.restarts,
+    startedAt: timeline.startedAt,
+    endedAt: timeline.endedAt,
+    shiftId,
+    date,
+  });
+  return { facts, date, markdown: renderMarkdown(facts), html: renderHtml(facts) };
 }
 
 /** A report fact sheet derived only from the ledger and the shift's own records. */

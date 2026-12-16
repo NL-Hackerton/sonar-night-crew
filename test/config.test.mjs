@@ -111,6 +111,27 @@ test("validateConfig accepts skipRules with a reason", () => {
   assert.deepEqual(validateConfig(config).config.targets[0].skipRules, ["javascript:S7767"]);
 });
 
+test("validateConfig accepts humanWhen entries", () => {
+  const config = validConfig();
+  config.targets[0].humanWhen = [
+    { rule: "javascript:S7773", messageIncludes: ["isNaN", "isFinite"], reason: "coercion change" },
+  ];
+  assert.equal(validateConfig(config).ok, true);
+  assert.deepEqual(validateConfig(config).config.targets[0].humanWhen, config.targets[0].humanWhen);
+});
+
+test("validateConfig rejects malformed humanWhen entries", () => {
+  const missingReason = validConfig();
+  missingReason.targets[0].humanWhen = [{ rule: "javascript:S7773", messageIncludes: ["isNaN"] }];
+  assert.equal(validateConfig(missingReason).ok, false);
+  assert.ok(validateConfig(missingReason).errors.some((e) => e.includes("humanWhen[0].reason")));
+
+  const emptyIncludes = validConfig();
+  emptyIncludes.targets[0].humanWhen = [{ rule: "javascript:S7773", messageIncludes: [], reason: "x" }];
+  assert.equal(validateConfig(emptyIncludes).ok, false);
+  assert.ok(validateConfig(emptyIncludes).errors.some((e) => e.includes("humanWhen[0].messageIncludes")));
+});
+
 test("validateConfig rejects skipRules without a reason or with a malformed list", () => {
   const config = validConfig();
   config.targets[0].skipRules = ["javascript:S7767"];

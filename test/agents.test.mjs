@@ -4,6 +4,7 @@ import {
   NOTE_AGENT_ID,
   REPORTER_AGENT_ID,
   TRIAGE_AGENT_ID,
+  humanWhenGuard,
   noteAgent,
   noteInstructions,
   parseTriage,
@@ -94,6 +95,19 @@ test("ruleGuard defaults missing lists and tolerates non-array lists", () => {
   });
 });
 
+test("humanWhenGuard routes a matching rule and message fragment to HUMAN", () => {
+  const humanWhen = [
+    { rule: "javascript:S7773", messageIncludes: ["isNaN", "isFinite"], reason: "coercion change" },
+  ];
+  assert.deepEqual(
+    humanWhenGuard({ ruleKey: "javascript:S7773", message: "Prefer Number.isNaN over isNaN", humanWhen }),
+    { decision: "HUMAN", reason: "coercion change" },
+  );
+  assert.equal(humanWhenGuard({ ruleKey: "javascript:S7773", message: "something else", humanWhen }), null);
+  assert.equal(humanWhenGuard({ ruleKey: "javascript:S9999", message: "isNaN", humanWhen }), null);
+  assert.equal(humanWhenGuard({ ruleKey: "javascript:S7773", message: "isNaN" }), null);
+});
+
 test("the agents are Omega agents on the crew router model", () => {
   assert.equal(triageAgent.spec.id, TRIAGE_AGENT_ID);
   assert.equal(noteAgent.spec.id, NOTE_AGENT_ID);
@@ -109,6 +123,7 @@ test("the instructions name the required contract", () => {
   assert.match(triageInstructions(), /HUMAN:/);
   assert.match(triageInstructions(), /javascript:S6534/);
   assert.match(triageInstructions(), /ECMAScript 3 only/);
+  assert.match(triageInstructions(), /Number\.isNaN/);
 
   assert.match(noteInstructions(), /two-sentence/);
   assert.match(reporterInstructions(), /quality gate/);

@@ -21,6 +21,7 @@ import {
   toolStep,
 } from "@future-agi/omega-core";
 import {
+  humanWhenGuard,
   noteAgent,
   parseTriage,
   reporterAgent,
@@ -36,8 +37,10 @@ import {
   ensureClone,
   ensureInstalled,
   findOrCreatePr,
+  findPr,
   headSha,
   markDraft,
+  markReady,
   mergePr,
   prepareBranch,
   push,
@@ -238,7 +241,8 @@ export function guardImpl({ input, triage }, deps = {}) {
         ruleKey: item.rule,
         allowList: target.allowList,
         alwaysHuman: target.alwaysHuman,
-      });
+      }) ??
+      humanWhenGuard({ ruleKey: item.rule, message: item.message, humanWhen: target.humanWhen });
     const final = override ?? parseTriage(triage);
     decision = final.decision;
     reason = final.reason;
@@ -543,6 +547,24 @@ export async function mergeImpl({ input, previous }, deps = {}) {
   const { ledger, logger, sonar } = deps;
   const run = deps.run;
 
+  if (previous.decision === "HUMAN") {
+    const branch = previous.branch ?? branchName(item.issueKey);
+    const pr = previous.pr?.number != null ? previous.pr : await findPr(target, branch, { run });
+    if (pr?.number != null) {
+      await markDraft(target, pr.number, { run });
+      await commentPr(target, pr.number, `A human must decide: ${previous.reason ?? ""}`, { run });
+      ledger?.append({
+        issueKey: item.issueKey,
+        target: item.target,
+        status: "human",
+        reason: previous.reason,
+        prNumber: pr.number,
+        prUrl: pr.url,
+      });
+    }
+    return previous;
+  }
+
   if (!isFixDecision(previous)) return previous;
 
   const mergeable =
@@ -552,6 +574,7 @@ export async function mergeImpl({ input, previous }, deps = {}) {
     previous.gate === "OK";
 
   if (mergeable) {
+    await markReady(target, previous.pr.number, { run });
     await mergePr(target, previous.pr.number, { run });
     ledger?.append({
       issueKey: item.issueKey,

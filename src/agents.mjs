@@ -57,6 +57,32 @@ export function ruleGuard({ ruleKey, allowList = [], alwaysHuman = [] } = {}) {
   return null;
 }
 
+/**
+ * Deterministic `humanWhen` guard: an allowed rule whose message contains one of
+ * the configured fragments is `HUMAN` with that entry's reason, whatever the
+ * model said.
+ */
+export function humanWhenGuard({ ruleKey, message, humanWhen = [] } = {}) {
+  if (!Array.isArray(humanWhen)) return null;
+  const text = String(message ?? "");
+  for (const entry of humanWhen) {
+    if (!entry || typeof entry !== "object" || entry.rule !== ruleKey) continue;
+    const includes = Array.isArray(entry.messageIncludes) ? entry.messageIncludes : [];
+    const matched = includes.some(
+      (fragment) => typeof fragment === "string" && fragment !== "" && text.includes(fragment),
+    );
+    if (!matched) continue;
+    return {
+      decision: "HUMAN",
+      reason:
+        typeof entry.reason === "string" && entry.reason.trim() !== ""
+          ? entry.reason
+          : `${ruleKey} needs a human`,
+    };
+  }
+  return null;
+}
+
 export function triageInstructions() {
   return [
     "You are the triage agent of the Sonar Night Crew.",
@@ -68,6 +94,7 @@ export function triageInstructions() {
     "  HUMAN: <reason>",
     "A rule not on the allow-list is SKIP. A rule on the always-human list is HUMAN.",
     "Public API changes, behaviour changes and numeric precision changes (for example javascript:S6534) are always HUMAN.",
+    "Number.isNaN and Number.isFinite do not coerce their argument: replacing isNaN/isFinite with them can change behaviour for non-number input, so such a change is HUMAN.",
     "Respect the target constraints (for example 'ECMAScript 3 only': no let/const/arrow functions/template strings).",
     "A FIX instruction must keep the change minimal, touch no unrelated code and change no public behaviour.",
     "Output nothing else.",

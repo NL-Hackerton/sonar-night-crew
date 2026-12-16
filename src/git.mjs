@@ -1,9 +1,12 @@
-import { existsSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { firstMeaningfulLine, truncate } from "./log.mjs";
 import { runCommandSequence } from "./proc.mjs";
 
 const CONTEXT = "sonarqube/quality-gate";
+
+/** Directories generated in a target worktree that must never be committed. */
+export const GENERATED_DIRS = [".scannerwork/", "coverage/", "node_modules/", ".nyc_output/"];
 
 function targetDir(target) {
   return resolve(target.cloneDir);
@@ -29,6 +32,19 @@ export function branchName(issueKey) {
   return `nightshift/${safe}`;
 }
 
+/** Append the generated-directory exclude lines to the clone's `.git/info/exclude`, once. */
+export function excludeGenerated(target) {
+  const infoDir = resolve(targetDir(target), ".git", "info");
+  const file = resolve(infoDir, "exclude");
+  const existing = existsSync(file) ? readFileSync(file, "utf8") : "";
+  const missing = GENERATED_DIRS.filter((line) => !existing.includes(line));
+  if (missing.length === 0) return { written: false };
+  mkdirSync(infoDir, { recursive: true });
+  const prefix = existing !== "" && !existing.endsWith("\n") ? "\n" : "";
+  appendFileSync(file, `${prefix}${missing.join("\n")}\n`);
+  return { written: true };
+}
+
 /** Clone the target if missing, else fetch and fast-forward `main`. */
 export async function ensureClone(target, deps) {
   const run = deps.run;
@@ -36,6 +52,7 @@ export async function ensureClone(target, deps) {
   if (!existsSync(cloneDir)) {
     const url = `https://github.com/${target.repo}.git`;
     assertOk(await run("git", ["clone", url, cloneDir], {}), `clone ${url}`);
+    excludeGenerated(target);
     return { cloned: true };
   }
   assertOk(await run("git", ["fetch", "origin"], { cwd: cloneDir }), "fetch origin");
@@ -44,6 +61,7 @@ export async function ensureClone(target, deps) {
     await run("git", ["merge", "--ff-only", "origin/main"], { cwd: cloneDir }),
     "fast-forward main",
   );
+  excludeGenerated(target);
   return { cloned: false };
 }
 
@@ -118,7 +136,22 @@ export async function changedFiles(target, deps) {
   return result.stdout.split("\n").filter((line) => line.trim() !== "");
 }
 
-/** Stage and commit everything; a no-op when nothing changed. */
+/** Paths from `git status --porcelain` with the generated directories filtered out. */
+export function changedPaths(statusText, excludes = GENERATED_DIRS) {
+  const paths = [];
+  for (const line of String(statusText ?? "").split("\n")) {
+    if (line.trim() === "") continue;
+    const entry = line.length > 3 ? line.slice(3) : line;
+    const arrow = entry.indexOf(" -> ");
+    const path = arrow === -1 ? entry : entry.slice(arrow + 4);
+    if (path === "") continue;
+    if (excludes.some((dir) => path === dir.slice(0, -1) || path.startsWith(dir))) continue;
+    paths.push(path);
+  }
+  return paths;
+}
+
+/** Stage and commit only the paths the fix changed; a no-op when nothing changed. */
 export async function commitAll(target, message, deps) {
   const run = deps.run;
   const cloneDir = targetDir(target);
@@ -126,8 +159,9 @@ export async function commitAll(target, message, deps) {
     await run("git", ["status", "--porcelain"], { cwd: cloneDir }),
     "git status",
   );
-  if (status.stdout.trim() === "") return { committed: false };
-  assertOk(await run("git", ["add", "-A"], { cwd: cloneDir }), "git add");
+  const paths = changedPaths(status.stdout);
+  if (paths.length === 0) return { committed: false };
+  assertOk(await run("git", ["add", "--", ...paths], { cwd: cloneDir }), "git add");
   assertOk(await run("git", ["commit", "-m", message], { cwd: cloneDir }), "git commit");
   return { committed: true };
 }
@@ -157,6 +191,13 @@ async function listPrs(run, cloneDir, branch) {
 
 function prSummary(pr) {
   return { number: pr.number, url: pr.url, state: pr.state };
+}
+
+/** The existing pull request for a branch, or null when there is none. */
+export async function findPr(target, branch, deps) {
+  const run = deps.run;
+  const existing = await listPrs(run, targetDir(target), branch);
+  return existing.length > 0 ? prSummary(existing[0]) : null;
 }
 
 /** Reuse an existing pull request for the branch or create a new one. */
@@ -234,6 +275,16 @@ export async function markDraft(target, number, deps) {
     "mark draft",
   );
   return { draft: true };
+}
+
+/** Mark a draft pull request ready for review before merging. */
+export async function markReady(target, number, deps) {
+  const run = deps.run;
+  assertOk(
+    await run("gh", ["pr", "ready", String(number)], { cwd: targetDir(target) }),
+    "mark ready",
+  );
+  return { draft: false };
 }
 
 /** Add a comment to a pull request. */

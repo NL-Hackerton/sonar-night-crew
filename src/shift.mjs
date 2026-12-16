@@ -45,6 +45,7 @@ export const DEFAULT_STATE_DIR = resolve(ROOT, "state");
 export const DEFAULT_MCP_CONFIG_PATH = resolve(DEFAULT_STATE_DIR, "mcp-config.json");
 export const CREW_REPO = "NL-Hackerton/sonar-night-crew";
 export const DEFAULT_PATROL_INTERVAL_MINUTES = 30;
+export const DEFAULT_REPORT_DIR = resolve(ROOT, "runs");
 
 /** Parse the `npm run shift -- ...` arguments. */
 export function parseShiftArgs(argv) {
@@ -311,6 +312,7 @@ export async function runShift(deps) {
     reporter,
     publish = publishReport,
     runsDir = DEFAULT_RUNS_DIR,
+    reportDir = DEFAULT_REPORT_DIR,
     stateDir = DEFAULT_STATE_DIR,
     shiftId,
     startedAt,
@@ -357,6 +359,7 @@ export async function runShift(deps) {
 
   const endedAt = new Date(now()).toISOString();
   const mainGates = await mainGateStatuses(targets, sonar, { run: runDep });
+  logger.log("Scout", "shift gates", { gates: mainGates });
   const date = reportDate(new Date(now()));
   const facts = factsFromLedger({
     ledger,
@@ -370,8 +373,10 @@ export async function runShift(deps) {
   const narrative = await reporter(facts);
   const markdown = renderMarkdown(facts, narrative);
   const html = renderHtml(facts, narrative);
-  writeReportFiles({ runsDir, date, markdown, html });
-  await publish({ repo, title: reportTitle(date, shiftId), body: markdown, run: runDep });
+  const paths = writeReportFiles({ runsDir: reportDir, date, markdown, html });
+  logger.log("Shift", `morning report written: ${paths.md}`);
+  const published = await publish({ repo, title: reportTitle(date, shiftId), body: markdown, run: runDep });
+  logger.log("Shift", `morning report published: ${published.url ?? ""}`);
   logger.log("Shift", "shift finished", { totals: facts.totals });
   return facts;
 }

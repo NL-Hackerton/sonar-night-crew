@@ -15,7 +15,14 @@
       "allowList": ["javascript:S7767", "javascript:S7773", "javascript:S2703", "javascript:S2310", "javascript:S8786"],
       "alwaysHuman": ["javascript:S6534"],
       "skipRules": ["javascript:S7767", "javascript:S7773"],
-      "skipRulesReason": "needs an ES2015+ API; this library is ECMAScript 3 only"
+      "skipRulesReason": "needs an ES2015+ API; this library is ECMAScript 3 only",
+      "humanWhen": [
+        {
+          "rule": "javascript:S7773",
+          "messageIncludes": ["isNaN", "isFinite"],
+          "reason": "Number.isNaN/isFinite do not coerce their argument; this can change behaviour for non-number input"
+        }
+      ]
     },
     {
       "name": "bignumber-js",
@@ -30,7 +37,14 @@
       "allowList": ["javascript:S7767", "javascript:S7773", "javascript:S2703", "javascript:S2310", "javascript:S8786"],
       "alwaysHuman": ["javascript:S6534"],
       "skipRules": ["javascript:S7767", "javascript:S7773"],
-      "skipRulesReason": "needs an ES2015+ API; this library is ECMAScript 3 only"
+      "skipRulesReason": "needs an ES2015+ API; this library is ECMAScript 3 only",
+      "humanWhen": [
+        {
+          "rule": "javascript:S7773",
+          "messageIncludes": ["isNaN", "isFinite"],
+          "reason": "Number.isNaN/isFinite do not coerce their argument; this can change behaviour for non-number input"
+        }
+      ]
     },
     {
       "name": "chancejs",
@@ -46,7 +60,14 @@
       "coverageLane": true,
       "constraints": "ES2018 is allowed (see .eslintrc.js); chance.js is a single file; keep the public API and the existing random-number behaviour; follow the existing ava test style in test/",
       "allowList": ["javascript:S7773", "javascript:S930", "javascript:S6959", "javascript:S2703"],
-      "alwaysHuman": []
+      "alwaysHuman": [],
+      "humanWhen": [
+        {
+          "rule": "javascript:S7773",
+          "messageIncludes": ["isNaN", "isFinite"],
+          "reason": "Number.isNaN/isFinite do not coerce their argument; this can change behaviour for non-number input"
+        }
+      ]
     }
   ],
   "shift": {

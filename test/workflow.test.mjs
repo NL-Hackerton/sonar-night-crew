@@ -304,6 +304,35 @@ test("guardImpl skips a target skip rule before trusting the model", () => {
   assert.deepEqual(ledger.records.map((r) => r.status), ["triaged", "skipped"]);
 });
 
+test("guardImpl routes a matching humanWhen message to HUMAN whatever the model said", () => {
+  const humanTarget = {
+    ...target,
+    allowList: ["javascript:S7773"],
+    humanWhen: [
+      { rule: "javascript:S7773", messageIncludes: ["isNaN", "isFinite"], reason: "coercion change" },
+    ],
+  };
+  const item = { ...issueItem, rule: "javascript:S7773", message: "Prefer Number.isNaN over isNaN" };
+  const input = buildWorkflowInput({ item, target: humanTarget, shift });
+  const ledger = recordingLedger();
+  const result = guardImpl({ input, triage: "FIX: replace it" }, { ledger });
+  assert.equal(result.decision, "HUMAN");
+  assert.equal(result.reason, "coercion change");
+  assert.deepEqual(ledger.records.map((r) => r.status), ["triaged", "human"]);
+});
+
+test("guardImpl defers to the model when the humanWhen message does not match", () => {
+  const humanTarget = {
+    ...target,
+    allowList: ["javascript:S7773"],
+    humanWhen: [{ rule: "javascript:S7773", messageIncludes: ["isNaN"], reason: "coercion change" }],
+  };
+  const item = { ...issueItem, rule: "javascript:S7773", message: "something unrelated" };
+  const input = buildWorkflowInput({ item, target: humanTarget, shift });
+  const result = guardImpl({ input, triage: "FIX: do it" }, {});
+  assert.equal(result.decision, "FIX");
+});
+
 test("prepareImpl passes non-FIX through and otherwise clones and branches", async () => {
   const passthrough = { decision: "SKIP" };
   assert.deepEqual(await prepareImpl({ input: workflowInput(), previous: passthrough }, {}), passthrough);
@@ -594,10 +623,15 @@ test("verifyImpl installs dependencies before running tests", async () => {
 });
 
 test("mergeImpl passes non-FIX through and merges a green PR", async () => {
-  assert.equal((await mergeImpl({ input: workflowInput(), previous: { decision: "HUMAN" } }, {})).decision, "HUMAN");
+  const noPr = fakeRun({ "pr list --head nightshift/A-1 --state all --json number,state,url,isDraft": () => ok("[]") });
+  assert.equal((await mergeImpl({ input: workflowInput(), previous: { decision: "HUMAN" } }, { run: noPr })).decision, "HUMAN");
 
   const ledger = recordingLedger();
-  const run = fakeRun();
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push([cmd, ...args].join(" "));
+    return ok();
+  };
   const scan = async () => ({ ceTaskId: "task3" });
   const sonar = { async waitForTask() {} };
   const result = await mergeImpl(
@@ -610,6 +644,7 @@ test("mergeImpl passes non-FIX through and merges a green PR", async () => {
   assert.equal(result.merged, true);
   assert.equal(ledger.records[0].status, "merged");
   assert.equal(ledger.records[0].sessionId, "s1");
+  assert.ok(calls.indexOf("gh pr ready 7") < calls.indexOf("gh pr merge 7 --squash --delete-branch"));
 });
 
 test("mergeImpl marks a failed PR draft and stops human or failed", async () => {
@@ -634,6 +669,29 @@ test("mergeImpl marks a failed PR draft and stops human or failed", async () => 
     { ledger: ledger2, run: fakeRun(), scan: async () => ({ ceTaskId: "x" }), sonar: { async waitForTask() {} } },
   );
   assert.equal(ledger2.records[0].status, "failed");
+});
+
+test("mergeImpl leaves an existing PR draft with a comment for a HUMAN decision", async () => {
+  const ledger = recordingLedger();
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push([cmd, ...args].join(" "));
+    if (args[1] === "list") {
+      return ok(JSON.stringify([{ number: 5, state: "OPEN", url: "https://x/5", isDraft: false }]));
+    }
+    return ok();
+  };
+  const result = await mergeImpl(
+    { input: workflowInput(), previous: { decision: "HUMAN", reason: "coercion change" } },
+    { ledger, run, scan: async () => { throw new Error("must not scan"); }, sonar: {} },
+  );
+  assert.equal(result.decision, "HUMAN");
+  assert.equal(result.merged, undefined);
+  assert.ok(calls.includes("gh pr ready 5 --undo"));
+  assert.ok(calls.some((c) => c.startsWith("gh pr comment 5 --body A human must decide: coercion change")));
+  assert.equal(ledger.records[0].status, "human");
+  assert.equal(ledger.records[0].prNumber, 5);
+  assert.equal(ledger.records[0].prUrl, "https://x/5");
 });
 
 test("checkpointFilePath sanitises and checkpoint save/load round-trips", () => {

@@ -1,12 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   branchName,
+  changedPaths,
   ensureClone,
   ensureInstalled,
+  excludeGenerated,
+  findPr,
   prepareBranch,
   resetBranch,
   diffStat,
@@ -17,6 +20,7 @@ import {
   setGateStatus,
   mergePr,
   markDraft,
+  markReady,
   commentPr,
   headSha,
 } from "../src/git.mjs";
@@ -179,9 +183,62 @@ test("commitAll stages and commits when there are changes", async () => {
   assert.deepEqual(result, { committed: true });
   assert.deepEqual(calls, [
     ["status", "--porcelain"],
-    ["add", "-A"],
+    ["add", "--", "src/a.mjs"],
     ["commit", "-m", "fix issue"],
   ]);
+});
+
+test("commitAll never stages generated directories", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    if (args[0] === "status") {
+      return ok(" M src/a.mjs\n?? .scannerwork/report-task.txt\n?? coverage/lcov.info\n?? node_modules/pkg/index.js\n?? .nyc_output/out.json\n");
+    }
+    return ok();
+  };
+  const result = await commitAll(target(tmp()), "fix issue", { run });
+  assert.deepEqual(result, { committed: true });
+  assert.deepEqual(calls, [
+    ["status", "--porcelain"],
+    ["add", "--", "src/a.mjs"],
+    ["commit", "-m", "fix issue"],
+  ]);
+});
+
+test("commitAll is a no-op when only generated files changed", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    if (args[0] === "status") return ok("?? .scannerwork/report-task.txt\n?? coverage/lcov.info\n");
+    return ok();
+  };
+  const result = await commitAll(target(tmp()), "fix", { run });
+  assert.deepEqual(result, { committed: false });
+  assert.deepEqual(calls, [["status", "--porcelain"]]);
+});
+
+test("changedPaths keeps real changes and drops generated, renamed and untracked artefact paths", () => {
+  const status = [
+    "M  src/a.mjs",
+    "?? .scannerwork/report-task.txt",
+    "?? coverage/lcov.info",
+    " D node_modules/pkg/index.js",
+    "R  old.js -> src/new.js",
+  ].join("\n");
+  assert.deepEqual(changedPaths(status), ["src/a.mjs", "src/new.js"]);
+  assert.deepEqual(changedPaths(""), []);
+});
+
+test("excludeGenerated writes the generated directories once to .git/info/exclude", () => {
+  const dir = tmp();
+  const result = excludeGenerated(target(dir));
+  assert.deepEqual(result, { written: true });
+  const content = readFileSync(join(dir, ".git", "info", "exclude"), "utf8");
+  for (const line of [".scannerwork/", "coverage/", "node_modules/", ".nyc_output/"]) {
+    assert.ok(content.includes(line));
+  }
+  assert.deepEqual(excludeGenerated(target(dir)), { written: false });
 });
 
 test("push force-with-lease", async () => {
@@ -335,4 +392,27 @@ test("markDraft and commentPr and headSha use the expected commands", async () =
   assert.equal(await headSha(target(tmp()), { run }), "deadbeef");
   assert.ok(calls.some((c) => c[0] === "pr" && c[1] === "ready" && c[3] === "--undo"));
   assert.ok(calls.some((c) => c[0] === "pr" && c[1] === "comment" && c[3] === "--body"));
+});
+
+test("markReady marks a draft pull request ready", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok();
+  };
+  assert.deepEqual(await markReady(target(tmp()), 7, { run }), { draft: false });
+  assert.deepEqual(calls[0], ["pr", "ready", "7"]);
+});
+
+test("findPr returns the existing pull request or null", async () => {
+  const empty = async (cmd, args) => ok("[]");
+  assert.equal(await findPr(target(tmp()), "nightshift/A-1", { run: empty }), null);
+
+  const run = async (cmd, args) =>
+    ok(JSON.stringify([{ number: 3, state: "OPEN", url: "https://github.com/o/r/pull/3", isDraft: true }]));
+  assert.deepEqual(await findPr(target(tmp()), "nightshift/A-1", { run }), {
+    number: 3,
+    state: "OPEN",
+    url: "https://github.com/o/r/pull/3",
+  });
 });
