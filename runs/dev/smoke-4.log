@@ -1,0 +1,83 @@
+07:01:08  Shift       shift started
+07:01:11  Scout       baseline chancejs: pass
+07:01:15  Workflow    checkpoint saved: completed [input], next [triage]
+07:01:15  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:01:15  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZI: FIX
+07:01:15  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:01:16  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZI on nightshift/AaKApGLJzvkN8GK5D8ZI
+07:01:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:01:24  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZI session sess_824839e42cb9dafd $0.001928
+07:01:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:01:29  Verifier    crew error for chancejs:AaKApGLJzvkN8GK5D8ZI: gh pr create failed: must provide `--title` and `--body` (or `--fill` or `fill-first` or `--fillverbose`) when not running interactively
+
+Usage:  gh pr create [flags]
+
+Flags:
+  -a, --assignee login                    Assign people by their login. Use "@me" to self-assign.
+      --attach file                       Attach an image or video file, in '<file>#<image alt text>' format
+  -B, --base branch                       The branch into which you want your code merged
+  -b, --body string                       Body for the pull request
+  -F, --body-file file                    Read body text from file (use "-" to read from standard input)
+  -d, --draft[=true|false]                Mark pull request as a draft
+      --dry-run[=true|false]              Print details instead of creating the PR. May still push git changes.
+  -e, --editor[=true|false]               Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body.
+  -f, --fill[=true|false]                 Use commit info for title and body
+      --fill-first[=true|false]           Use first commit info for title and body
+      --fill-verbose[=true|false]         Use commits msg+body for description
+  -H, --head branch                       The branch that contains commits for your pull request (default [current branch])
+  -l, --label name                        Add labels by name
+  -m, --milestone name                    Add the pull request to a milestone by name
+      --no-maintainer-edit[=true|false]   Disable maintainer's ability to modify pull request
+  -p, --project title                     Add the pull request to projects by title
+      --recover string                    Recover input from a failed run of create
+  -r, --reviewer handle                   Request reviews from people or teams by their handle
+  -T, --template file                     Template file to use as starting body text
+  -t, --title string                      Title for the pull request
+  -w, --web[=true|false]                  Open the web browser to create a pull request
+07:01:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:01:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:01:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:01:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:01:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:01:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:01:33  Workflow    checkpoint saved: completed [input], next [triage]
+07:01:33  Workflow    checkpoint saved: completed [input, triage], next [guard]
+07:01:33  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZI: FIX
+07:01:33  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+07:01:34  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZI on nightshift/AaKApGLJzvkN8GK5D8ZI
+07:01:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+07:01:34  Fixer       fix already committed for chancejs:AaKApGLJzvkN8GK5D8ZI; skipping Tirion
+07:01:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+07:01:37  Verifier    crew error for chancejs:AaKApGLJzvkN8GK5D8ZI: gh pr create failed: must provide `--title` and `--body` (or `--fill` or `fill-first` or `--fillverbose`) when not running interactively
+
+Usage:  gh pr create [flags]
+
+Flags:
+  -a, --assignee login                    Assign people by their login. Use "@me" to self-assign.
+      --attach file                       Attach an image or video file, in '<file>#<image alt text>' format
+  -B, --base branch                       The branch into which you want your code merged
+  -b, --body string                       Body for the pull request
+  -F, --body-file file                    Read body text from file (use "-" to read from standard input)
+  -d, --draft[=true|false]                Mark pull request as a draft
+      --dry-run[=true|false]              Print details instead of creating the PR. May still push git changes.
+  -e, --editor[=true|false]               Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body.
+  -f, --fill[=true|false]                 Use commit info for title and body
+      --fill-first[=true|false]           Use first commit info for title and body
+      --fill-verbose[=true|false]         Use commits msg+body for description
+  -H, --head branch                       The branch that contains commits for your pull request (default [current branch])
+  -l, --label name                        Add labels by name
+  -m, --milestone name                    Add the pull request to a milestone by name
+      --no-maintainer-edit[=true|false]   Disable maintainer's ability to modify pull request
+  -p, --project title                     Add the pull request to projects by title
+      --recover string                    Recover input from a failed run of create
+  -r, --reviewer handle                   Request reviews from people or teams by their handle
+  -T, --template file                     Template file to use as starting body text
+  -t, --title string                      Title for the pull request
+  -w, --web[=true|false]                  Open the web browser to create a pull request
+07:01:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+07:01:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+07:01:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+07:01:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+07:01:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:01:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+07:01:41  Shift       shift finished
