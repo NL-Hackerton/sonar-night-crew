@@ -1,17 +1,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  MAX_COVERAGE_LINES_PER_ITEM,
   SELF_REPAIR_TARGET,
   buildItems,
   coverageItem,
+  coverageIssueKey,
   coverageLane,
   filterNewItems,
   isTerminal,
   issueItem,
   issueLane,
   measureValue,
+  mergedCoverageLines,
   mostUncoveredComponent,
   selfRepairLane,
+  splitUncoveredLines,
   uncoveredLinesFromSources,
 } from "../src/lanes.mjs";
 
@@ -55,17 +59,17 @@ test("issueItem builds a lane item from a SonarQube issue", () => {
   });
 });
 
-test("coverageItem builds a tests-only item", () => {
+test("coverageItem builds a tests-only item with a chunked key", () => {
   assert.deepEqual(coverageItem(target(), "big.js", [3, 7]), {
-    id: "big-js:coverage:big.js",
+    id: "big-js:coverage:big.js:3-7",
     lane: "coverage",
     target: "big-js",
-    issueKey: "coverage:big.js",
+    issueKey: "coverage:big.js:3-7",
     rule: "coverage",
     ruleName: "Coverage",
     message: "add tests for uncovered lines of big.js",
     file: "big.js",
-    line: null,
+    line: 3,
     excerpt: "",
     uncoveredLines: [3, 7],
   });
@@ -97,6 +101,30 @@ test("uncoveredLinesFromSources keeps only lineHits === 0", () => {
   );
 });
 
+test("splitUncoveredLines chunks ascending unique lines into at most 30", () => {
+  assert.deepEqual(splitUncoveredLines([3, 1, 3, 2], 2), [[1, 2], [3]]);
+  assert.deepEqual(splitUncoveredLines([], 2), []);
+  const lines = Array.from({ length: MAX_COVERAGE_LINES_PER_ITEM + 5 }, (_, i) => i + 1);
+  const chunks = splitUncoveredLines(lines);
+  assert.equal(chunks.length, 2);
+  assert.equal(chunks[0].length, MAX_COVERAGE_LINES_PER_ITEM);
+  assert.equal(chunks[1].length, 5);
+});
+
+test("mergedCoverageLines reads merged coverage items for one target file", () => {
+  const ledger = {
+    byStatus(status) {
+      assert.equal(status, "merged");
+      return [
+        { target: "big-js", file: "big.js", lane: "coverage", uncoveredLines: [1, 2] },
+        { target: "big-js", file: "big.js", lane: "issue", uncoveredLines: [9] },
+        { target: "other", file: "big.js", lane: "coverage", uncoveredLines: [4] },
+      ];
+    },
+  };
+  assert.deepEqual([...mergedCoverageLines(ledger, "big-js", "big.js")], [1, 2]);
+});
+
 test("isTerminal recognises the finished statuses only", () => {
   for (const status of ["merged", "skipped", "human", "failed"]) {
     assert.equal(isTerminal(status), true);
@@ -110,6 +138,14 @@ test("filterNewItems drops items with a terminal ledger status", () => {
   const state = new Map([["A-1", { status: "merged" }], ["A-2", { status: "queued" }]]);
   const items = [issueItem(target(), issue("A-1")), issueItem(target(), issue("A-2"))];
   assert.deepEqual(filterNewItems(items, state).map((item) => item.issueKey), ["A-2"]);
+});
+
+test("filterNewItems retries crew errors until the attempt cap", () => {
+  const underCap = new Map([["A-1", { status: "crew_error", crewErrorAttempts: 1 }]]);
+  assert.deepEqual(filterNewItems([issueItem(target(), issue("A-1"))], underCap).map((i) => i.issueKey), ["A-1"]);
+
+  const atCap = new Map([["A-1", { status: "crew_error", crewErrorAttempts: 2 }]]);
+  assert.deepEqual(filterNewItems([issueItem(target(), issue("A-1"))], atCap), []);
 });
 
 test("issueLane reads open issues for every target", async () => {
@@ -172,6 +208,36 @@ test("coverageLane builds one item per target with coverageLane", async () => {
   assert.deepEqual(items[0].uncoveredLines, [2, 5]);
 });
 
+test("coverageLane splits a large file into chunks and respects the per-target cap", async () => {
+  const coverageTarget = { ...target(), coverageLane: true };
+  const uncovered = Array.from({ length: 75 }, (_, i) => i + 1);
+  const sonar = {
+    async componentTree() {
+      return {
+        components: [
+          { key: "k:big.js", path: "big.js", measures: [{ metric: "uncovered_lines", value: "75" }] },
+        ],
+      };
+    },
+    async sourceLines() {
+      return uncovered.map((line) => ({ line, lineHits: 0 }));
+    },
+  };
+  const ledger = {
+    byStatus(status) {
+      assert.equal(status, "merged");
+      return [
+        { target: "big-js", file: "big.js", lane: "coverage", uncoveredLines: [1, 2, 3] },
+      ];
+    },
+  };
+  const items = await coverageLane([coverageTarget], { sonar, ledger, shift: { coverageItemsPerTarget: 3 } });
+  assert.equal(items.length, 3);
+  assert.deepEqual(items[0].uncoveredLines.slice(0, 3), [4, 5, 6]);
+  assert.equal(items[0].uncoveredLines.length, 30);
+  assert.deepEqual(items[0].issueKey, coverageIssueKey("big.js", items[0].uncoveredLines));
+});
+
 test("buildItems orders issue, self-repair and coverage lanes and filters terminal items", async () => {
   const sonar = {
     async searchIssues({ projectKey }) {
@@ -196,6 +262,6 @@ test("buildItems orders issue, self-repair and coverage lanes and filters termin
   const items = await buildItems([coverageTarget], ledger, { sonar });
   assert.deepEqual(
     items.map((item) => item.id),
-    ["big-js:A-2", "crew:SELF-1", "big-js:coverage:big.js"],
+    ["big-js:A-2", "crew:SELF-1", "big-js:coverage:big.js:1-1"],
   );
 });

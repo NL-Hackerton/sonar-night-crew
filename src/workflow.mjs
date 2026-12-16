@@ -3,6 +3,7 @@ import {
   mkdirSync,
   readFileSync,
   renameSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -10,19 +11,30 @@ import { fileURLToPath } from "node:url";
 import {
   agentStep,
   createOmega,
+  defaultToolJournalIsSet,
   defineWorkflow,
+  FileOmegaDurableTaskJournalStore,
   inputStep,
   outputStep,
+  setDefaultToolJournal,
   tool,
   toolStep,
 } from "@future-agi/omega-core";
-import { noteAgent, parseTriage, ruleGuard, triageAgent } from "./agents.mjs";
+import {
+  noteAgent,
+  parseTriage,
+  reporterAgent,
+  ruleGuard,
+  skipRuleGuard,
+  triageAgent,
+} from "./agents.mjs";
 import {
   branchName,
   commentPr,
   commitAll,
   diffStat,
   ensureClone,
+  ensureInstalled,
   findOrCreatePr,
   headSha,
   markDraft,
@@ -32,7 +44,7 @@ import {
   resetBranch,
   setGateStatus,
 } from "./git.mjs";
-import { runTests } from "./scanner.mjs";
+import { coverage, runTests } from "./scanner.mjs";
 import { coveragePrompt, issuePrompt, reworkPrompt, runTirion } from "./tirion.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -40,8 +52,30 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const DEFAULT_RUNS_DIR = resolve(ROOT, "state", "runs");
 export const DEFAULT_DIFF_CAP = 200;
 export const DEFAULT_FIX_COST_ESTIMATE_USD = 0.5;
+export const DEFAULT_TOOL_JOURNAL_PATH = resolve(ROOT, "state", "tool-journal.json");
+export const DEFAULT_TOOL_JOURNAL_RUN_ID = "sonar-night-crew";
+export const CREW_ERROR_DECISION = "CREW_ERROR";
 
 const DRILL_PAUSE_MS = 30000;
+
+const STEP_ROLES = {
+  guard: "Triage",
+  prepare: "Fixer",
+  fix: "Fixer",
+  verify: "Verifier",
+  rework: "Reworker",
+  merge: "Merger",
+};
+
+/**
+ * Configure the process-wide durable tool journal once. Omega uses it to replay a
+ * finished tool call after a restart instead of running it again.
+ */
+export function configureToolJournal({ path = DEFAULT_TOOL_JOURNAL_PATH, runId = DEFAULT_TOOL_JOURNAL_RUN_ID } = {}) {
+  if (defaultToolJournalIsSet()) return false;
+  setDefaultToolJournal({ store: new FileOmegaDurableTaskJournalStore(path), runId });
+  return true;
+}
 
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
@@ -56,6 +90,34 @@ export function diffCapFor(shift, lane) {
 /** Whether a step still wants the crew to try to fix and merge the item. */
 export function isFixDecision(step) {
   return step?.decision === "FIX";
+}
+
+/** The next 1-based crew-error attempt number for one item. */
+export function nextCrewErrorAttempt(ledger, issueKey) {
+  const previous = (ledger?.all?.() ?? []).filter(
+    (record) => record.issueKey === issueKey && record.status === "crew_error",
+  ).length;
+  return previous + 1;
+}
+
+/** Record one crew-side error in the ledger and return the non-final step result. */
+export function recordCrewError({ item, ledger, logger, role, error }) {
+  const attempt = nextCrewErrorAttempt(ledger, item?.issueKey);
+  ledger?.append({
+    issueKey: item?.issueKey,
+    target: item?.target,
+    status: "crew_error",
+    reason: error?.message ?? String(error),
+    crewErrorAttempts: attempt,
+  });
+  logger?.log(role, `crew error for ${item?.id}: ${error?.message ?? error}`);
+  return { decision: CREW_ERROR_DECISION, reason: error?.message ?? String(error), crewError: true };
+}
+
+/** True when a finished workflow run ended on a retryable crew-side error. */
+export function isCrewErrorResult(result) {
+  const value = result?.output?.result ?? result?.output;
+  return value?.decision === CREW_ERROR_DECISION || value?.crewError === true;
 }
 
 /** The instruction text for the fix step (coverage or issue lane). */
@@ -148,11 +210,13 @@ export function guardImpl({ input, triage }, deps = {}) {
       uncoveredLines: item.uncoveredLines,
     });
   } else {
-    const override = ruleGuard({
-      ruleKey: item.rule,
-      allowList: target.allowList,
-      alwaysHuman: target.alwaysHuman,
-    });
+    const override =
+      skipRuleGuard({ ruleKey: item.rule, skipRules: target.skipRules, reason: target.skipRulesReason }) ??
+      ruleGuard({
+        ruleKey: item.rule,
+        allowList: target.allowList,
+        alwaysHuman: target.alwaysHuman,
+      });
     const final = override ?? parseTriage(triage);
     decision = final.decision;
     reason = final.reason;
@@ -174,10 +238,11 @@ export async function prepareImpl({ input, previous }, deps = {}) {
   const target = input.target;
   const run = deps.run;
   const clone = await ensureClone(target, { run });
+  const installed = await ensureInstalled(target, { run });
   const prepared = await prepareBranch(target, input.item.issueKey, { run });
   const branch = branchName(input.item.issueKey);
-  deps.logger?.log("Scout", `prepared ${input.item.id} on ${branch}`, prepared);
-  return { ...previous, branch, cloned: clone.cloned, hasCommits: prepared.hasCommits };
+  deps.logger?.log("Fixer", `prepared ${input.item.id} on ${branch}`, prepared);
+  return { ...previous, branch, cloned: clone.cloned, installed, hasCommits: prepared.hasCommits };
 }
 
 /** Run Tirion (or reuse an earlier committed fix) and commit the result. */
@@ -206,9 +271,11 @@ export async function fixImpl({ input, previous }, deps = {}) {
         { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs },
       );
     } catch (error) {
-      ledger?.append({ issueKey: item.issueKey, target: item.target, status: "failed", reason: `tirion error: ${error.message}` });
-      logger?.log("Fixer", `tirion failed for ${item.id}: ${error.message}`);
-      return { ...previous, decision: "FAILED", reason: error.message };
+      return {
+        ...previous,
+        ...recordCrewError({ item, ledger, logger, role: "Fixer", error }),
+        reason: `tirion error: ${error.message}`,
+      };
     }
     ledger?.append({
       issueKey: item.issueKey,
@@ -241,7 +308,9 @@ export async function verifyImpl({ input, previous }, deps = {}) {
   const { ledger, logger, sonar } = deps;
   const run = deps.run;
 
-  const testResult = await runTests(target, { run });
+  const testResult = item.lane === "coverage"
+    ? await coverage(target, { run })
+    : await runTests(target, { run });
   const diff = await diffStat(target, { run });
   const diffCap = previous.diffCap ?? diffCapFor(shift, item.lane);
   const withinCap = diff.added + diff.removed <= diffCap;
@@ -358,8 +427,11 @@ export async function reworkImpl({ input, previous }, deps = {}) {
       { mcpConfigPath: shift.mcpConfigPath, toolDirs: deps.toolDirs },
     );
   } catch (error) {
-    ledger?.append({ issueKey: item.issueKey, target: item.target, status: "failed", reason: `rework tirion error: ${error.message}` });
-    return { ...previous, decision: "FAILED", reason: error.message };
+    return {
+      ...previous,
+      ...recordCrewError({ item, ledger, logger, role: "Reworker", error }),
+      reason: `rework tirion error: ${error.message}`,
+    };
   }
   ledger?.append({
     issueKey: item.issueKey,
@@ -394,6 +466,9 @@ export async function mergeImpl({ input, previous }, deps = {}) {
       issueKey: item.issueKey,
       target: item.target,
       status: "merged",
+      lane: item.lane,
+      file: item.file,
+      uncoveredLines: item.uncoveredLines,
       prNumber: previous.pr.number,
       prUrl: previous.pr.url,
       sessionId: previous.tirion?.sessionId,
@@ -436,7 +511,19 @@ export function createToolkit(deps = {}) {
     name,
     description: `${name} step of the night shift workflow`,
     inputSchema: stepSchema(...fields),
-    execute: (args) => impl(args, d),
+    execute: async (args) => {
+      try {
+        return await impl(args, d);
+      } catch (error) {
+        return recordCrewError({
+          item: args?.input?.item,
+          ledger: d.ledger,
+          logger: d.logger,
+          role: STEP_ROLES[name] ?? name,
+          error,
+        });
+      }
+    },
   });
   return [
     step("guard", guardImpl, ["triage"]),
@@ -474,7 +561,7 @@ export function buildWorkflow() {
 export function createApp({ model, deps = {} } = {}) {
   return createOmega({
     providers: [model],
-    agents: [triageAgent, noteAgent],
+    agents: [triageAgent, noteAgent, reporterAgent],
     tools: createToolkit(deps),
   });
 }
@@ -551,10 +638,12 @@ export async function runOrResume(input, deps = {}) {
     logger?.log("Workflow", `skip ${itemId}: already finished`);
     return null;
   }
-  if (saved && saved.checkpoint) {
-    const next = saved.checkpoint.nextNodeIds.join(", ");
-    logger?.log("Workflow", `resumed ${itemId} at step ${next}`);
-    return app.resumeWorkflow(workflow, saved.input ?? input, { checkpoint: saved.checkpoint, onEvent });
+  const result = saved && saved.checkpoint
+    ? await app.resumeWorkflow(workflow, saved.input ?? input, { checkpoint: saved.checkpoint, onEvent })
+    : await app.runWorkflow(workflow, input, { onEvent });
+
+  if (isCrewErrorResult(result)) {
+    rmSync(checkpointFilePath(runsDir, itemId), { force: true });
   }
-  return app.runWorkflow(workflow, input, { onEvent });
+  return result;
 }

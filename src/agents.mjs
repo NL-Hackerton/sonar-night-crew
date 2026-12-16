@@ -31,6 +31,22 @@ export function parseTriage(text) {
  * `SKIP`, a rule on the always-human list is `HUMAN`, and otherwise there is no
  * override (null, let the model decide).
  */
+/**
+ * Deterministic per-target skip list: a rule named in `skipRules` is `SKIP` with
+ * the configured reason, decided before the triage model is trusted.
+ */
+export function skipRuleGuard({ ruleKey, skipRules = [], reason } = {}) {
+  if (Array.isArray(skipRules) && skipRules.includes(ruleKey)) {
+    return {
+      decision: "SKIP",
+      reason: typeof reason === "string" && reason.trim() !== ""
+        ? reason
+        : `${ruleKey} is in the target's skip list`,
+    };
+  }
+  return null;
+}
+
 export function ruleGuard({ ruleKey, allowList = [], alwaysHuman = [] } = {}) {
   if (!Array.isArray(allowList) || !allowList.includes(ruleKey)) {
     return { decision: "SKIP", reason: `${ruleKey} is not on the allow-list` };
@@ -71,7 +87,7 @@ export function reporterInstructions() {
     "You are the reporter agent of the Sonar Night Crew.",
     "Write the morning report narrative from the JSON fact sheet you are given, and nothing else.",
     "Include, in order: a one-line verdict; the needs-you list; what was merged;",
-    "what failed and why; restarts; the quality gate status; and the cost.",
+    "what failed and why; crew-side errors; restarts; the quality gate status; and the cost.",
     "State failures plainly and honestly; never soften or omit a failure.",
     "Do not invent facts beyond the fact sheet.",
   ].join("\n");

@@ -90,6 +90,41 @@ test("validateConfig accepts allowList and alwaysHuman arrays", () => {
   assert.deepEqual(result.config.targets[0].allowList, ["javascript:S7767"]);
 });
 
+test("validateConfig accepts skipRules with a reason", () => {
+  const config = validConfig();
+  config.targets[0].skipRules = ["javascript:S7767"];
+  config.targets[0].skipRulesReason = "ES3 only";
+  assert.equal(validateConfig(config).ok, true);
+  assert.deepEqual(validateConfig(config).config.targets[0].skipRules, ["javascript:S7767"]);
+});
+
+test("validateConfig rejects skipRules without a reason or with a malformed list", () => {
+  const config = validConfig();
+  config.targets[0].skipRules = ["javascript:S7767"];
+  assert.equal(validateConfig(config).ok, false);
+  assert.ok(validateConfig(config).errors.some((e) => e.includes("skipRulesReason")));
+
+  const bad = validConfig();
+  bad.targets[0].skipRules = [""];
+  assert.equal(validateConfig(bad).ok, false);
+  assert.ok(validateConfig(bad).errors.some((e) => e.includes("skipRules")));
+});
+
+test("validateConfig accepts optional installCommand and coverageCommand", () => {
+  const config = validConfig();
+  config.targets[0].installCommand = "npm ci";
+  config.targets[0].coverageCommand = "npx --yes c8 --reporter=lcov npx ava";
+  assert.equal(validateConfig(config).ok, true);
+  assert.equal(validateConfig(config).config.targets[0].installCommand, "npm ci");
+});
+
+test("validateConfig rejects a bad coverageItemsPerTarget", () => {
+  const config = validConfig();
+  config.shift.coverageItemsPerTarget = 0;
+  assert.equal(validateConfig(config).ok, false);
+  assert.ok(validateConfig(config).errors.some((e) => e.includes("coverageItemsPerTarget")));
+});
+
 test("validateConfig rejects malformed allowList and alwaysHuman", () => {
   const config = validConfig();
   config.targets[0].allowList = "javascript:S7767";

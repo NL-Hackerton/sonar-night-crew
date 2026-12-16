@@ -19,7 +19,9 @@ const TARGET_STRING_FIELDS = [
   "constraints",
 ];
 
-const TARGET_STRING_ARRAY_FIELDS = ["allowList", "alwaysHuman"];
+const TARGET_STRING_ARRAY_FIELDS = ["allowList", "alwaysHuman", "skipRules"];
+
+const TARGET_OPTIONAL_STRING_FIELDS = ["buildCommand", "installCommand", "coverageCommand"];
 
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -52,8 +54,11 @@ export function validateConfig(config) {
           errors.push(`${prefix}.${field} must be a non-empty string`);
         }
       }
-      if (target.buildCommand !== null && !isNonEmptyString(target.buildCommand)) {
-        errors.push(`${prefix}.buildCommand must be a non-empty string or null`);
+      for (const field of TARGET_OPTIONAL_STRING_FIELDS) {
+        const value = target[field];
+        if (value !== undefined && value !== null && !isNonEmptyString(value)) {
+          errors.push(`${prefix}.${field} must be a non-empty string or null`);
+        }
       }
       for (const field of TARGET_STRING_ARRAY_FIELDS) {
         const value = target[field];
@@ -61,6 +66,13 @@ export function validateConfig(config) {
         if (!Array.isArray(value) || value.some((item) => !isNonEmptyString(item))) {
           errors.push(`${prefix}.${field} must be an array of non-empty strings`);
         }
+      }
+      if (
+        Array.isArray(target.skipRules) &&
+        target.skipRules.length > 0 &&
+        !isNonEmptyString(target.skipRulesReason)
+      ) {
+        errors.push(`${prefix}.skipRulesReason must be a non-empty string when skipRules is set`);
       }
     });
   }
@@ -81,6 +93,12 @@ export function validateConfig(config) {
     const budget = shift.budgetUSD;
     if (typeof budget !== "number" || !Number.isFinite(budget) || budget < 0) {
       errors.push("shift.budgetUSD must be a number >= 0");
+    }
+    if (
+      shift.coverageItemsPerTarget !== undefined &&
+      (!Number.isInteger(shift.coverageItemsPerTarget) || shift.coverageItemsPerTarget < 1)
+    ) {
+      errors.push("shift.coverageItemsPerTarget must be a positive integer");
     }
   }
 

@@ -127,6 +127,10 @@ export async function runTests(target, deps) {
 export async function coverage(target, deps) {
   const run = deps.run;
   const cloneDir = resolve(target.cloneDir);
+  if (target.coverageCommand) {
+    const result = await run("npm", ["exec", "--call", target.coverageCommand], { cwd: cloneDir });
+    return resultOf(result);
+  }
   const result = await run(
     "npx",
     ["--yes", "c8", "--reporter=lcov", "--", "npm", "exec", "--call", target.testCommand],

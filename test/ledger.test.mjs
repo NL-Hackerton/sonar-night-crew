@@ -101,5 +101,6 @@ test("STATUSES contains all required statuses", () => {
     "skipped",
     "human",
     "failed",
+    "crew_error",
   ]);
 });

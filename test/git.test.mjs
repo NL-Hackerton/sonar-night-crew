@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   branchName,
   ensureClone,
+  ensureInstalled,
   prepareBranch,
   resetBranch,
   diffStat,
@@ -67,6 +68,35 @@ test("ensureClone fetches and fast-forwards an existing clone", async () => {
     ],
   );
   assert.ok(calls.every((c) => c.opts.cwd === dir));
+});
+
+test("ensureInstalled runs the install command once when node_modules is missing", async () => {
+  const dir = tmp();
+  const calls = [];
+  const run = async (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    return ok();
+  };
+  const result = await ensureInstalled({ cloneDir: dir, installCommand: "npm ci" }, { run });
+  assert.deepEqual(result, { installed: true });
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].args, ["exec", "--call", "npm ci"]);
+});
+
+test("ensureInstalled skips install when node_modules exists or no command is set", async () => {
+  const dir = tmp();
+  mkdirSync(join(dir, "node_modules"));
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push(args);
+    return ok();
+  };
+  assert.deepEqual(await ensureInstalled({ cloneDir: dir, installCommand: "npm ci" }, { run }), {
+    installed: false,
+    skipped: true,
+  });
+  assert.equal(calls.length, 0);
+  assert.deepEqual(await ensureInstalled({ cloneDir: dir }, { run }), { installed: false });
 });
 
 test("prepareBranch reuses an existing branch and reports commits ahead", async () => {

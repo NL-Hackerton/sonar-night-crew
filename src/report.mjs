@@ -43,9 +43,12 @@ export function factsFromLedger({
   const human = state.filter((record) => record.status === "human");
   const failed = state.filter((record) => record.status === "failed");
   const skipped = state.filter((record) => record.status === "skipped");
+  const crewErrors = state.filter((record) => record.status === "crew_error");
 
   const verdict =
-    human.length === 0 && failed.length === 0 ? "All clear" : "Needs you";
+    human.length === 0 && failed.length === 0 && crewErrors.length === 0
+      ? "All clear"
+      : "Needs you";
 
   return {
     shiftId,
@@ -73,6 +76,12 @@ export function factsFromLedger({
       target: record.target,
       reason: record.reason,
     })),
+    crewErrors: crewErrors.map((record) => ({
+      issueKey: record.issueKey,
+      target: record.target,
+      reason: record.reason,
+      attempts: record.crewErrorAttempts,
+    })),
     skips: skipped.map((record) => ({
       issueKey: record.issueKey,
       target: record.target,
@@ -87,6 +96,7 @@ export function factsFromLedger({
       skipped: skipped.length,
       human: human.length,
       failed: failed.length,
+      crewErrors: crewErrors.length,
       costUsd: sumTirionUsd(ledger.all()),
       startedAt,
       endedAt,
@@ -161,6 +171,23 @@ export function renderMarkdown(facts, narrative = "") {
     );
   }
 
+  lines.push("", "## Crew errors");
+  if (!Array.isArray(facts.crewErrors) || facts.crewErrors.length === 0) {
+    lines.push("None.");
+  } else {
+    lines.push(
+      table(
+        ["Item", "Target", "Reason", "Attempts"],
+        facts.crewErrors.map((item) => [
+          `\`${item.issueKey}\``,
+          item.target ?? "",
+          item.reason ?? "",
+          item.attempts ?? "",
+        ]),
+      ),
+    );
+  }
+
   lines.push("", "## Skipped");
   if (facts.skips.length === 0) {
     lines.push("None.");
@@ -202,13 +229,14 @@ export function renderMarkdown(facts, narrative = "") {
   lines.push("", "## Totals");
   lines.push(
     table(
-      ["Items", "Merged", "Skipped", "Human", "Failed", "Cost (USD)", "Started", "Ended", "Duration (min)"],
+      ["Items", "Merged", "Skipped", "Human", "Failed", "Crew errors", "Cost (USD)", "Started", "Ended", "Duration (min)"],
       [[
         totals.items,
         totals.merged,
         totals.skipped,
         totals.human,
         totals.failed,
+        totals.crewErrors,
         typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
         totals.startedAt ?? "",
         totals.endedAt ?? "",
@@ -267,6 +295,12 @@ export function renderHtml(facts, narrative = "") {
     (item) => item.target,
     (item) => item.reason,
   ]);
+  const crewErrorRows = rows(facts.crewErrors ?? [], [
+    (item) => item.issueKey,
+    (item) => item.target,
+    (item) => item.reason,
+    (item) => item.attempts,
+  ]);
   const skipRows = rows(facts.skips, [
     (item) => item.issueKey,
     (item) => item.target,
@@ -283,13 +317,14 @@ export function renderHtml(facts, narrative = "") {
   );
   const totals = facts.totals;
   const totalRows = htmlTable(
-    ["Items", "Merged", "Skipped", "Human", "Failed", "Cost (USD)", "Started", "Ended", "Duration (min)"],
+    ["Items", "Merged", "Skipped", "Human", "Failed", "Crew errors", "Cost (USD)", "Started", "Ended", "Duration (min)"],
     [[
       totals.items,
       totals.merged,
       totals.skipped,
       totals.human,
       totals.failed,
+      totals.crewErrors,
       typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
       totals.startedAt,
       totals.endedAt,
@@ -323,6 +358,7 @@ ${narrative ? `<p>${escapeHtml(narrative)}</p>` : ""}
 ${section("Needs you", needsYouRows)}
 ${section("Merged", mergedRows)}
 ${section("Failures", failureRows)}
+${section("Crew errors", crewErrorRows)}
 ${section("Skipped", skipRows)}
 ${section("Restarts", restartRows)}
 ${section("Main gates", gateRows)}

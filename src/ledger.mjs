@@ -15,6 +15,7 @@ export const STATUSES = Object.freeze([
   "skipped",
   "human",
   "failed",
+  "crew_error",
 ]);
 
 export class Ledger {

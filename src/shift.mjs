@@ -9,7 +9,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { reporterAgent } from "./agents.mjs";
+import { REPORTER_AGENT_ID } from "./agents.mjs";
 import { Budget } from "./budget.mjs";
 import { loadConfig } from "./config.mjs";
 import { loadEnv, requireEnv } from "./env.mjs";
@@ -34,8 +34,10 @@ import {
   DEFAULT_RUNS_DIR,
   buildWorkflow,
   buildWorkflowInput,
+  configureToolJournal,
   createApp,
   gateStatus,
+  isCrewErrorResult,
   runOrResume,
 } from "./workflow.mjs";
 
@@ -140,6 +142,19 @@ export function writeMcpConfig({ path = DEFAULT_MCP_CONFIG_PATH } = {}) {
   return path;
 }
 
+/** Attach the freshly written MCP config path to the shift config the workflow uses. */
+export function attachMcpConfigPath(config, mcpConfigPath) {
+  return { ...config, shift: { ...config.shift, mcpConfigPath } };
+}
+
+/** The reporter agent callback: run the reporter by id and return its text. */
+export function makeReporter(app) {
+  return async (facts) => {
+    const output = await app.run(REPORTER_AGENT_ID, JSON.stringify(facts));
+    return typeof output.content === "string" ? output.content : JSON.stringify(output.content);
+  };
+}
+
 /** Restart events parsed from `resumed ... at step ...` log lines. */
 export function restartEvents(logText) {
   const events = [];
@@ -230,10 +245,10 @@ export async function runShift(deps) {
     if (maxItems !== undefined && processed >= maxItems) break;
     if (!budget.canSpend(0)) break;
 
-    const items = await buildItemsFn(targets, ledger, { sonar });
+    const items = await buildItemsFn(targets, ledger, { sonar, shift: config.shift });
     if (items.length === 0) {
       const gates = await mainGateStatuses(targets, sonar, { run: runDep });
-      logger.log("Patrol", `patrol: nothing to do, gates ${JSON.stringify(gates)}`);
+      logger.log("Scout", `patrol: nothing to do, gates ${JSON.stringify(gates)}`);
       await sleep(patrolIntervalMinutes * 60000);
       continue;
     }
@@ -242,7 +257,7 @@ export async function runShift(deps) {
     const target = targetByName(targets, item.target);
     const input = buildWorkflowInput({ item, target, shift: config.shift });
     const result = await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
-    if (result) processed += 1;
+    if (result && !isCrewErrorResult(result)) processed += 1;
     budget.addModelCall(2);
   }
 
@@ -273,7 +288,7 @@ export async function main(argv = process.argv.slice(2)) {
   const args = parseShiftArgs(argv);
   requireEnv(["SONAR_TOKEN", "DEEPSEEK_API_KEY"]);
 
-  const config = loadConfig();
+  const config = attachMcpConfigPath(loadConfig(), writeMcpConfig());
   const run = runWithToolDirs(config.toolDirs);
   const targets = selectTargets(config.targets, args.targets);
   const resumed = continueShift({ shiftId: args.shiftId });
@@ -284,7 +299,8 @@ export async function main(argv = process.argv.slice(2)) {
   const ledger = new Ledger();
   const sonar = new SonarClient({ token: process.env.SONAR_TOKEN });
   const budget = new Budget({ budgetUSD: config.shift.budgetUSD, ledger });
-  writeMcpConfig();
+
+  configureToolJournal();
 
   const model = crewModel(process.env);
   const workflow = buildWorkflow();
@@ -293,10 +309,7 @@ export async function main(argv = process.argv.slice(2)) {
     deps: { run, ledger, logger, budget, sonar, scan: runScan, token: process.env.SONAR_TOKEN, toolDirs: config.toolDirs },
   });
 
-  const reporter = async (facts) => {
-    const output = await app.run(reporterAgent, JSON.stringify(facts));
-    return typeof output.content === "string" ? output.content : JSON.stringify(output.content);
-  };
+  const reporter = makeReporter(app);
 
   for (const signal of ["SIGINT", "SIGTERM"]) {
     process.on(signal, () => {

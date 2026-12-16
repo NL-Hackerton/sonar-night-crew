@@ -63,6 +63,21 @@ test("factsFromLedger splits merged, human, failed and skipped and totals cost",
   assert.equal(facts.totals.durationMinutes, 60);
 });
 
+test("factsFromLedger lists crew errors separately and flips the verdict", () => {
+  const ledger = fakeLedger([
+    { issueKey: "A-1", target: "big-js", status: "merged" },
+    { issueKey: "A-2", target: "big-js", status: "crew_error", reason: "tirion missing", crewErrorAttempts: 2 },
+  ]);
+  const facts = factsFromLedger({ ledger, mainGates: [], restarts: [] });
+  assert.equal(facts.verdict, "Needs you");
+  assert.deepEqual(facts.crewErrors, [
+    { issueKey: "A-2", target: "big-js", reason: "tirion missing", attempts: 2 },
+  ]);
+  assert.equal(facts.totals.crewErrors, 1);
+  assert.match(renderMarkdown(facts), /## Crew errors/);
+  assert.match(renderHtml(facts), /Crew errors/);
+});
+
 test("factsFromLedger verdict is All clear without human or failed items", () => {
   const ledger = fakeLedger([
     { issueKey: "A-1", target: "big-js", status: "merged" },

@@ -28,6 +28,10 @@ export const SELF_REPAIR_TARGET = Object.freeze({
 
 const TERMINAL_STATUSES = new Set(["merged", "skipped", "human", "failed"]);
 
+export const MAX_CREW_ERROR_ATTEMPTS = 2;
+export const DEFAULT_COVERAGE_ITEMS_PER_TARGET = 3;
+export const MAX_COVERAGE_LINES_PER_ITEM = 30;
+
 /** True when a ledger status means the item never needs to be processed again. */
 export function isTerminal(status) {
   return TERMINAL_STATUSES.has(status);
@@ -51,9 +55,17 @@ export function issueItem(target, issue) {
   };
 }
 
-/** One coverage lane item: add tests for the file with the most uncovered lines. */
+/** A stable issue key for one coverage chunk of a file. */
+export function coverageIssueKey(file, uncoveredLines) {
+  const lines = uncoveredLines ?? [];
+  if (lines.length === 0) return `coverage:${file}`;
+  return `coverage:${file}:${lines[0]}-${lines[lines.length - 1]}`;
+}
+
+/** One coverage lane item: add tests for a chunk of uncovered lines in one file. */
 export function coverageItem(target, file, uncoveredLines) {
-  const issueKey = `coverage:${file}`;
+  const lines = uncoveredLines ?? [];
+  const issueKey = coverageIssueKey(file, lines);
   return {
     id: `${target.name}:${issueKey}`,
     lane: "coverage",
@@ -63,10 +75,32 @@ export function coverageItem(target, file, uncoveredLines) {
     ruleName: "Coverage",
     message: `add tests for uncovered lines of ${file}`,
     file,
-    line: null,
+    line: lines.length > 0 ? lines[0] : null,
     excerpt: "",
-    uncoveredLines: uncoveredLines ?? [],
+    uncoveredLines: lines,
   };
+}
+
+/** Split ascending uncovered line numbers into chunks of at most `maxLines`. */
+export function splitUncoveredLines(lines, maxLines = MAX_COVERAGE_LINES_PER_ITEM) {
+  const sorted = [...new Set(lines ?? [])]
+    .filter((line) => Number.isInteger(line) && line > 0)
+    .sort((a, b) => a - b);
+  const chunks = [];
+  for (let index = 0; index < sorted.length; index += maxLines) {
+    chunks.push(sorted.slice(index, index + maxLines));
+  }
+  return chunks;
+}
+
+/** Line numbers already covered by a merged coverage item for one target file. */
+export function mergedCoverageLines(ledger, targetName, file) {
+  const lines = new Set();
+  for (const record of ledger?.byStatus?.("merged") ?? []) {
+    if (record.target !== targetName || record.file !== file || record.lane !== "coverage") continue;
+    for (const line of record.uncoveredLines ?? []) lines.add(line);
+  }
+  return lines;
 }
 
 /** The string value of a component tree measure, or undefined. */
@@ -96,8 +130,16 @@ export function uncoveredLinesFromSources(sources) {
 }
 
 /** Drop items whose ledger state is already terminal. */
-export function filterNewItems(items, state) {
-  return (items ?? []).filter((item) => !isTerminal(state.get(item.issueKey)?.status));
+export function filterNewItems(items, state, { maxCrewErrorAttempts = MAX_CREW_ERROR_ATTEMPTS } = {}) {
+  return (items ?? []).filter((item) => {
+    const record = state.get(item.issueKey);
+    if (!record) return true;
+    if (isTerminal(record.status)) return false;
+    if (record.status === "crew_error" && (record.crewErrorAttempts ?? 0) >= maxCrewErrorAttempts) {
+      return false;
+    }
+    return true;
+  });
 }
 
 function client(deps) {
@@ -125,9 +167,11 @@ export async function selfRepairLane(deps = {}) {
   return issues.map((issue) => issueItem(SELF_REPAIR_TARGET, issue));
 }
 
-/** Coverage lane: one item per target with `coverageLane: true`, per shift. */
+/** Coverage lane: up to `coverageItemsPerTarget` chunked items per target with `coverageLane: true`. */
 export async function coverageLane(targets, deps = {}) {
   const sonar = client(deps);
+  const shift = deps.shift ?? {};
+  const perTarget = shift.coverageItemsPerTarget ?? DEFAULT_COVERAGE_ITEMS_PER_TARGET;
   const items = [];
   for (const target of targets ?? []) {
     if (target.coverageLane !== true) continue;
@@ -138,7 +182,12 @@ export async function coverageLane(targets, deps = {}) {
     const file = mostUncoveredComponent(data?.components);
     if (!file) continue;
     const sources = await sonar.sourceLines(file.key);
-    items.push(coverageItem(target, file.path, uncoveredLinesFromSources(sources)));
+    const merged = mergedCoverageLines(deps.ledger, target.name, file.path);
+    const uncovered = uncoveredLinesFromSources(sources).filter((line) => !merged.has(line));
+    const chunks = splitUncoveredLines(uncovered, MAX_COVERAGE_LINES_PER_ITEM);
+    for (const chunk of chunks.slice(0, perTarget)) {
+      items.push(coverageItem(target, file.path, chunk));
+    }
   }
   return items;
 }

@@ -168,3 +168,18 @@ test("coverage runs the tests under c8 with lcov", async () => {
   assert.deepEqual(calls[0].args.slice(0, 3), ["--yes", "c8", "--reporter=lcov"]);
   assert.ok(calls[0].args.includes("npm") && calls[0].args.includes("--call"));
 });
+
+test("coverage uses the target's explicit coverageCommand when present", async () => {
+  const calls = [];
+  const run = async (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    return okRun("covered\n");
+  };
+  const result = await coverage(
+    { cloneDir: tmp(), testCommand: "npx ava", coverageCommand: "npx --yes c8 --reporter=lcov npx ava" },
+    { run },
+  );
+  assert.equal(result.pass, true);
+  assert.equal(calls[0].cmd, "npm");
+  assert.deepEqual(calls[0].args, ["exec", "--call", "npx --yes c8 --reporter=lcov npx ava"]);
+});

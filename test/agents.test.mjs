@@ -10,6 +10,7 @@ import {
   reporterAgent,
   reporterInstructions,
   ruleGuard,
+  skipRuleGuard,
   triageAgent,
   triageInstructions,
 } from "../src/agents.mjs";
@@ -68,6 +69,18 @@ test("ruleGuard marks always-human rules HUMAN", () => {
     }),
     { decision: "HUMAN", reason: "javascript:S6534 always requires a human" },
   );
+});
+
+test("skipRuleGuard skips a rule on the target's skip list with the configured reason", () => {
+  assert.deepEqual(
+    skipRuleGuard({ ruleKey: "javascript:S7767", skipRules: ["javascript:S7767"], reason: "ES3 only" }),
+    { decision: "SKIP", reason: "ES3 only" },
+  );
+  assert.equal(skipRuleGuard({ ruleKey: "javascript:S9999", skipRules: ["javascript:S7767"] }), null);
+  assert.deepEqual(skipRuleGuard({ ruleKey: "javascript:S7767", skipRules: ["javascript:S7767"] }), {
+    decision: "SKIP",
+    reason: "javascript:S7767 is in the target's skip list",
+  });
 });
 
 test("ruleGuard defaults missing lists and tolerates non-array lists", () => {

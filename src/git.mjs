@@ -39,6 +39,16 @@ export async function ensureClone(target, deps) {
   return { cloned: false };
 }
 
+/** Run the target's install command once, when its `node_modules` is missing. */
+export async function ensureInstalled(target, deps) {
+  const run = deps.run;
+  if (!target.installCommand) return { installed: false };
+  const cloneDir = targetDir(target);
+  if (existsSync(resolve(cloneDir, "node_modules"))) return { installed: false, skipped: true };
+  assertOk(await run("npm", ["exec", "--call", target.installCommand], { cwd: cloneDir }), `install (${target.installCommand})`);
+  return { installed: true };
+}
+
 /** Reuse an existing branch or create it from `origin/main`. */
 export async function prepareBranch(target, issueKey, deps) {
   const run = deps.run;

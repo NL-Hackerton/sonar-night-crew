@@ -5,9 +5,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   CREW_REPO,
+  attachMcpConfigPath,
   createShiftId,
   continueShift,
   mainGateStatuses,
+  makeReporter,
   parseShiftArgs,
   restartEvents,
   runShift,
@@ -16,6 +18,7 @@ import {
   unfinishedCheckpoints,
   writeMcpConfig,
 } from "../src/shift.mjs";
+import { REPORTER_AGENT_ID } from "../src/agents.mjs";
 
 function tmp() {
   return mkdtempSync(join(tmpdir(), "crew-shift-"));
@@ -92,6 +95,30 @@ test("writeMcpConfig writes the file without a token", () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("attachMcpConfigPath attaches the MCP config path to the shift config", () => {
+  assert.deepEqual(attachMcpConfigPath({ shift: { budgetUSD: 3 } }, "mcp.json"), {
+    shift: { budgetUSD: 3, mcpConfigPath: "mcp.json" },
+  });
+});
+
+test("makeReporter runs the reporter agent by id and returns its text", async () => {
+  let called;
+  const app = {
+    async run(id, input) {
+      called = { id, input };
+      return { content: "narrative text" };
+    },
+  };
+  const reporter = makeReporter(app);
+  const text = await reporter({ verdict: "All clear" });
+  assert.equal(called.id, REPORTER_AGENT_ID);
+  assert.equal(JSON.parse(called.input).verdict, "All clear");
+  assert.equal(text, "narrative text");
+
+  const parts = makeReporter({ async run() { return { content: ["a", "b"] }; } });
+  assert.equal(await parts({}), JSON.stringify(["a", "b"]));
 });
 
 test("restartEvents parses resumed log lines", () => {
@@ -213,6 +240,7 @@ test("runShift processes one item, patrols, then writes and publishes the report
     assert.equal(published.length, 1);
     assert.equal(published[0].title, "Morning report 2026-01-01 (shift-1)");
     assert.equal(facts.verdict, "All clear");
+    assert.ok(logger.logs.some((log) => log.role === "Scout" && /patrol/.test(log.event)));
     assert.match(logger.logs.at(-1).event, /shift finished/);
     assert.ok(readFileSync(join(dir, "runs", "morning-report-2026-01-01.md"), "utf8").includes("# Morning report"));
   } finally {

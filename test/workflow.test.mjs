@@ -4,12 +4,14 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  CREW_ERROR_DECISION,
   DEFAULT_DIFF_CAP,
   DEFAULT_RUNS_DIR,
   buildWorkflow,
   buildWorkflowInput,
   checkpointFilePath,
   checkpointSaver,
+  configureToolJournal,
   createApp,
   createToolkit,
   diffCapFor,
@@ -17,10 +19,13 @@ import {
   fixPrompt,
   gateStatus,
   guardImpl,
+  isCrewErrorResult,
   isFixDecision,
   loadCheckpoint,
   mergeImpl,
+  nextCrewErrorAttempt,
   prepareImpl,
+  recordCrewError,
   reworkFailure,
   reworkImpl,
   runOrResume,
@@ -28,6 +33,7 @@ import {
   triagePrompt,
   verifyImpl,
 } from "../src/workflow.mjs";
+import { NOTE_AGENT_ID, REPORTER_AGENT_ID, TRIAGE_AGENT_ID } from "../src/agents.mjs";
 import { crewModel } from "../src/models.mjs";
 
 const target = {
@@ -107,9 +113,37 @@ test("diffCapFor uses the lane cap and falls back to the default", () => {
 
 test("isFixDecision recognises only FIX", () => {
   assert.equal(isFixDecision({ decision: "FIX" }), true);
-  for (const decision of ["SKIP", "HUMAN", "BUDGET", "FAILED", undefined]) {
+  for (const decision of ["SKIP", "HUMAN", "BUDGET", "FAILED", CREW_ERROR_DECISION, undefined]) {
     assert.equal(isFixDecision({ decision }), false);
   }
+});
+
+test("recordCrewError and nextCrewErrorAttempt track the retry count", () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  assert.equal(nextCrewErrorAttempt(ledger, "A-1"), 1);
+  ledger.append({ issueKey: "A-1", target: "big-js", status: "crew_error" });
+  assert.equal(nextCrewErrorAttempt(ledger, "A-1"), 2);
+
+  const result = recordCrewError({
+    item: { id: "big-js:A-1", issueKey: "A-1", target: "big-js" },
+    ledger,
+    logger,
+    role: "Fixer",
+    error: new Error("boom"),
+  });
+  assert.equal(result.decision, CREW_ERROR_DECISION);
+  assert.equal(result.crewError, true);
+  assert.equal(result.reason, "boom");
+  assert.equal(ledger.records.at(-1).crewErrorAttempts, 2);
+  assert.equal(logger.logs.at(-1).role, "Fixer");
+});
+
+test("isCrewErrorResult detects a crew error in the final workflow output", () => {
+  assert.equal(isCrewErrorResult({ output: { result: { decision: CREW_ERROR_DECISION } } }), true);
+  assert.equal(isCrewErrorResult({ output: { result: { crewError: true } } }), true);
+  assert.equal(isCrewErrorResult({ output: { result: { decision: "FIX" } } }), false);
+  assert.equal(isCrewErrorResult(null), false);
 });
 
 test("triagePrompt and fixPrompt include the lane-appropriate details", () => {
@@ -200,6 +234,16 @@ test("guardImpl defers to the model when the rule is allowed and writes ledger s
   assert.deepEqual(ledger3.records.map((r) => r.status), ["triaged", "human"]);
 });
 
+test("guardImpl skips a target skip rule before trusting the model", () => {
+  const skippedTarget = { ...target, skipRules: ["javascript:S7767"], skipRulesReason: "ES3 only" };
+  const input = buildWorkflowInput({ item: issueItem, target: skippedTarget, shift });
+  const ledger = recordingLedger();
+  const result = guardImpl({ input, triage: "FIX: do it" }, { ledger });
+  assert.equal(result.decision, "SKIP");
+  assert.equal(result.reason, "ES3 only");
+  assert.deepEqual(ledger.records.map((r) => r.status), ["triaged", "skipped"]);
+});
+
 test("prepareImpl passes non-FIX through and otherwise clones and branches", async () => {
   const passthrough = { decision: "SKIP" };
   assert.deepEqual(await prepareImpl({ input: workflowInput(), previous: passthrough }, {}), passthrough);
@@ -211,6 +255,16 @@ test("prepareImpl passes non-FIX through and otherwise clones and branches", asy
   assert.equal(result.decision, "FIX");
   assert.equal(result.branch, "nightshift/A-1");
   assert.equal(result.hasCommits, false);
+});
+
+test("prepareImpl logs the prepare step under the Fixer role", async () => {
+  const logger = recordingLogger();
+  const run = fakeRun({
+    "rev-parse --verify nightshift/A-1": () => ({ code: 128, stdout: "", stderr: "not found" }),
+  });
+  await prepareImpl({ input: workflowInput(), previous: { decision: "FIX", instruction: "x" } }, { run, logger });
+  assert.equal(logger.logs[0].role, "Fixer");
+  assert.match(logger.logs[0].event, /prepared big-js:A-1 on nightshift\/A-1/);
 });
 
 test("fixImpl passes non-FIX through and stops on budget", async () => {
@@ -265,15 +319,18 @@ test("fixImpl resets, runs Tirion and records its session and cost", async () =>
   assert.equal(ledger.records[0].usd, 0.001);
 });
 
-test("fixImpl records a failure when Tirion throws", async () => {
+test("fixImpl records a crew error when Tirion throws", async () => {
   const ledger = recordingLedger();
   const run = fakeRun();
   const result = await fixImpl(
     { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
     { ledger, run, tirion: async () => { throw new Error("boom"); } },
   );
-  assert.equal(result.decision, "FAILED");
-  assert.equal(ledger.records[0].status, "failed");
+  assert.equal(result.decision, "CREW_ERROR");
+  assert.equal(result.crewError, true);
+  assert.equal(ledger.records[0].status, "crew_error");
+  assert.equal(ledger.records[0].reason, "boom");
+  assert.equal(ledger.records[0].crewErrorAttempts, 1);
 });
 
 test("reworkFailure lists the failing checks", () => {
@@ -346,6 +403,24 @@ test("verifyImpl records failing tests without pushing a PR", async () => {
   assert.equal(result.tests, "fail");
   assert.equal(result.pr, undefined);
   assert.equal(ledger.records[0].tests, "fail");
+});
+
+test("verifyImpl runs the coverage command for coverage-lane items", async () => {
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push({ cmd, args });
+    if (cmd === "npx" && args.includes("c8")) return { code: 1, stdout: "", stderr: "coverage boom" };
+    return ok();
+  };
+  const result = await verifyImpl(
+    {
+      input: workflowInput({ ...issueItem, lane: "coverage", issueKey: "coverage:big.js:1-1", file: "big.js", uncoveredLines: [1] }),
+      previous: { decision: "FIX", instruction: "x" },
+    },
+    { run, scan: async () => { throw new Error("must not scan"); }, sonar: {} },
+  );
+  assert.equal(result.tests, "fail");
+  assert.ok(calls.some((c) => c.cmd === "npx" && c.args.includes("c8") && c.args.includes("--reporter=lcov")));
 });
 
 test("reworkImpl passes through a clean verify and reworks a failed one once", async () => {
@@ -527,6 +602,36 @@ test("runOrResume runs fresh, skips finished and resumes an unfinished checkpoin
   }
 });
 
+test("runOrResume deletes the checkpoint when a resumed run ends on a crew error", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-crewerror-"));
+  const logger = recordingLogger();
+  const calls = [];
+  const app = {
+    async runWorkflow() { calls.push("run"); return { output: { result: { decision: "CREW_ERROR" } } }; },
+    async resumeWorkflow() { calls.push("resume"); return { output: { result: { decision: "CREW_ERROR" } } }; },
+  };
+  try {
+    const input = { item: { id: "big-js:A-1" } };
+    const mid = {
+      kind: "workflow.checkpointed",
+      workflowRunId: "r2",
+      checkpoint: {
+        phase: "after_superstep",
+        completedNodeIds: ["guard"],
+        nextNodeIds: ["prepare"],
+        state: { input },
+      },
+    };
+    saveCheckpoint({ runsDir: dir, itemId: "big-js:A-1", input, event: mid, logger });
+    const result = await runOrResume(input, { app, workflow: {}, logger, runsDir: dir });
+    assert.equal(calls[0], "resume");
+    assert.equal(result.output.result.decision, "CREW_ERROR");
+    assert.equal(existsSync(checkpointFilePath(dir, "big-js:A-1")), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("buildWorkflow lays out the steps in order", () => {
   const workflow = buildWorkflow();
   assert.deepEqual(
@@ -548,6 +653,24 @@ test("createApp builds an Omega app without sending a request", () => {
   const app = createApp({ model: crewModel({}, { groq: false }) });
   assert.equal(typeof app.runWorkflow, "function");
   assert.equal(typeof app.run, "function");
+});
+
+test("createApp registers the triage, note and reporter agents", () => {
+  const app = createApp({ model: crewModel({}, { groq: false }) });
+  assert.equal(app.getAgent(TRIAGE_AGENT_ID).id, TRIAGE_AGENT_ID);
+  assert.equal(app.getAgent(NOTE_AGENT_ID).id, NOTE_AGENT_ID);
+  assert.equal(app.getAgent(REPORTER_AGENT_ID).id, REPORTER_AGENT_ID);
+});
+
+test("configureToolJournal sets a file-backed default journal once", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-journal-"));
+  try {
+    const path = join(dir, "tool-journal.json");
+    assert.equal(configureToolJournal({ path }), true);
+    assert.equal(configureToolJournal({ path }), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("DEFAULT_RUNS_DIR lives under the repo state directory", () => {
