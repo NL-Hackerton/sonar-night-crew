@@ -143,4 +143,14 @@ export class SonarClient {
     });
     return data;
   }
+
+  /** `api/measures/component` for one component's own metric values. */
+  async componentMeasures(component, metricKeys) {
+    if (!component) throw new Error("component is required");
+    const data = await this.#request("api/measures/component", {
+      component,
+      metricKeys,
+    });
+    return data;
+  }
 }

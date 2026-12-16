@@ -9,6 +9,7 @@ import {
   runScan,
   runTests,
   coverage,
+  analyze,
 } from "../src/scanner.mjs";
 
 function tmp() {
@@ -181,4 +182,76 @@ test("coverage uses the target's explicit coverageCommand when present", async (
   assert.equal(result.pass, true);
   assert.equal(calls[0].cmd, "npx");
   assert.deepEqual(calls[0].args, ["--yes", "c8", "--reporter=lcov", "npx", "ava"]);
+});
+
+test("analyze runs coverage then scans main with the lcov report path", async () => {
+  const dir = tmp();
+  mkdirSync(join(dir, ".scannerwork"), { recursive: true });
+  writeFileSync(join(dir, ".scannerwork", "report-task.txt"), "ceTaskId=abc\n");
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push({ cmd, args });
+    return okRun("ok\n");
+  };
+  try {
+    const result = await analyze(
+      { cloneDir: dir, sonarProjectKey: "proj", sources: "src", tests: "test", testCommand: "node test" },
+      {},
+      { run, token: "tok" },
+    );
+    assert.equal(result.ok, true);
+    const scan = calls.find((c) => c.args.includes("@sonar/scan@5.1.0"));
+    assert.ok(scan);
+    assert.ok(scan.args.includes("-Dsonar.javascript.lcov.reportPaths=coverage/lcov.info"));
+    assert.ok(!scan.args.includes("-Dsonar.pullrequest.key"));
+    assert.ok(calls.some((c) => c.cmd === "npx" && c.args.includes("c8")));
+    assert.ok(calls.findIndex((c) => c.args.includes("c8")) < calls.findIndex((c) => c.args.includes("@sonar/scan@5.1.0")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("analyze scans without the lcov path and logs when main coverage fails", async () => {
+  const dir = tmp();
+  const logs = [];
+  const scanCalls = [];
+  const run = async (cmd, args) => {
+    if (cmd === "npx" && args.includes("c8")) return { code: 1, stdout: "", stderr: "coverage boom" };
+    if (args.includes("@sonar/scan@5.1.0")) scanCalls.push(args);
+    return okRun("scan ok\n");
+  };
+  const logger = { log(role, event) { logs.push({ role, event }); } };
+  try {
+    const result = await analyze(
+      { cloneDir: dir, sonarProjectKey: "proj", sources: "src", tests: "test", testCommand: "node test" },
+      {},
+      { run, token: "tok", logger },
+    );
+    assert.equal(result.ok, true);
+    assert.equal(logs.length, 1);
+    assert.equal(logs[0].event, "main analysis without coverage: coverage boom");
+    assert.equal(scanCalls.length, 1);
+    assert.ok(!scanCalls[0].some((arg) => arg.startsWith("-Dsonar.javascript.lcov.reportPaths")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("runScan omits the lcov path when the option is null", async () => {
+  const dir = tmp();
+  let captured;
+  const run = async (cmd, args) => {
+    captured = args;
+    return okRun("");
+  };
+  try {
+    await runScan(
+      { cloneDir: dir, sonarProjectKey: "p", sources: "s", tests: "t" },
+      { lcovPath: null },
+      { run, token: "tok" },
+    );
+    assert.ok(!captured.some((arg) => arg.startsWith("-Dsonar.javascript.lcov.reportPaths")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -11,6 +11,7 @@ import {
   createShiftId,
   continueShift,
   ensureBaselines,
+  ensureMainAnalyses,
   formatClock,
   loadBaselines,
   mainGateStatuses,
@@ -246,6 +247,109 @@ test("ensureBaselines runs once per shift and blocks a failing target", async ()
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("ensureMainAnalyses skips a target that already has a main analysis", async () => {
+  const analyze = async () => { throw new Error("must not analyse"); };
+  const sonar = { async qualityGate() { return { projectStatus: { status: "OK" } }; } };
+  await ensureMainAnalyses({ targets: [target], sonar, logger: {}, analyze, run: async () => ({ code: 0, stdout: "", stderr: "" }), token: "t" });
+});
+
+test("ensureMainAnalyses runs a baseline once and stops when the gate is computed", async () => {
+  const calls = [];
+  const statuses = ["NONE", "OK"];
+  const sonar = {
+    async qualityGate() { return { projectStatus: { status: statuses.shift() } }; },
+    async waitForTask(id) { calls.push(`wait ${id}`); },
+  };
+  const logs = [];
+  const logger = { log(role, event) { logs.push({ role, event }); } };
+  const analyze = async () => { calls.push("analyze"); return { ceTaskId: "t1" }; };
+  await ensureMainAnalyses({ targets: [target], sonar, logger, analyze, run: async () => ({ code: 0, stdout: "", stderr: "" }), token: "t" });
+  assert.equal(calls.filter((c) => c === "analyze").length, 1);
+  assert.equal(calls.filter((c) => c === "wait t1").length, 1);
+  assert.ok(logs.some((log) => log.event === "baseline analysis for big-js"));
+});
+
+test("ensureMainAnalyses re-analyses once when the first scan still leaves the gate NONE", async () => {
+  const calls = [];
+  const statuses = ["NONE", "NONE", "OK"];
+  const sonar = {
+    async qualityGate() { return { projectStatus: { status: statuses.shift() } }; },
+    async waitForTask() {},
+  };
+  const analyze = async () => { calls.push("analyze"); return { ceTaskId: "t1" }; };
+  const logger = { log() {} };
+  await ensureMainAnalyses({ targets: [target], sonar, logger, analyze, run: async () => ({ code: 0, stdout: "", stderr: "" }), token: "t" });
+  assert.equal(calls.filter((c) => c === "analyze").length, 2);
+});
+
+test("runShift runs a baseline analysis for a target with no main analysis", async () => {
+  const dir = tmp();
+  try {
+    const ledger = { currentState: () => new Map(), all: () => [], append() {} };
+    const logger = { logs: [], log(role, event, data = {}) { this.logs.push({ role, event, data }); } };
+    const statuses = ["NONE", "OK"];
+    const sonar = {
+      async qualityGate() { return { projectStatus: { status: statuses.shift() ?? "OK" } }; },
+      async waitForTask() {},
+    };
+    const analyzed = [];
+    const analyze = async () => { analyzed.push(true); return { ceTaskId: "t1" }; };
+    const budget = { canSpend: () => true, addModelCall() {} };
+    const app = {
+      async runWorkflow() { return { status: "success" }; },
+      async resumeWorkflow() { return { status: "success" }; },
+    };
+
+    await runShift({
+      config: { shift: { mcpConfigPath: "mcp.json", tirionTimeoutSeconds: 60, diffCaps: {} } },
+      targets: [target],
+      ledger,
+      logger,
+      sonar,
+      budget,
+      app,
+      workflow: {},
+      reporter: async () => "narrative",
+      runsDir: join(dir, "state", "runs"),
+      reportDir: join(dir, "runs"),
+      stateDir: join(dir, "state"),
+      shiftId: "smoke-1",
+      startedAt: "2026-01-01T00:00:00Z",
+      minutes: null,
+      maxItems: 0,
+      patrolIntervalMinutes: 1,
+      repo: CREW_REPO,
+      run: async () => ({ code: 0, stdout: "", stderr: "" }),
+      analyze,
+      token: "t",
+      buildItemsFn: async () => [],
+      publish: async () => { throw new Error("must not publish"); },
+    });
+
+    assert.equal(analyzed.length, 1);
+    assert.ok(logger.logs.some((log) => log.event === "baseline analysis for big-js"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("ensureMainAnalyses treats an unreadable gate as needing a baseline", async () => {
+  const calls = [];
+  let qualityGates = 0;
+  const sonar = {
+    async qualityGate() {
+      qualityGates += 1;
+      if (qualityGates === 1) throw new Error("not found");
+      return { projectStatus: { status: "OK" } };
+    },
+    async waitForTask() {},
+  };
+  const analyze = async () => { calls.push("analyze"); return { ceTaskId: "t1" }; };
+  const logger = { log() {} };
+  await ensureMainAnalyses({ targets: [target], sonar, logger, analyze, run: async () => ({ code: 0, stdout: "", stderr: "" }), token: "t" });
+  assert.equal(calls.length, 1);
 });
 
 test("runShift processes one item, patrols, then writes and publishes the report", async () => {

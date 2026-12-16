@@ -67,7 +67,7 @@ function resultOf(result) {
 }
 
 /** Run `npx @sonar/scan` in the target and read its report-task file. */
-export async function runScan(target, { pullRequest } = {}, deps) {
+export async function runScan(target, { pullRequest, lcovPath } = {}, deps) {
   const run = deps.run;
   const token = deps.token ?? process.env.SONAR_TOKEN;
   if (typeof token !== "string" || token.length === 0) {
@@ -75,6 +75,7 @@ export async function runScan(target, { pullRequest } = {}, deps) {
   }
 
   const cloneDir = resolve(target.cloneDir);
+  const effectiveLcovPath = lcovPath === undefined ? (target.lcovPath ?? "coverage/lcov.info") : lcovPath;
   const args = [
     "--yes",
     "@sonar/scan@5.1.0",
@@ -84,7 +85,7 @@ export async function runScan(target, { pullRequest } = {}, deps) {
       sources: target.sources,
       tests: target.tests,
       exclusions: target.exclusions,
-      lcovPath: target.lcovPath ?? "coverage/lcov.info",
+      lcovPath: effectiveLcovPath,
       pullRequest,
     }),
   ];
@@ -144,4 +145,20 @@ export async function coverage(target, deps) {
     { cwd: cloneDir },
   );
   return resultOf(result);
+}
+
+/**
+ * Run the target's coverage command, then scan it. The coverage report path is
+ * passed to the scanner only when coverage succeeded; a main-branch analysis
+ * still runs without it and logs why, so a merge (or a first-time baseline) is
+ * always analysed. Both the pull-request verifier and the main re-analysis build
+ * their scan through the shared `runScan`, so the two modes cannot diverge.
+ */
+export async function analyze(target, { pullRequest } = {}, deps) {
+  const cov = await coverage(target, deps);
+  const lcovPath = cov.pass ? (target.lcovPath ?? "coverage/lcov.info") : null;
+  if (!cov.pass && !pullRequest) {
+    deps.logger?.log(deps.role ?? "Merger", `main analysis without coverage: ${cov.tail}`);
+  }
+  return runScan(target, { pullRequest, lcovPath }, deps);
 }

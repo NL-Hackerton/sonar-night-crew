@@ -10,6 +10,7 @@
   "scripts": {
     "test": "c8 --reporter=lcov --reporter=text node --test test/",
     "shift": "node src/shift.mjs",
+    "analyze": "node scripts/analyze.mjs",
     "sonar": "node scripts/sonar-scan.mjs",
     "report": "node scripts/report.mjs"
   },

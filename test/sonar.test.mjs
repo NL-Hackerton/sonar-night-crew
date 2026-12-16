@@ -150,6 +150,22 @@ test("componentTree requests file measures", async () => {
   await assert.rejects(client.componentTree({}), /component/);
 });
 
+test("componentMeasures requests one component's measures", async () => {
+  const client = new SonarClient({
+    token: "t",
+    fetch: async (url) => {
+      const u = new URL(url);
+      assert.equal(u.pathname, "/api/measures/component");
+      assert.equal(u.searchParams.get("component"), "proj");
+      assert.equal(u.searchParams.get("metricKeys"), "coverage,uncovered_lines");
+      return jsonResponse({ component: { measures: [{ metric: "coverage", value: "98.7" }] } });
+    },
+  });
+  const data = await client.componentMeasures("proj", "coverage,uncovered_lines");
+  assert.equal(data.component.measures[0].metric, "coverage");
+  await assert.rejects(client.componentMeasures(undefined, "coverage"), /component/);
+});
+
 test("client throws when the token is missing", () => {
   assert.throws(() => new SonarClient({ token: "" }), /SONAR_TOKEN/);
 });

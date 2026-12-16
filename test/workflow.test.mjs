@@ -648,18 +648,25 @@ test("mergeImpl passes non-FIX through and merges a green PR", async () => {
     calls.push([cmd, ...args].join(" "));
     return ok();
   };
-  const scan = async () => ({ ceTaskId: "task3" });
+  let analyzed;
+  const analyze = async (t, opts, deps) => {
+    analyzed = { t, opts, deps };
+    return { ceTaskId: "task3" };
+  };
   const sonar = { async waitForTask() {} };
   const result = await mergeImpl(
     {
       input: workflowInput(),
       previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "pass", withinCap: true, gate: "OK", tirion: { sessionId: "s1", usd: 0.001 } },
     },
-    { ledger, run, scan, sonar, token: "tok" },
+    { ledger, run, analyze, sonar, token: "tok" },
   );
   assert.equal(result.merged, true);
   assert.equal(ledger.records[0].status, "merged");
   assert.equal(ledger.records[0].sessionId, "s1");
+  assert.equal(analyzed.opts.pullRequest, undefined);
+  assert.equal(analyzed.deps.token, "tok");
+  assert.equal(analyzed.deps.run, run);
   assert.ok(calls.indexOf("gh pr ready 7") < calls.indexOf("gh pr merge 7 --squash --delete-branch"));
 });
 

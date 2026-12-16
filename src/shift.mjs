@@ -30,7 +30,7 @@ import {
   reportTitle,
   writeReportFiles,
 } from "./report.mjs";
-import { runScan, runTests } from "./scanner.mjs";
+import { analyze, runScan, runTests } from "./scanner.mjs";
 import { SonarClient } from "./sonar.mjs";
 import {
   DEFAULT_RUNS_DIR,
@@ -299,6 +299,36 @@ export async function mainGateStatuses(targets, sonar, deps = {}) {
   return results;
 }
 
+/**
+ * At shift start, run a main analysis for every target whose project has no
+ * analysis on `main` yet (the gate is `NONE` or no measures came back).
+ * SonarQube computes the gate from the second analysis, so run it again when
+ * the first one still leaves the gate `NONE`. This gives the Scout issues to
+ * read on the very first shift for a target.
+ */
+export async function ensureMainAnalyses({ targets, sonar, logger, analyze: analyzeDep, run, token } = {}) {
+  for (const target of targets ?? []) {
+    let status;
+    try {
+      status = gateStatus(await sonar.qualityGate({ projectKey: target.sonarProjectKey }));
+    } catch {
+      status = "NONE";
+    }
+    if (status !== "NONE" && status !== undefined) continue;
+    logger?.log("Scout", `baseline analysis for ${target.name}`);
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      const result = await analyzeDep(target, {}, { run, token, logger, role: "Scout" });
+      if (result?.ceTaskId) await sonar.waitForTask(result.ceTaskId);
+      try {
+        status = gateStatus(await sonar.qualityGate({ projectKey: target.sonarProjectKey }));
+      } catch {
+        break;
+      }
+      if (status !== "NONE" && status !== undefined) break;
+    }
+  }
+}
+
 /** The `HH:MM` clock for a pacing log line (local time). */
 export function formatClock(date = new Date()) {
   const hh = String(date.getHours()).padStart(2, "0");
@@ -335,6 +365,8 @@ export async function runShift(deps) {
     minMinutesBetweenFixes = DEFAULT_MINUTES_BETWEEN_FIXES,
     repo = CREW_REPO,
     run: runDep = procRun,
+    analyze: analyzeDep,
+    token,
     buildItemsFn = buildItems,
     drillPauseStepId = process.env.NIGHTSHIFT_DRILL_PAUSE,
   } = deps;
@@ -347,6 +379,7 @@ export async function runShift(deps) {
   }
 
   const baselineBlocked = await ensureBaselines({ targets, ledger, logger, run: runDep, shiftId, stateDir });
+  await ensureMainAnalyses({ targets, sonar, logger, analyze: analyzeDep, run: runDep, token });
 
   for (;;) {
     if (deadline !== null && now() >= deadline) break;
@@ -429,7 +462,7 @@ export async function main(argv = process.argv.slice(2)) {
   const workflow = buildWorkflow();
   const app = createApp({
     model,
-    deps: { run, ledger, logger, budget, sonar, scan: runScan, token: process.env.SONAR_TOKEN, toolDirs: config.toolDirs },
+    deps: { run, ledger, logger, budget, sonar, scan: runScan, analyze, token: process.env.SONAR_TOKEN, toolDirs: config.toolDirs },
   });
 
   const reporter = makeReporter(app);
@@ -452,6 +485,8 @@ export async function main(argv = process.argv.slice(2)) {
     workflow,
     reporter,
     run,
+    analyze,
+    token: process.env.SONAR_TOKEN,
     shiftId,
     startedAt: resumed.startedAt,
     minutes: args.minutes ?? config.shift.shiftLengthMinutes,

@@ -600,7 +600,7 @@ export async function mergeImpl({ input, previous }, deps = {}) {
       usd: previous.tirion?.usd,
     });
     logger?.log("Merger", `merged ${item.id}`);
-    const mainScan = await deps.scan(target, {}, { run, token: deps.token });
+    const mainScan = await deps.analyze(target, {}, { run, token: deps.token, logger });
     if (mainScan?.ceTaskId) await sonar.waitForTask(mainScan.ceTaskId);
     return { ...previous, merged: true };
   }
