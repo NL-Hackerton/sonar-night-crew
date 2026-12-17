@@ -7,6 +7,7 @@ import { DEFAULT_TOOL_DIRS, loadConfig } from "../src/config.mjs";
 import { loadEnv, requireEnv } from "../src/env.mjs";
 import { ensureClone } from "../src/git.mjs";
 import { redact } from "../src/log.mjs";
+import { safeEnv } from "../src/proc.mjs";
 import { lastLines } from "../src/scanner.mjs";
 import { selectTargets, writeMcpConfig } from "../src/shift.mjs";
 import { runTirion } from "../src/tirion.mjs";
@@ -15,7 +16,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_DIR = resolve(ROOT, "state", "diag", "ready");
 
 function git(args, cwd) {
-  const result = spawnSync("git", args, { cwd, encoding: "utf8" });
+  // Same fixed tool PATH as every other crew command, never the caller's PATH.
+  const result = spawnSync("git", args, { cwd, encoding: "utf8", env: safeEnv({}, DEFAULT_TOOL_DIRS) });
   if (result.status !== 0) {
     const detail = (result.stderr || result.stdout || "").trim();
     throw new Error(`git ${args.join(" ")} failed: ${detail}`);
