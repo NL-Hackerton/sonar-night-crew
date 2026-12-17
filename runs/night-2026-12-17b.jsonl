@@ -1,0 +1,876 @@
+{"ts":"2026-12-16T23:26:32.639Z","shiftId":"night-2026-12-17b","role":"Shift","event":"shift started","startedAt":"2026-12-16T23:26:32.638Z","restarts":0}
+{"ts":"2026-12-16T23:26:32.649Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"resumed bignumber-js:AaKBIGlJS4BhAzsQvY4S at step fix (completed: triage, guard, prepare)","itemId":"bignumber-js:AaKBIGlJS4BhAzsQvY4S","completed":["triage","guard","prepare"],"next":["fix"]}
+{"ts":"2026-12-16T23:26:32.649Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"skipped triage: already done before the restart"}
+{"ts":"2026-12-16T23:26:32.650Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"skipped guard: already done before the restart"}
+{"ts":"2026-12-16T23:26:32.650Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"skipped prepare: already done before the restart"}
+{"ts":"2026-12-16T23:26:32.660Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next []"}
+{"ts":"2026-12-16T23:26:33.263Z","shiftId":"night-2026-12-17b","role":"Scout","event":"baseline big-js: fail"}
+{"ts":"2026-12-16T23:26:33.264Z","shiftId":"night-2026-12-17b","role":"Scout","event":"baseline tests fail for big-js: node:internal/modules/cjs/loader:1607\n  throw err;\n  ^\n\nError: Cannot find module '/Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/big-js/test/runner.js'\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.14.0\n"}
+{"ts":"2026-12-16T23:26:34.348Z","shiftId":"night-2026-12-17b","role":"Scout","event":"baseline bignumber-js: pass"}
+{"ts":"2026-12-16T23:26:36.923Z","shiftId":"night-2026-12-17b","role":"Scout","event":"baseline chancejs: pass"}
+{"ts":"2026-12-16T23:26:42.079Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"resumed bignumber-js:AaKBIGlJS4BhAzsQvY4S at step  (completed: triage, guard, prepare)","itemId":"bignumber-js:AaKBIGlJS4BhAzsQvY4S","completed":["triage","guard","prepare"],"next":[]}
+{"ts":"2026-12-16T23:26:42.079Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"skipped triage: already done before the restart"}
+{"ts":"2026-12-16T23:26:42.079Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"skipped guard: already done before the restart"}
+{"ts":"2026-12-16T23:26:42.080Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"skipped prepare: already done before the restart"}
+{"ts":"2026-12-16T23:28:43.024Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed bignumber-js:AaKBIGlJS4BhAzsQvY4S session sess_22827f355d522cfd $0.020642"}
+{"ts":"2026-12-16T23:28:43.064Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:29:29.651Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified bignumber-js:AaKBIGlJS4BhAzsQvY4S","tests":"pass","gate":"OK","pr":2}
+{"ts":"2026-12-16T23:29:29.661Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:29:29.670Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:29:37.285Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged bignumber-js:AaKBIGlJS4BhAzsQvY4S"}
+{"ts":"2026-12-16T23:30:52.369Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:30:52.871Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:30:52.875Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:30:52.876Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:30:52.877Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 08:36"}
+{"ts":"2026-12-16T23:36:58.400Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:36:59.028Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:36:59.035Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4N: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:36:59.039Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:36:59.044Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:36:59.046Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:36:59.049Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:36:59.052Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:36:59.054Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:00.221Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:00.222Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:00.223Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:04.383Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:04.791Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:04.796Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4O: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:04.800Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:04.805Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:04.810Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:04.813Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:04.816Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:04.819Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:05.269Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:05.272Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:05.275Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:10.340Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:10.819Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:10.826Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4a: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:10.830Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:10.836Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:10.842Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:10.844Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:10.848Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:10.851Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:11.345Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:11.349Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:11.350Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:15.452Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:17.113Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:17.115Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4e: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:17.117Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:17.119Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:17.122Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:17.125Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:17.128Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:17.130Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:17.617Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:17.618Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:17.621Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:21.711Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:22.286Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:22.289Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4f: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:22.290Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:22.293Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:22.296Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:22.299Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:22.301Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:22.304Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:22.758Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:22.760Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:22.762Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:26.780Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:27.292Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:27.296Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4g: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:27.300Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:27.306Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:27.311Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:27.314Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:27.316Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:27.319Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:27.750Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:27.752Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:27.754Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:31.803Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:32.171Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:32.176Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4h: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:32.180Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:32.186Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:32.192Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:32.196Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:32.199Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:32.202Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:32.691Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:32.693Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:32.695Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:36.754Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:37.247Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:37.254Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY39: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:37.259Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:37.266Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:37.271Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:37.275Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:37.278Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:37.281Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:37.678Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:37.680Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:37.682Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:41.644Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:42.094Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:42.098Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY3-: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:37:42.101Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:42.104Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:42.107Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:42.109Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:42.112Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:42.115Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:42.547Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:42.549Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:42.551Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:46.515Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:46.927Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:46.932Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4A: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:37:46.936Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:46.942Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:46.948Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:46.953Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:46.956Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:46.959Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:47.386Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:47.389Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:47.391Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:51.284Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:51.672Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:51.679Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4K: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:37:51.683Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:51.690Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:37:51.695Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:37:51.698Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:37:51.701Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:37:51.703Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:37:52.218Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:37:52.220Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:52.222Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:37:56.421Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:37:56.887Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:37:56.894Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGjMS4BhAzsQvY37: FIX","decision":"FIX","reason":"Add `var ` before the `count` declaration on line 74 (inside the inline script in test/test.html) to make it explicit, changing nothing else."}
+{"ts":"2026-12-16T23:37:56.898Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:37:57.688Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared bignumber-js:AaKBIGjMS4BhAzsQvY37 on nightshift/AaKBIGjMS4BhAzsQvY37","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T23:37:57.690Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:38:04.241Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed bignumber-js:AaKBIGjMS4BhAzsQvY37 session sess_accb2a4920a48067 $0.001382"}
+{"ts":"2026-12-16T23:38:04.278Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:38:56.995Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified bignumber-js:AaKBIGjMS4BhAzsQvY37","tests":"pass","gate":"OK","pr":3}
+{"ts":"2026-12-16T23:38:57.002Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:38:57.011Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:39:04.313Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged bignumber-js:AaKBIGjMS4BhAzsQvY37"}
+{"ts":"2026-12-16T23:39:53.262Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:39:53.992Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:39:53.996Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:39:53.998Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:39:53.998Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 08:45"}
+{"ts":"2026-12-16T23:45:58.708Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:45:59.395Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:45:59.399Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY38: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:45:59.404Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:45:59.409Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:45:59.415Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:45:59.418Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:45:59.421Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:45:59.424Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:45:59.773Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:45:59.776Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:45:59.777Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:04.859Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:05.348Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:05.352Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4T: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:05.356Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:05.362Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:05.368Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:05.370Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:05.373Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:05.376Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:05.808Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:05.810Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:05.811Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:10.788Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:11.238Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:11.245Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4Q: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:11.249Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:11.256Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:11.260Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:11.262Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:11.265Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:11.268Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:11.884Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:11.885Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:11.887Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:16.262Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:18.037Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:18.039Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4R: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:18.041Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:18.045Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:18.047Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:18.050Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:18.053Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:18.055Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:18.470Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:18.473Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:18.474Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:24.405Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:24.841Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:24.845Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4Y: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:24.849Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:24.856Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:24.862Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:24.865Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:24.868Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:24.872Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:25.406Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:25.408Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:25.409Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:30.476Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:30.954Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:30.961Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4c: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:30.965Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:30.971Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:30.975Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:30.978Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:30.981Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:30.984Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:31.377Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:31.380Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:31.381Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:36.388Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:37.471Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:37.473Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4d: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:37.475Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:37.477Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:37.479Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:37.482Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:37.484Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:37.488Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:37.890Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:37.893Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:37.895Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:43.316Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:44.008Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:44.014Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4l: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:44.018Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:44.024Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:44.028Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:44.031Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:44.034Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:44.037Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:44.498Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:44.500Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:44.501Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:48.521Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:49.124Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:49.128Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4U: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:49.131Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:49.136Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:49.142Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:49.146Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:49.148Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:49.151Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:49.637Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:49.639Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:49.641Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:54.184Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:46:54.768Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:46:54.773Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4V: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:46:54.776Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:46:54.783Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:46:54.788Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:46:54.790Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:46:54.793Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:46:54.795Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:46:55.214Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:46:55.216Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:46:55.218Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:01.064Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:01.516Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:01.523Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4W: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:47:01.536Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:01.541Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:01.546Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:01.550Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:01.553Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:01.556Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:01.990Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:01.993Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:01.994Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:06.526Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:07.343Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:07.349Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4X: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:47:07.352Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:07.358Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:07.361Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:07.364Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:07.367Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:07.370Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:07.802Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:07.806Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:07.808Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:13.703Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:14.177Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:14.182Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4Z: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:47:14.186Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:14.192Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:14.197Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:14.200Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:14.202Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:14.205Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:14.654Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:14.656Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:14.658Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:18.407Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:18.927Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:18.931Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4b: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:47:18.936Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:18.943Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:18.949Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:18.954Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:18.957Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:18.960Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:19.522Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:19.524Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:19.525Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:24.529Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:24.932Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:24.936Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4i: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:47:24.939Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:24.963Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:24.966Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:24.968Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:24.971Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:24.973Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:25.426Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:25.428Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:25.430Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:30.944Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:31.531Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:31.536Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4j: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:47:31.541Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:31.546Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:31.552Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:31.555Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:31.558Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:31.561Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:32.025Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:32.027Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:32.028Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:36.799Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:37.250Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:37.256Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4k: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:47:37.260Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:37.266Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:37.271Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:37.275Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:37.278Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:37.280Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:37.733Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:37.736Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:37.736Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:41.833Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:42.399Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:42.404Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY3_: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:47:42.407Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:42.413Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:42.417Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:42.420Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:42.422Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:42.425Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:42.802Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:42.804Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:42.805Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:46.511Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:46.981Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:46.986Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4B: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:47:46.990Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:46.996Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:47.002Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:47.006Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:47.009Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:47.012Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:47.405Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:47.406Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:47.408Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:52.633Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:47:52.986Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:47:52.993Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4C: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:47:52.998Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:47:53.004Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:47:53.010Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:47:53.012Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:47:53.015Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:47:53.018Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:47:53.381Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:47:53.383Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:47:53.385Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:00.163Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:00.641Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:00.646Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4D: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:00.649Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:00.655Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:00.661Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:00.667Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:00.670Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:00.673Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:01.015Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:01.016Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:01.018Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:05.828Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:06.214Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:06.221Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4E: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:06.226Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:06.232Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:06.238Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:06.241Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:06.244Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:06.247Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:06.622Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:06.624Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:06.626Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:12.134Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:12.520Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:12.526Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4F: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:12.530Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:12.536Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:12.542Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:12.546Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:12.549Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:12.551Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:13.188Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:13.190Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:13.192Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:18.404Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:18.824Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:18.829Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4G: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:18.833Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:18.838Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:18.844Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:18.850Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:18.855Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:18.859Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:19.374Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:19.377Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:19.379Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:23.968Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:24.321Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:24.326Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4H: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:24.330Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:24.337Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:24.345Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:24.348Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:24.351Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:24.354Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:24.789Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:24.791Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:24.792Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:29.887Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:30.345Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:30.350Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4I: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:30.354Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:30.361Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:30.367Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:30.372Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:30.374Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:30.377Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:30.735Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:30.737Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:30.739Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:36.843Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:37.334Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:37.341Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4J: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:37.345Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:37.351Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:37.356Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:37.360Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:37.363Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:37.367Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:37.739Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:37.741Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:37.743Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:43.213Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:43.615Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:43.621Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged bignumber-js:AaKBIGkrS4BhAzsQvY4L: SKIP","decision":"SKIP","reason":"javascript:S6534 is not on the allow-list"}
+{"ts":"2026-12-16T23:48:43.627Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:43.633Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:43.637Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:48:43.641Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:48:43.645Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:48:43.648Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:48:44.019Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:48:44.021Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:44.022Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:48:49.489Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:48:49.880Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:48:49.885Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZM: FIX","decision":"FIX","reason":"In chance.js line 1072, replace `parseInt(` with `Number.parseInt(` (the call has no radix change needed; keep arguments identical)."}
+{"ts":"2026-12-16T23:48:49.890Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:48:50.463Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZM on nightshift/AaKApGLJzvkN8GK5D8ZM","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T23:48:50.465Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:48:57.660Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZM session sess_a42e38ac3d0dfa32 $0.001263"}
+{"ts":"2026-12-16T23:48:57.696Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:49:36.166Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZM","tests":"pass","gate":"OK","pr":8}
+{"ts":"2026-12-16T23:49:36.172Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:49:36.181Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:49:44.472Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZM"}
+{"ts":"2026-12-16T23:50:22.937Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:50:23.661Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:50:23.663Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:50:23.664Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:50:23.665Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 08:56"}
+{"ts":"2026-12-16T23:56:28.859Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:56:29.358Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:56:29.364Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZR: FIX","decision":"FIX","reason":"On line 1402 of chance.js, replace `parseInt(...)` with `Number.parseInt(...)`, keeping arguments and behaviour identical."}
+{"ts":"2026-12-16T23:56:29.368Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:56:29.931Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZR on nightshift/AaKApGLJzvkN8GK5D8ZR","reused":true,"hasCommits":false}
+{"ts":"2026-12-16T23:56:29.933Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:56:37.489Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZR session sess_0cb5a0c878bccaa7 $0.001409"}
+{"ts":"2026-12-16T23:56:37.534Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:57:16.522Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZR","tests":"pass","gate":"OK","pr":9}
+{"ts":"2026-12-16T23:57:16.526Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:57:16.534Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:57:25.310Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZR"}
+{"ts":"2026-12-16T23:58:02.701Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:58:03.240Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:58:03.243Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:58:03.244Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:58:03.245Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:04"}
+{"ts":"2026-12-17T00:04:08.052Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:04:08.692Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:04:08.696Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX","decision":"FIX","reason":"In chance.js line 1095, replace `parseInt(` with `Number.parseInt(` (keep the radix argument and all else identical)."}
+{"ts":"2026-12-17T00:04:08.698Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:04:09.265Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:04:09.267Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:04:32.340Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZP exit 1: tirion: session sess_ebef2a7964d9d56e"}
+{"ts":"2026-12-17T00:04:32.340Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZP: tirion failed exit 1: tirion: session sess_ebef2a7964d9d56e","stderr":"tirion: session sess_ebef2a7964d9d56e\ntool: read_slice, chance.js\ntool: apply_patch, chance.js\ntool: shell, npx ava 2>&1 | tail -30\ntool: shell, npx eslint chance.js 2>&1 | tail -20; echo \"eslint_exit=${PIPESTATUS[0]}\"\ntool: shell, npx eslint chance.js 2>&1 | grep -n '1095' || echo \"no lint error on line 1095\"\ntool: shell, git diff --stat -- chance.js && git diff -U0 -- chance.js\ntool: shell, git show HEAD:chance.js > /tmp/chance_head.js && npx eslint --no-ignore --rulesdir . /tmp/chance_head.js 2>&1 | tail -3; echo \"head_eslint_exit=$?\"\npermission: shell, allowed once without asking\ntool: shell, npx eslint --stdin --stdin-filename chance.js < <(git show HEAD:chance.js) 2>&1 | tail -3; echo \"head_stdin_eslint_exit=${PIPESTATUS[0]}\"\ntool: shell, npx eslint --no-ignore --rulesdir . /tmp/chance_head.js 2>&1 | head -20\ntool: shell, npx eslint --no-ignore --rulesdir . /tmp/chance_head.js 2>/dev/null > /tmp/eslint_tmp_out.txt; echo \"exit=$?\"; tail -5 /tmp/eslint_tmp_out.txt\ntirion: incomplete after 22s, 10 tool calls, 3 failed, 1 file, deepseek-v4-flash, 177,150 input and 3,529 output tokens, $0.003917, session sess_ebef2a7964d9d56e\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `npx eslint --no-ignore --rulesdir . /tmp/chance_head.js` still fails, continue it in the session with `tirion --resume sess_ebef2a7964d9d56e`\n"}
+{"ts":"2026-12-17T00:04:32.342Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:04:32.344Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:04:32.347Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:04:32.349Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:04:32.926Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:04:32.927Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:04:32.928Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:04:32.929Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:10"}
+{"ts":"2026-12-17T00:10:37.959Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:10:38.547Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:10:38.553Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX","decision":"FIX","reason":"In chance.js line 1095, replace `parseInt` with `Number.parseInt` (same arguments, no other changes)."}
+{"ts":"2026-12-17T00:10:38.556Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:10:39.120Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:10:39.121Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:10:46.138Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZP session sess_7180366b9af774e6 $0.001415"}
+{"ts":"2026-12-17T00:10:46.175Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:11:30.785Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZP","tests":"pass","gate":"OK","pr":10}
+{"ts":"2026-12-17T00:11:30.792Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:11:30.799Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:11:37.979Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZP"}
+{"ts":"2026-12-17T00:12:13.918Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:12:14.430Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:12:14.435Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:12:14.437Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:12:14.437Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:18"}
+{"ts":"2026-12-17T00:18:19.098Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:18:19.825Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:18:19.830Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZQ: FIX","decision":"FIX","reason":"In chance.js line 1324, remove the extraneous argument passed to the zero-argument function call (typically an error callback such as `function(){}` passed to `oneOf`/`pickone` or a similar helper); keep the call and the surrounding code otherwise unchanged, and do not alter the public API or random behaviour."}
+{"ts":"2026-12-17T00:18:19.835Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:18:20.433Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZQ on nightshift/AaKApGLJzvkN8GK5D8ZQ","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:18:20.434Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:19:20.859Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZQ session sess_c376ecee33ceb797 $0.011349"}
+{"ts":"2026-12-17T00:19:20.896Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:19:59.272Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZQ","tests":"pass","gate":"OK","pr":11}
+{"ts":"2026-12-17T00:19:59.278Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:19:59.284Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:20:06.698Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZQ"}
+{"ts":"2026-12-17T00:20:42.602Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:20:43.139Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:20:43.142Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:20:43.143Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:20:43.144Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:26"}
+{"ts":"2026-12-17T00:26:48.434Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:26:48.922Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:26:48.927Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Zc: FIX","decision":"FIX","reason":"In chance.js line 11689, add `var ` (or `const`, matching surrounding declarations in that file) before the declaration of `chance` so it is explicit, touching nothing else."}
+{"ts":"2026-12-17T00:26:48.932Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:26:49.494Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Zc on nightshift/AaKApGLJzvkN8GK5D8Zc","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:26:49.497Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:26:59.473Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8Zc session sess_354c6dbc279208d6 $0.001661"}
+{"ts":"2026-12-17T00:26:59.512Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:27:35.700Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8Zc","tests":"pass","gate":"OK","pr":12}
+{"ts":"2026-12-17T00:27:35.706Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:27:35.713Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:27:42.965Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8Zc"}
+{"ts":"2026-12-17T00:28:19.629Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:28:20.137Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:28:20.140Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:28:20.142Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:28:20.143Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:34"}
+{"ts":"2026-12-17T00:34:25.389Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:34:25.828Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:34:25.834Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZS: FIX","decision":"FIX","reason":"In chance.js line 2133, replace `parseInt(` with `Number.parseInt(` (no behavior change for this radix-supplied call)."}
+{"ts":"2026-12-17T00:34:25.839Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:34:26.438Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZS on nightshift/AaKApGLJzvkN8GK5D8ZS","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:34:26.439Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:34:34.896Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZS session sess_227a02f58f1fb7d6 $0.00131"}
+{"ts":"2026-12-17T00:34:34.934Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:35:11.363Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZS","tests":"pass","gate":"OK","pr":13}
+{"ts":"2026-12-17T00:35:11.368Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:35:11.375Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:35:19.707Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZS"}
+{"ts":"2026-12-17T00:35:57.167Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:35:57.761Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:35:57.763Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:35:57.766Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:35:57.766Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:41"}
+{"ts":"2026-12-17T00:42:03.030Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:42:03.578Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:42:03.584Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8Zb: FIX","decision":"FIX","reason":"In chance.js line 2668, add the initial value (empty array/object/0 as appropriate for the reduce accumulator type) as the second argument to the reduce() call, preserving the existing iteration order and random-number behaviour."}
+{"ts":"2026-12-17T00:42:03.587Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:42:04.167Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8Zb on nightshift/AaKApGLJzvkN8GK5D8Zb","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:42:04.169Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:42:12.229Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8Zb session sess_7d016f87be2d55ee $0.001926"}
+{"ts":"2026-12-17T00:42:12.267Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:42:51.374Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8Zb","tests":"pass","gate":"OK","pr":14}
+{"ts":"2026-12-17T00:42:51.382Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:42:51.389Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:42:58.857Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8Zb"}
+{"ts":"2026-12-17T00:43:35.438Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:43:36.084Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:43:36.086Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:43:36.089Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:43:36.089Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:49"}
+{"ts":"2026-12-17T00:49:42.213Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:49:42.681Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:49:42.688Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX","decision":"FIX","reason":"In chance.js line 2662, replace `parseInt` with `Number.parseInt` (keep the same arguments and radix)."}
+{"ts":"2026-12-17T00:49:42.692Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:49:43.267Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:49:43.269Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:50:04.804Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion failed chancejs:AaKApGLJzvkN8GK5D8ZZ exit 1: tirion: session sess_03d5f18254e35f08"}
+{"ts":"2026-12-17T00:50:04.805Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"crew error for chancejs:AaKApGLJzvkN8GK5D8ZZ: tirion failed exit 1: tirion: session sess_03d5f18254e35f08","stderr":"tirion: session sess_03d5f18254e35f08\ntool: read_slice, chance.js\ntool: grep, parseInt\ntool: apply_patch, chance.js\ntool: shell, npx ava\ntool: shell, npx eslint chance.js 2>&1 | tail -5\ntool: shell, npx eslint chance.js 2>&1 | rg \"2662|266[0-9]\" || echo \"no errors near line 2662\"\ntool: shell, npx eslint chance.js; echo \"ESLINT_EXIT=$?\"\ntool: shell, git stash -q && npx eslint chance.js > /tmp/eslint_before.txt 2>&1; echo \"BEFORE_EXIT=$?\"; git stash pop -q && npx eslint chance.js > /tmp/eslint_after.txt 2>&1; echo \"AFTER_EXIT=$?\"; diff -u /tmp/eslint_before.txt /tmp/eslint_after.txt && echo \"IDENTICAL_LINT_OUTPUT\"\ntool: shell, sed -n '2662p' chance.js; git status --short\ntool: shell, git diff --stat; git diff -U0 chance.js | head -20\ntirion: incomplete after 20s, 10 tool calls, 3 failed, 1 file, deepseek-v4-flash, 182,896 input and 3,014 output tokens, $0.003936, session sess_03d5f18254e35f08\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `npx eslint chance.js && npx eslint chance.js` still fails, continue it in the session with `tirion --resume sess_03d5f18254e35f08`\n"}
+{"ts":"2026-12-17T00:50:04.808Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:50:04.812Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:50:04.817Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:50:04.820Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:50:05.502Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:50:05.505Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:50:05.507Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:50:05.508Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 09:56"}
+{"ts":"2026-12-17T00:56:10.980Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T00:56:11.703Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T00:56:11.709Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX","decision":"FIX","reason":"On line 2662 of chance.js, replace `parseInt(` with `Number.parseInt(`; the rule is allow-listed and ES2018 permits it."}
+{"ts":"2026-12-17T00:56:11.714Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T00:56:12.269Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T00:56:12.271Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T00:56:22.509Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZZ session sess_360ecefe2b9917ac $0.001421"}
+{"ts":"2026-12-17T00:56:22.550Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T00:57:00.451Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZZ","tests":"pass","gate":"OK","pr":15}
+{"ts":"2026-12-17T00:57:00.457Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T00:57:00.465Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T00:57:07.842Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZZ"}
+{"ts":"2026-12-17T00:57:46.112Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T00:57:46.933Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T00:57:46.935Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:57:46.938Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T00:57:46.939Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 10:03"}
+{"ts":"2026-12-17T01:03:52.581Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:03:53.155Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:03:53.162Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZT: FIX","decision":"FIX","reason":"On line 2212 of chance.js, replace `parseInt(` with `Number.parseInt(` (rule javascript:S7773 is on the allow-list, ES2018 permits it, and behaviour is unchanged for string input)."}
+{"ts":"2026-12-17T01:03:53.165Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:03:53.755Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZT on nightshift/AaKApGLJzvkN8GK5D8ZT","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T01:03:53.757Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:04:01.585Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZT session sess_5cb677228f6f061f $0.003027"}
+{"ts":"2026-12-17T01:04:01.625Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:04:37.792Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZT","tests":"pass","gate":"OK","pr":16}
+{"ts":"2026-12-17T01:04:37.799Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:04:37.807Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:04:45.470Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZT"}
+{"ts":"2026-12-17T01:05:23.181Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:05:23.929Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:05:23.932Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:05:23.934Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:05:23.935Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 10:11"}
+{"ts":"2026-12-17T01:11:29.691Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:11:30.140Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:11:30.148Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZJ: FIX","decision":"FIX","reason":"Replace `parseFloat` with `Number.parseFloat` on line 264 of chance.js only."}
+{"ts":"2026-12-17T01:11:30.153Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:11:30.746Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZJ on nightshift/AaKApGLJzvkN8GK5D8ZJ","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T01:11:30.748Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:11:39.412Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZJ session sess_a9883e17e8004b39 $0.002443"}
+{"ts":"2026-12-17T01:11:39.454Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:12:19.581Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZJ","tests":"pass","gate":"OK","pr":17}
+{"ts":"2026-12-17T01:12:19.590Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:12:19.599Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:12:27.478Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZJ"}
+{"ts":"2026-12-17T01:13:04.748Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:13:05.374Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:13:05.377Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:13:05.379Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:13:05.380Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 10:19"}
+{"ts":"2026-12-17T01:19:11.019Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:19:11.452Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:19:11.458Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:AaKApGLJzvkN8GK5D8ZU: FIX","decision":"FIX","reason":"Replace `parseInt(` with `Number.parseInt(` at line 2377 only, leaving arguments and all other code unchanged."}
+{"ts":"2026-12-17T01:19:11.462Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:19:12.056Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:AaKApGLJzvkN8GK5D8ZU on nightshift/AaKApGLJzvkN8GK5D8ZU","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T01:19:12.057Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:19:24.508Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZU session sess_184394f81ffbc01e $0.00361"}
+{"ts":"2026-12-17T01:19:24.551Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:20:09.131Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:AaKApGLJzvkN8GK5D8ZU","tests":"pass","gate":"OK","pr":18}
+{"ts":"2026-12-17T01:20:09.137Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:20:09.145Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:20:17.411Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:AaKApGLJzvkN8GK5D8ZU"}
+{"ts":"2026-12-17T01:21:03.392Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:21:04.142Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:21:04.144Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:21:04.147Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:21:04.148Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 10:27"}
+{"ts":"2026-12-17T01:27:09.096Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:27:09.555Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:27:09.560Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged big-js:coverage:big.js:1020-1044: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T01:27:09.565Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:27:10.401Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared big-js:coverage:big.js:1020-1044 on nightshift/coverage-big.js-1020-1044","reused":false,"hasCommits":false}
+{"ts":"2026-12-17T01:27:10.403Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:28:43.430Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed big-js:coverage:big.js:1020-1044 session sess_9e5cf8bb8a32c91d $0.042014"}
+{"ts":"2026-12-17T01:28:43.445Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"crew error for big-js:coverage:big.js:1020-1044: git add failed: fatal: pathspec 'runs/night-2026-12-17.jsonl' did not match any files","stderr":"fatal: pathspec 'runs/night-2026-12-17.jsonl' did not match any files\n"}
+{"ts":"2026-12-17T01:28:43.446Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:28:43.449Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:28:43.451Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:28:43.453Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:28:44.048Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:28:44.051Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:28:44.053Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:28:48.983Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:28:49.459Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:28:49.466Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged big-js:coverage:big.js:1020-1044: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T01:28:49.470Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:28:50.115Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared big-js:coverage:big.js:1020-1044 on nightshift/coverage-big.js-1020-1044","reused":true,"hasCommits":false}
+{"ts":"2026-12-17T01:28:50.117Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:30:41.252Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed big-js:coverage:big.js:1020-1044 session sess_7cb4a36ddcaccdac $0.04109"}
+{"ts":"2026-12-17T01:30:41.268Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"crew error for big-js:coverage:big.js:1020-1044: git add failed: fatal: pathspec 'runs/night-2026-12-17.jsonl' did not match any files","stderr":"fatal: pathspec 'runs/night-2026-12-17.jsonl' did not match any files\n"}
+{"ts":"2026-12-17T01:30:41.270Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:30:41.272Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:30:41.274Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:30:41.276Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:30:41.799Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:30:41.799Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:30:41.800Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:30:47.815Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:30:48.608Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:30:48.613Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:coverage:chance.js:18-1388: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T01:30:48.616Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:30:49.183Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:coverage:chance.js:18-1388 on nightshift/coverage-chance.js-18-1388","reused":false,"hasCommits":false}
+{"ts":"2026-12-17T01:30:49.185Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:32:03.697Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:coverage:chance.js:18-1388 session sess_4d02da8d69a2c1fe $0.029719"}
+{"ts":"2026-12-17T01:32:03.733Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:32:40.802Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:coverage:chance.js:18-1388","tests":"pass","gate":"OK","pr":19}
+{"ts":"2026-12-17T01:32:40.808Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:32:40.816Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:32:48.185Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:coverage:chance.js:18-1388"}
+{"ts":"2026-12-17T01:33:22.958Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:33:23.682Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:33:23.685Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:33:23.687Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:33:23.687Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 10:39"}
+{"ts":"2026-12-17T01:39:29.791Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:39:30.321Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:39:30.329Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:coverage:chance.js:1009-1922: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T01:39:30.335Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:39:31.074Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:coverage:chance.js:1009-1922 on nightshift/coverage-chance.js-1009-1922","reused":false,"hasCommits":false}
+{"ts":"2026-12-17T01:39:31.075Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:41:07.053Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:coverage:chance.js:1009-1922 session sess_e40429495478ff98 $0.040174"}
+{"ts":"2026-12-17T01:41:07.087Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:41:44.417Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:coverage:chance.js:1009-1922","tests":"pass","gate":"OK","pr":20}
+{"ts":"2026-12-17T01:41:44.422Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:41:44.425Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:41:51.715Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:coverage:chance.js:1009-1922"}
+{"ts":"2026-12-17T01:42:31.645Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:42:32.767Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:42:32.771Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:42:32.774Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:42:32.774Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 10:48"}
+{"ts":"2026-12-17T01:48:39.121Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:48:39.958Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:48:39.964Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:coverage:chance.js:1009-2376: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T01:48:39.968Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:48:40.551Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:coverage:chance.js:1009-2376 on nightshift/coverage-chance.js-1009-2376","reused":false,"hasCommits":false}
+{"ts":"2026-12-17T01:48:40.552Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:50:02.275Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:coverage:chance.js:1009-2376 session sess_fc68202bb66ec241 $0.029788"}
+{"ts":"2026-12-17T01:50:02.309Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:50:39.191Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:coverage:chance.js:1009-2376","tests":"pass","gate":"OK","pr":21}
+{"ts":"2026-12-17T01:50:39.196Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:50:39.203Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:50:46.576Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:coverage:chance.js:1009-2376"}
+{"ts":"2026-12-17T01:51:24.153Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T01:51:25.023Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T01:51:25.025Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:51:25.027Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T01:51:25.027Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 10:57"}
+{"ts":"2026-12-17T01:57:30.850Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T01:57:31.739Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T01:57:31.745Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:coverage:chance.js:1009-11069: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T01:57:31.748Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T01:57:32.314Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:coverage:chance.js:1009-11069 on nightshift/coverage-chance.js-1009-11069","reused":false,"hasCommits":false}
+{"ts":"2026-12-17T01:57:32.316Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T01:58:50.830Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:coverage:chance.js:1009-11069 session sess_824711a65413b967 $0.030559"}
+{"ts":"2026-12-17T01:58:50.867Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T01:59:31.092Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:coverage:chance.js:1009-11069","tests":"pass","gate":"OK","pr":22}
+{"ts":"2026-12-17T01:59:31.098Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T01:59:31.107Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T01:59:38.471Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:coverage:chance.js:1009-11069"}
+{"ts":"2026-12-17T02:00:14.954Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T02:00:15.996Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T02:00:15.999Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T02:00:16.001Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T02:00:16.002Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 11:06"}
+{"ts":"2026-12-17T02:06:21.375Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T02:06:22.481Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T02:06:22.487Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:coverage:chance.js:11333-11419: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T02:06:22.493Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T02:06:23.058Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:coverage:chance.js:11333-11419 on nightshift/coverage-chance.js-11333-11419","reused":false,"hasCommits":false}
+{"ts":"2026-12-17T02:06:23.060Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T02:07:01.406Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:coverage:chance.js:11333-11419 session sess_9ecc07b1128e5139 $0.017475"}
+{"ts":"2026-12-17T02:07:01.440Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T02:07:38.132Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:coverage:chance.js:11333-11419","tests":"pass","gate":"OK","pr":23}
+{"ts":"2026-12-17T02:07:38.141Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T02:07:38.149Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T02:07:45.318Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:coverage:chance.js:11333-11419"}
+{"ts":"2026-12-17T02:08:20.333Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T02:08:21.101Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T02:08:21.103Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T02:08:21.105Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T02:08:21.106Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 11:14"}
+{"ts":"2026-12-17T02:14:26.075Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-17T02:14:26.749Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-17T02:14:26.755Z","shiftId":"night-2026-12-17b","role":"Triage","event":"triaged chancejs:coverage:chance.js:11606-11698: FIX","decision":"FIX","reason":"coverage lane: add tests for uncovered lines"}
+{"ts":"2026-12-17T02:14:26.759Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-17T02:14:27.369Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"prepared chancejs:coverage:chance.js:11606-11698 on nightshift/coverage-chance.js-11606-11698","reused":false,"hasCommits":false}
+{"ts":"2026-12-17T02:14:27.371Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-17T02:14:56.641Z","shiftId":"night-2026-12-17b","role":"Fixer","event":"tirion fixed chancejs:coverage:chance.js:11606-11698 session sess_4b5f8d016fc9ec80 $0.013086"}
+{"ts":"2026-12-17T02:14:56.675Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-17T02:15:34.109Z","shiftId":"night-2026-12-17b","role":"Verifier","event":"verified chancejs:coverage:chance.js:11606-11698","tests":"pass","gate":"OK","pr":24}
+{"ts":"2026-12-17T02:15:34.116Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-17T02:15:34.123Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-17T02:15:41.789Z","shiftId":"night-2026-12-17b","role":"Merger","event":"merged chancejs:coverage:chance.js:11606-11698"}
+{"ts":"2026-12-17T02:16:19.123Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-17T02:16:20.171Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-17T02:16:20.174Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T02:16:20.176Z","shiftId":"night-2026-12-17b","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-17T02:16:20.176Z","shiftId":"night-2026-12-17b","role":"Shift","event":"pacing: next fix at 11:22"}
+{"ts":"2026-12-17T02:22:26.733Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T02:52:31.663Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T03:22:36.970Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T03:52:41.582Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T04:22:45.834Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T04:52:51.444Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T05:22:54.135Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T05:52:59.611Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T06:23:05.434Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T06:53:12.195Z","shiftId":"night-2026-12-17b","role":"Scout","event":"patrol: nothing to do, gates [{\"target\":\"big-js\",\"status\":\"OK\",\"sha\":\"810ff7f0d59e5f04b67e6f897cd978ab621ce41c\",\"sonarProjectKey\":\"nightshift-crew_big-js\"},{\"target\":\"bignumber-js\",\"status\":\"OK\",\"sha\":\"03a2f881573a204976ccf18d00ea8e3fb122588c\",\"sonarProjectKey\":\"nightshift-crew_bignumber-js\"},{\"target\":\"chancejs\",\"status\":\"OK\",\"sha\":\"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c\",\"sonarProjectKey\":\"nightshift-crew_chancejs\"}]"}
+{"ts":"2026-12-17T06:57:32.008Z","shiftId":"night-2026-12-17b","role":"Shift","event":"shift interrupted"}
+{"ts":"2026-12-17T07:06:57.536Z","shiftId":"night-2026-12-17b","role":"Shift","event":"morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/morning-report-2026-12-17-night-2026-12-17b.md"}
+{"ts":"2026-12-17T07:06:59.547Z","shiftId":"night-2026-12-17b","role":"Shift","event":"morning report published: https://github.com/NL-Hackerton/sonar-night-crew/issues/10"}
+{"ts":"2026-12-17T07:08:38.185Z","shiftId":"night-2026-12-17b","role":"Shift","event":"morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/morning-report-2026-12-17-night-2026-12-17b.md"}
+{"ts":"2026-12-17T07:08:38.857Z","shiftId":"night-2026-12-17b","role":"Shift","event":"morning report published: https://github.com/NL-Hackerton/sonar-night-crew/issues/10"}

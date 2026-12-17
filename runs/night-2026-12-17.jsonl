@@ -1,0 +1,38 @@
+{"ts":"2026-12-16T23:12:35.392Z","shiftId":"night-2026-12-17","role":"Shift","event":"shift started","startedAt":"2026-12-16T23:12:35.391Z","restarts":0}
+{"ts":"2026-12-16T23:12:36.555Z","shiftId":"night-2026-12-17","role":"Scout","event":"baseline analysis for bignumber-js"}
+{"ts":"2026-12-16T23:13:36.395Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:13:37.279Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:13:37.291Z","shiftId":"night-2026-12-17","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4M: FIX","decision":"FIX","reason":"On line 79, rewrite the regex literal minimally to remove the nested/ambiguous quantifier causing super-linear backtracking, keeping the exact same match semantics and using only ECMAScript 3 syntax (no flags/newer features), and touch nothing else in the file."}
+{"ts":"2026-12-16T23:13:37.293Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:13:37.834Z","shiftId":"night-2026-12-17","role":"Fixer","event":"prepared bignumber-js:AaKBIGlJS4BhAzsQvY4M on nightshift/AaKBIGlJS4BhAzsQvY4M","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T23:13:37.837Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:16:59.293Z","shiftId":"night-2026-12-17","role":"Fixer","event":"tirion fixed bignumber-js:AaKBIGlJS4BhAzsQvY4M session sess_eb9eae4b3419f24c $0.038417"}
+{"ts":"2026-12-16T23:16:59.330Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:17:50.116Z","shiftId":"night-2026-12-17","role":"Verifier","event":"verified bignumber-js:AaKBIGlJS4BhAzsQvY4M","tests":"pass","gate":"OK","pr":1}
+{"ts":"2026-12-16T23:17:50.126Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:17:50.137Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:17:57.169Z","shiftId":"night-2026-12-17","role":"Merger","event":"merged bignumber-js:AaKBIGlJS4BhAzsQvY4M"}
+{"ts":"2026-12-16T23:18:48.902Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:18:49.531Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:18:49.535Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:18:49.538Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:18:49.539Z","shiftId":"night-2026-12-17","role":"Shift","event":"pacing: next fix at 08:24"}
+{"ts":"2026-12-16T23:24:55.101Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:24:55.600Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:24:55.608Z","shiftId":"night-2026-12-17","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4P: SKIP","decision":"SKIP","reason":"needs an ES2015+ API; this library is ECMAScript 3 only"}
+{"ts":"2026-12-16T23:24:55.614Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:24:55.622Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:24:55.626Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]"}
+{"ts":"2026-12-16T23:24:55.629Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]"}
+{"ts":"2026-12-16T23:24:55.632Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]"}
+{"ts":"2026-12-16T23:24:55.635Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]"}
+{"ts":"2026-12-16T23:24:56.154Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]"}
+{"ts":"2026-12-16T23:24:56.157Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:24:56.160Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []"}
+{"ts":"2026-12-16T23:25:00.206Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input], next [triage]"}
+{"ts":"2026-12-16T23:25:00.696Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage], next [guard]"}
+{"ts":"2026-12-16T23:25:00.702Z","shiftId":"night-2026-12-17","role":"Triage","event":"triaged bignumber-js:AaKBIGlJS4BhAzsQvY4S: FIX","decision":"FIX","reason":"Remove the redundant `i = 0;` re-assignment of the loop variable, keeping the surrounding ES3-only code unchanged."}
+{"ts":"2026-12-16T23:25:00.707Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard], next [prepare]"}
+{"ts":"2026-12-16T23:25:01.276Z","shiftId":"night-2026-12-17","role":"Fixer","event":"prepared bignumber-js:AaKBIGlJS4BhAzsQvY4S on nightshift/AaKBIGlJS4BhAzsQvY4S","reused":false,"hasCommits":false}
+{"ts":"2026-12-16T23:25:01.279Z","shiftId":"night-2026-12-17","role":"Workflow","event":"checkpoint saved: completed [input, triage, guard, prepare], next [fix]"}
+{"ts":"2026-12-16T23:26:22.525Z","shiftId":"night-2026-12-17","role":"Shift","event":"shift interrupted"}

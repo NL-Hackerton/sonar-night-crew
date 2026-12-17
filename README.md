@@ -54,17 +54,34 @@ npm run shift                              # resumes from the saved checkpoint
 - Structured records: `runs/<shift-id>.jsonl`
 - Ledger (append-only): `state/ledger.jsonl`
 - Checkpoints: `state/runs/<itemId>.json`
-- Morning reports: `runs/morning-report-<date>.md` and `runs/morning-report-<date>.html`, published as a GitHub issue in `NL-Hackerton/sonar-night-crew`.
+- Morning reports: `runs/morning-report-<date>-<shift-id>.md` and `.html`, published as a GitHub issue in `NL-Hackerton/sonar-night-crew`. `npm run report -- --shift-id <id>` rebuilds a report from the ledger and the shift log alone.
+
+## The unattended night run
+
+Shift `night-2026-12-17b` ran unattended from 08:26 to 15:57 KST (7 h 31 min) on 2026-12-17; no one answered or touched it while it ran. Logs: `runs/night-2026-12-17b.log` and `.jsonl` (its first 14 minutes, before a restart, are in `runs/night-2026-12-17.log`). Morning report: `runs/morning-report-2026-12-17-night-2026-12-17b.md`, published as [issue #10](https://github.com/NL-Hackerton/sonar-night-crew/issues/10).
+
+| Merged | Needs you | Skipped | Failed | Crew errors | Model cost |
+| --- | --- | --- | --- | --- | --- |
+| 19 | 0 | 39 | 0 | 2 | $0.52 |
+
+Every merged pull request passed its own SonarQube quality gate, and the `main` gates of all targets stayed `OK`.
+
+What went wrong, from the log, and what was changed afterwards:
+
+1. **The shift did not stop at its deadline.** `--minutes 390` computed the deadline as a `Date` plus a number, which is a string, so the comparison never became true. The run was stopped by hand with SIGINT at 15:57 after its last patrol. Fixed in PR #5.
+2. **Two crew errors on `big-js`.** A test wrote `.git/info/exclude` into an empty target directory, which left a bare `.git/info` folder behind. git ignores such a folder and resolves to the enclosing repository, so the `big-js` baseline failed, the coverage item ran against the crew's own checkout, and `git add` failed. No change reached any repository. Fixed in PRs #5 and #9: the crew now checks that a clone resolves to itself and never creates `.git` on its own, and coverage items respect a failing baseline. For the same reason the `big-js` commit shown under "Main quality gate" in that report is the crew's own commit, not `big-js`'s.
+3. **The rebuilt report of a stopped shift had no window or gates.** Fixed in PR #11.
 
 ## SonarQube Cloud
 
 - Crew: https://sonarcloud.io/project/overview?id=nightshift-crew_sonar-night-crew
 - Target `big-js`: https://sonarcloud.io/project/overview?id=nightshift-crew_big-js
 - Target `bignumber-js`: https://sonarcloud.io/project/overview?id=nightshift-crew_bignumber-js
+- Target `chancejs`: https://sonarcloud.io/project/overview?id=nightshift-crew_chancejs
 
 ## AI tools used
 
-- **Tirion** wrote all of the code in this repository (see `docs/tirion-log.md`).
+- **Tirion** wrote the crew's code in Tirion sessions 1–20 (see `docs/tirion-log.md`) and every change the crew made to its target repositories.
 - **DeepSeek and Groq models** run the crew's own triage, note and reporter agents at runtime.
-- An **operator assistant based on Claude** wrote the design brief and the prompts in `docs/tirion-prompts/` and ran Tirion, but wrote no code.
+- An **operator assistant based on Claude** wrote the design brief and the prompts in `docs/tirion-prompts/` and ran Tirion. After the night run it also wrote the fixes in PRs #5 (commit `004195e`), #6, #7, #8, #9 and #11 directly, without Tirion: the defects above and the SonarQube findings on the report writer.
 - **Sonar Vortex** was not available on the free SonarQube Cloud plan, so the crew runs SonarQube analysis itself (`npx @sonar/scan`) and Tirion uses the hosted SonarQube MCP server to read issues, rules and gates.

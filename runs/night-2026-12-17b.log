@@ -1,0 +1,894 @@
+08:26:32  Shift       shift started
+08:26:32  Workflow    resumed bignumber-js:AaKBIGlJS4BhAzsQvY4S at step fix (completed: triage, guard, prepare)
+08:26:32  Workflow    skipped triage: already done before the restart
+08:26:32  Workflow    skipped guard: already done before the restart
+08:26:32  Workflow    skipped prepare: already done before the restart
+08:26:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next []
+08:26:33  Scout       baseline big-js: fail
+08:26:33  Scout       baseline tests fail for big-js: node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/state/targets/big-js/test/runner.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.14.0
+
+08:26:34  Scout       baseline bignumber-js: pass
+08:26:36  Scout       baseline chancejs: pass
+08:26:42  Workflow    resumed bignumber-js:AaKBIGlJS4BhAzsQvY4S at step  (completed: triage, guard, prepare)
+08:26:42  Workflow    skipped triage: already done before the restart
+08:26:42  Workflow    skipped guard: already done before the restart
+08:26:42  Workflow    skipped prepare: already done before the restart
+08:28:43  Fixer       tirion fixed bignumber-js:AaKBIGlJS4BhAzsQvY4S session sess_22827f355d522cfd $0.020642
+08:28:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:29:29  Verifier    verified bignumber-js:AaKBIGlJS4BhAzsQvY4S
+08:29:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:29:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:29:37  Merger      merged bignumber-js:AaKBIGlJS4BhAzsQvY4S
+08:30:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:30:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:30:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:30:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:30:52  Shift       pacing: next fix at 08:36
+08:36:58  Workflow    checkpoint saved: completed [input], next [triage]
+08:36:59  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:36:59  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4N: SKIP
+08:36:59  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:36:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:36:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:36:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:36:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:36:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:04  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:04  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:04  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4O: SKIP
+08:37:04  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:10  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:10  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:10  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4a: SKIP
+08:37:10  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:15  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:17  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:17  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4e: SKIP
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:17  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:21  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:22  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:22  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4f: SKIP
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:26  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:27  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:27  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4g: SKIP
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:31  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:32  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:32  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4h: SKIP
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:36  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:37  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:37  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY39: SKIP
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:41  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:42  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:42  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY3-: SKIP
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:46  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:46  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:46  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4A: SKIP
+08:37:46  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:51  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:51  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:51  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4K: SKIP
+08:37:51  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:37:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:37:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:37:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:37:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:37:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:37:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:52  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:37:56  Workflow    checkpoint saved: completed [input], next [triage]
+08:37:56  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:37:56  Triage      triaged bignumber-js:AaKBIGjMS4BhAzsQvY37: FIX
+08:37:56  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:37:57  Fixer       prepared bignumber-js:AaKBIGjMS4BhAzsQvY37 on nightshift/AaKBIGjMS4BhAzsQvY37
+08:37:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:38:04  Fixer       tirion fixed bignumber-js:AaKBIGjMS4BhAzsQvY37 session sess_accb2a4920a48067 $0.001382
+08:38:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:38:56  Verifier    verified bignumber-js:AaKBIGjMS4BhAzsQvY37
+08:38:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:38:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:39:04  Merger      merged bignumber-js:AaKBIGjMS4BhAzsQvY37
+08:39:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:39:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:39:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:39:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:39:53  Shift       pacing: next fix at 08:45
+08:45:58  Workflow    checkpoint saved: completed [input], next [triage]
+08:45:59  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:45:59  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY38: SKIP
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:45:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:04  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:05  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:05  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4T: SKIP
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:10  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:11  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:11  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4Q: SKIP
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:16  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:18  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:18  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4R: SKIP
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:24  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:24  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:24  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4Y: SKIP
+08:46:24  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:30  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:30  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:30  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4c: SKIP
+08:46:30  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:36  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:37  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:37  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4d: SKIP
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:43  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:44  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:44  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4l: SKIP
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:48  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:49  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:49  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4U: SKIP
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:54  Workflow    checkpoint saved: completed [input], next [triage]
+08:46:54  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:46:54  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4V: SKIP
+08:46:54  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:46:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:46:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:46:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:46:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:46:54  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:46:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:46:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:46:55  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:01  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:01  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:01  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4W: SKIP
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:06  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:07  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:07  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4X: SKIP
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:13  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:14  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:14  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4Z: SKIP
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:18  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:18  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:18  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4b: SKIP
+08:47:18  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:24  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:24  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:24  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4i: SKIP
+08:47:24  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:30  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:31  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:31  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4j: SKIP
+08:47:31  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:36  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:37  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:37  Triage      triaged bignumber-js:AaKBIGlJS4BhAzsQvY4k: SKIP
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:41  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:42  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:42  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY3_: SKIP
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:46  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:46  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:46  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4B: SKIP
+08:47:46  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:47  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:52  Workflow    checkpoint saved: completed [input], next [triage]
+08:47:52  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:47:52  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4C: SKIP
+08:47:52  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:47:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:00  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:00  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:00  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4D: SKIP
+08:48:00  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:05  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:06  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:06  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4E: SKIP
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:06  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:12  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:12  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:12  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4F: SKIP
+08:48:12  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:13  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:13  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:13  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:18  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:18  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:18  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4G: SKIP
+08:48:18  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:18  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:23  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:24  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:24  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4H: SKIP
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:29  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:30  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:30  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4I: SKIP
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:36  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:37  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:37  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4J: SKIP
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:43  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:43  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:43  Triage      triaged bignumber-js:AaKBIGkrS4BhAzsQvY4L: SKIP
+08:48:43  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:48:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:48:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:48:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:48:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:48:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:48:49  Workflow    checkpoint saved: completed [input], next [triage]
+08:48:49  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:48:49  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZM: FIX
+08:48:49  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:48:50  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZM on nightshift/AaKApGLJzvkN8GK5D8ZM
+08:48:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:48:57  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZM session sess_a42e38ac3d0dfa32 $0.001263
+08:48:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:49:36  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZM
+08:49:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:49:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:49:44  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZM
+08:50:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:50:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:50:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:50:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:50:23  Shift       pacing: next fix at 08:56
+08:56:28  Workflow    checkpoint saved: completed [input], next [triage]
+08:56:29  Workflow    checkpoint saved: completed [input, triage], next [guard]
+08:56:29  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZR: FIX
+08:56:29  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+08:56:29  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZR on nightshift/AaKApGLJzvkN8GK5D8ZR
+08:56:29  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+08:56:37  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZR session sess_0cb5a0c878bccaa7 $0.001409
+08:56:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+08:57:16  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZR
+08:57:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+08:57:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+08:57:25  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZR
+08:58:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+08:58:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+08:58:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:58:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+08:58:03  Shift       pacing: next fix at 09:04
+09:04:08  Workflow    checkpoint saved: completed [input], next [triage]
+09:04:08  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:04:08  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX
+09:04:08  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:04:09  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP
+09:04:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:04:32  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZP exit 1: tirion: session sess_ebef2a7964d9d56e
+09:04:32  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZP: tirion failed exit 1: tirion: session sess_ebef2a7964d9d56e
+09:04:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:04:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:04:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:04:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:04:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:04:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:04:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:04:32  Shift       pacing: next fix at 09:10
+09:10:37  Workflow    checkpoint saved: completed [input], next [triage]
+09:10:38  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:10:38  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZP: FIX
+09:10:38  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:10:39  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZP on nightshift/AaKApGLJzvkN8GK5D8ZP
+09:10:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:10:46  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZP session sess_7180366b9af774e6 $0.001415
+09:10:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:11:30  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZP
+09:11:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:11:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:11:37  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZP
+09:12:13  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:12:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:12:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:12:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:12:14  Shift       pacing: next fix at 09:18
+09:18:19  Workflow    checkpoint saved: completed [input], next [triage]
+09:18:19  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:18:19  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZQ: FIX
+09:18:19  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:18:20  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZQ on nightshift/AaKApGLJzvkN8GK5D8ZQ
+09:18:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:19:20  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZQ session sess_c376ecee33ceb797 $0.011349
+09:19:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:19:59  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZQ
+09:19:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:19:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:20:06  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZQ
+09:20:42  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:20:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:20:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:20:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:20:43  Shift       pacing: next fix at 09:26
+09:26:48  Workflow    checkpoint saved: completed [input], next [triage]
+09:26:48  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:26:48  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Zc: FIX
+09:26:48  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:26:49  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Zc on nightshift/AaKApGLJzvkN8GK5D8Zc
+09:26:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:26:59  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8Zc session sess_354c6dbc279208d6 $0.001661
+09:26:59  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:27:35  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8Zc
+09:27:35  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:27:35  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:27:42  Merger      merged chancejs:AaKApGLJzvkN8GK5D8Zc
+09:28:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:28:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:28:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:28:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:28:20  Shift       pacing: next fix at 09:34
+09:34:25  Workflow    checkpoint saved: completed [input], next [triage]
+09:34:25  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:34:25  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZS: FIX
+09:34:25  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:34:26  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZS on nightshift/AaKApGLJzvkN8GK5D8ZS
+09:34:26  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:34:34  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZS session sess_227a02f58f1fb7d6 $0.00131
+09:34:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:35:11  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZS
+09:35:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:35:11  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:35:19  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZS
+09:35:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:35:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:35:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:35:57  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:35:57  Shift       pacing: next fix at 09:41
+09:42:03  Workflow    checkpoint saved: completed [input], next [triage]
+09:42:03  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:42:03  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8Zb: FIX
+09:42:03  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:42:04  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8Zb on nightshift/AaKApGLJzvkN8GK5D8Zb
+09:42:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:42:12  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8Zb session sess_7d016f87be2d55ee $0.001926
+09:42:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:42:51  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8Zb
+09:42:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:42:51  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:42:58  Merger      merged chancejs:AaKApGLJzvkN8GK5D8Zb
+09:43:35  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:43:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:43:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:43:36  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:43:36  Shift       pacing: next fix at 09:49
+09:49:42  Workflow    checkpoint saved: completed [input], next [triage]
+09:49:42  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:49:42  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX
+09:49:42  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:49:43  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ
+09:49:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:50:04  Fixer       tirion failed chancejs:AaKApGLJzvkN8GK5D8ZZ exit 1: tirion: session sess_03d5f18254e35f08
+09:50:04  Fixer       crew error for chancejs:AaKApGLJzvkN8GK5D8ZZ: tirion failed exit 1: tirion: session sess_03d5f18254e35f08
+09:50:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:50:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:50:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:50:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:50:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:50:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:50:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:50:05  Shift       pacing: next fix at 09:56
+09:56:10  Workflow    checkpoint saved: completed [input], next [triage]
+09:56:11  Workflow    checkpoint saved: completed [input, triage], next [guard]
+09:56:11  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZZ: FIX
+09:56:11  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+09:56:12  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZZ on nightshift/AaKApGLJzvkN8GK5D8ZZ
+09:56:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+09:56:22  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZZ session sess_360ecefe2b9917ac $0.001421
+09:56:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+09:57:00  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZZ
+09:57:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+09:57:00  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+09:57:07  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZZ
+09:57:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+09:57:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+09:57:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:57:46  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+09:57:46  Shift       pacing: next fix at 10:03
+10:03:52  Workflow    checkpoint saved: completed [input], next [triage]
+10:03:53  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:03:53  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZT: FIX
+10:03:53  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:03:53  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZT on nightshift/AaKApGLJzvkN8GK5D8ZT
+10:03:53  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:04:01  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZT session sess_5cb677228f6f061f $0.003027
+10:04:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:04:37  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZT
+10:04:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:04:37  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:04:45  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZT
+10:05:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:05:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:05:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:05:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:05:23  Shift       pacing: next fix at 10:11
+10:11:29  Workflow    checkpoint saved: completed [input], next [triage]
+10:11:30  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:11:30  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZJ: FIX
+10:11:30  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:11:30  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZJ on nightshift/AaKApGLJzvkN8GK5D8ZJ
+10:11:30  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:11:39  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZJ session sess_a9883e17e8004b39 $0.002443
+10:11:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:12:19  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZJ
+10:12:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:12:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:12:27  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZJ
+10:13:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:13:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:13:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:13:05  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:13:05  Shift       pacing: next fix at 10:19
+10:19:11  Workflow    checkpoint saved: completed [input], next [triage]
+10:19:11  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:19:11  Triage      triaged chancejs:AaKApGLJzvkN8GK5D8ZU: FIX
+10:19:11  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:19:12  Fixer       prepared chancejs:AaKApGLJzvkN8GK5D8ZU on nightshift/AaKApGLJzvkN8GK5D8ZU
+10:19:12  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:19:24  Fixer       tirion fixed chancejs:AaKApGLJzvkN8GK5D8ZU session sess_184394f81ffbc01e $0.00361
+10:19:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:20:09  Verifier    verified chancejs:AaKApGLJzvkN8GK5D8ZU
+10:20:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:20:09  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:20:17  Merger      merged chancejs:AaKApGLJzvkN8GK5D8ZU
+10:21:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:21:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:21:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:21:04  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:21:04  Shift       pacing: next fix at 10:27
+10:27:09  Workflow    checkpoint saved: completed [input], next [triage]
+10:27:09  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:27:09  Triage      triaged big-js:coverage:big.js:1020-1044: FIX
+10:27:09  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:27:10  Fixer       prepared big-js:coverage:big.js:1020-1044 on nightshift/coverage-big.js-1020-1044
+10:27:10  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:28:43  Fixer       tirion fixed big-js:coverage:big.js:1020-1044 session sess_9e5cf8bb8a32c91d $0.042014
+10:28:43  Fixer       crew error for big-js:coverage:big.js:1020-1044: git add failed: fatal: pathspec 'runs/night-2026-12-17.jsonl' did not match any files
+10:28:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:28:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:28:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:28:43  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:28:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:28:48  Workflow    checkpoint saved: completed [input], next [triage]
+10:28:49  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:28:49  Triage      triaged big-js:coverage:big.js:1020-1044: FIX
+10:28:49  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:28:50  Fixer       prepared big-js:coverage:big.js:1020-1044 on nightshift/coverage-big.js-1020-1044
+10:28:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:30:41  Fixer       tirion fixed big-js:coverage:big.js:1020-1044 session sess_7cb4a36ddcaccdac $0.04109
+10:30:41  Fixer       crew error for big-js:coverage:big.js:1020-1044: git add failed: fatal: pathspec 'runs/night-2026-12-17.jsonl' did not match any files
+10:30:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:30:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:30:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:30:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:30:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:30:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:30:41  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:30:47  Workflow    checkpoint saved: completed [input], next [triage]
+10:30:48  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:30:48  Triage      triaged chancejs:coverage:chance.js:18-1388: FIX
+10:30:48  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:30:49  Fixer       prepared chancejs:coverage:chance.js:18-1388 on nightshift/coverage-chance.js-18-1388
+10:30:49  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:32:03  Fixer       tirion fixed chancejs:coverage:chance.js:18-1388 session sess_4d02da8d69a2c1fe $0.029719
+10:32:03  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:32:40  Verifier    verified chancejs:coverage:chance.js:18-1388
+10:32:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:32:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:32:48  Merger      merged chancejs:coverage:chance.js:18-1388
+10:33:22  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:33:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:33:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:33:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:33:23  Shift       pacing: next fix at 10:39
+10:39:29  Workflow    checkpoint saved: completed [input], next [triage]
+10:39:30  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:39:30  Triage      triaged chancejs:coverage:chance.js:1009-1922: FIX
+10:39:30  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:39:31  Fixer       prepared chancejs:coverage:chance.js:1009-1922 on nightshift/coverage-chance.js-1009-1922
+10:39:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:41:07  Fixer       tirion fixed chancejs:coverage:chance.js:1009-1922 session sess_e40429495478ff98 $0.040174
+10:41:07  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:41:44  Verifier    verified chancejs:coverage:chance.js:1009-1922
+10:41:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:41:44  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:41:51  Merger      merged chancejs:coverage:chance.js:1009-1922
+10:42:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:42:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:42:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:42:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:42:32  Shift       pacing: next fix at 10:48
+10:48:39  Workflow    checkpoint saved: completed [input], next [triage]
+10:48:39  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:48:39  Triage      triaged chancejs:coverage:chance.js:1009-2376: FIX
+10:48:39  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:48:40  Fixer       prepared chancejs:coverage:chance.js:1009-2376 on nightshift/coverage-chance.js-1009-2376
+10:48:40  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:50:02  Fixer       tirion fixed chancejs:coverage:chance.js:1009-2376 session sess_fc68202bb66ec241 $0.029788
+10:50:02  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:50:39  Verifier    verified chancejs:coverage:chance.js:1009-2376
+10:50:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:50:39  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:50:46  Merger      merged chancejs:coverage:chance.js:1009-2376
+10:51:24  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+10:51:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+10:51:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:51:25  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+10:51:25  Shift       pacing: next fix at 10:57
+10:57:30  Workflow    checkpoint saved: completed [input], next [triage]
+10:57:31  Workflow    checkpoint saved: completed [input, triage], next [guard]
+10:57:31  Triage      triaged chancejs:coverage:chance.js:1009-11069: FIX
+10:57:31  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+10:57:32  Fixer       prepared chancejs:coverage:chance.js:1009-11069 on nightshift/coverage-chance.js-1009-11069
+10:57:32  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+10:58:50  Fixer       tirion fixed chancejs:coverage:chance.js:1009-11069 session sess_824711a65413b967 $0.030559
+10:58:50  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+10:59:31  Verifier    verified chancejs:coverage:chance.js:1009-11069
+10:59:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+10:59:31  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+10:59:38  Merger      merged chancejs:coverage:chance.js:1009-11069
+11:00:14  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+11:00:15  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+11:00:15  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+11:00:16  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+11:00:16  Shift       pacing: next fix at 11:06
+11:06:21  Workflow    checkpoint saved: completed [input], next [triage]
+11:06:22  Workflow    checkpoint saved: completed [input, triage], next [guard]
+11:06:22  Triage      triaged chancejs:coverage:chance.js:11333-11419: FIX
+11:06:22  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+11:06:23  Fixer       prepared chancejs:coverage:chance.js:11333-11419 on nightshift/coverage-chance.js-11333-11419
+11:06:23  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+11:07:01  Fixer       tirion fixed chancejs:coverage:chance.js:11333-11419 session sess_9ecc07b1128e5139 $0.017475
+11:07:01  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+11:07:38  Verifier    verified chancejs:coverage:chance.js:11333-11419
+11:07:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+11:07:38  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+11:07:45  Merger      merged chancejs:coverage:chance.js:11333-11419
+11:08:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+11:08:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+11:08:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+11:08:21  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+11:08:21  Shift       pacing: next fix at 11:14
+11:14:26  Workflow    checkpoint saved: completed [input], next [triage]
+11:14:26  Workflow    checkpoint saved: completed [input, triage], next [guard]
+11:14:26  Triage      triaged chancejs:coverage:chance.js:11606-11698: FIX
+11:14:26  Workflow    checkpoint saved: completed [input, triage, guard], next [prepare]
+11:14:27  Fixer       prepared chancejs:coverage:chance.js:11606-11698 on nightshift/coverage-chance.js-11606-11698
+11:14:27  Workflow    checkpoint saved: completed [input, triage, guard, prepare], next [fix]
+11:14:56  Fixer       tirion fixed chancejs:coverage:chance.js:11606-11698 session sess_4b5f8d016fc9ec80 $0.013086
+11:14:56  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix], next [verify]
+11:15:34  Verifier    verified chancejs:coverage:chance.js:11606-11698
+11:15:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify], next [rework]
+11:15:34  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework], next [merge]
+11:15:41  Merger      merged chancejs:coverage:chance.js:11606-11698
+11:16:19  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge], next [note]
+11:16:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note], next [final]
+11:16:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+11:16:20  Workflow    checkpoint saved: completed [input, triage, guard, prepare, fix, verify, rework, merge, note, final], next []
+11:16:20  Shift       pacing: next fix at 11:22
+11:22:26  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+11:52:31  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+12:22:36  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+12:52:41  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+13:22:45  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+13:52:51  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+14:22:54  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+14:52:59  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+15:23:05  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+15:53:12  Scout       patrol: nothing to do, gates [{"target":"big-js","status":"OK","sha":"810ff7f0d59e5f04b67e6f897cd978ab621ce41c","sonarProjectKey":"nightshift-crew_big-js"},{"target":"bignumber-js","status":"OK","sha":"03a2f881573a204976ccf18d00ea8e3fb122588c","sonarProjectKey":"nightshift-crew_bignumber-js"},{"target":"chancejs","status":"OK","sha":"d89e1bf85261d4fea4431d60dd1c8b8c96884d8c","sonarProjectKey":"nightshift-crew_chancejs"}]
+15:57:32  Shift       shift interrupted
+16:06:57  Shift       morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/morning-report-2026-12-17-night-2026-12-17b.md
+16:06:59  Shift       morning report published: https://github.com/NL-Hackerton/sonar-night-crew/issues/10
+16:08:38  Shift       morning report written: /Users/hajung/Hackerton/WeMakeDevs-Night-Shift-2026/crew/runs/morning-report-2026-12-17-night-2026-12-17b.md
+16:08:38  Shift       morning report published: https://github.com/NL-Hackerton/sonar-night-crew/issues/10
