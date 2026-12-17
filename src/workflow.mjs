@@ -627,6 +627,7 @@ export async function mergeImpl({ input, previous, review }, deps = {}) {
       uncoveredLines: item.uncoveredLines,
       prNumber: previous.pr.number,
       prUrl: previous.pr.url,
+      prGate: previous.gate,
       sessionId: previous.tirion?.sessionId,
       usd: previous.tirion?.usd,
     });

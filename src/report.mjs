@@ -84,29 +84,90 @@ export function reportDate(date = new Date(), timeZone) {
   }).format(value);
 }
 
+function resolveZone(timeZone) {
+  return timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
 function zoneLabel(value, timeZone) {
-  const resolved = timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const resolved = resolveZone(timeZone);
   if (ZONE_ABBREVIATIONS[resolved]) return ZONE_ABBREVIATIONS[resolved];
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
+    timeZone: resolved,
     timeZoneName: "short",
   }).formatToParts(value);
   return parts.find((part) => part.type === "timeZoneName")?.value ?? "";
 }
 
-/** A report timestamp such as `07:17 KST` in the machine's time zone. */
-export function formatReportTime(iso, timeZone) {
-  const value = new Date(iso);
-  if (!Number.isFinite(value.getTime())) return "";
+function clockParts(iso, timeZone) {
+  const value = iso instanceof Date ? iso : new Date(iso);
+  if (!Number.isFinite(value.getTime())) return null;
+  const zone = resolveZone(timeZone);
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone,
+    timeZone: zone,
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
   }).formatToParts(value);
   const hour = parts.find((part) => part.type === "hour")?.value ?? "00";
   const minute = parts.find((part) => part.type === "minute")?.value ?? "00";
-  return `${hour}:${minute} ${zoneLabel(value, timeZone)}`;
+  return { hm: `${hour}:${minute}`, zone: zoneLabel(value, zone) };
+}
+
+/** A report timestamp such as `07:17 KST` in the machine's time zone. */
+export function formatReportTime(iso, timeZone) {
+  const parts = clockParts(iso, timeZone);
+  return parts ? `${parts.hm} ${parts.zone}` : "";
+}
+
+/** A whole-minute duration as `6 h 30 min`, `2 h` or `14 min`. */
+export function formatDuration(minutes) {
+  const total = Math.max(0, Math.round(Number(minutes) || 0));
+  const hours = Math.floor(total / 60);
+  const rest = total % 60;
+  if (hours === 0) return `${rest} min`;
+  if (rest === 0) return `${hours} h`;
+  return `${hours} h ${rest} min`;
+}
+
+/** The shift window as `08:26 – 14:56 KST (6 h 30 min)` in the local time zone. */
+export function formatShiftWindow(startedAt, endedAt, timeZone) {
+  const start = clockParts(startedAt, timeZone);
+  const end = clockParts(endedAt, timeZone);
+  if (!start || !end || Date.parse(endedAt) < Date.parse(startedAt)) return "";
+  return `${start.hm} – ${end.hm} ${end.zone} (${formatDuration(durationMinutes(startedAt, endedAt))})`;
+}
+
+function referenceDay(referenceDate) {
+  const value = referenceDate instanceof Date ? referenceDate : new Date(referenceDate ?? Date.now());
+  return Number.isFinite(value.getTime()) ? value.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+}
+
+function localClockText(clock, timeZone, referenceDate) {
+  const match = /^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/.exec(String(clock));
+  if (!match) return String(clock ?? "");
+  const hour = match[1].padStart(2, "0");
+  const iso = `${referenceDay(referenceDate)}T${hour}:${match[2]}:${match[3] ?? "00"}Z`;
+  const parts = clockParts(iso, timeZone);
+  return parts ? `${parts.hm} ${parts.zone}` : String(clock);
+}
+
+/** Rewrite UTC times in narrative text into the machine's local time with its abbreviation. */
+export function localizeTimes(text, timeZone, referenceDate) {
+  const isoPattern = /\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z\b/g;
+  const zuluPattern = /\b\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z\b/g;
+  const utcPattern = /\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*[–—-]\s*\d{1,2}:\d{2}(?::\d{2})?)?\s+UTC\b/g;
+  const replaceUtc = (match) => {
+    const clocks = match.match(/\d{1,2}:\d{2}(?::\d{2})?/g) ?? [];
+    if (clocks.length === 0) return match;
+    if (clocks.length === 1) return localClockText(clocks[0], timeZone, referenceDate);
+    const end = localClockText(clocks[1], timeZone, referenceDate);
+    const start = localClockText(clocks[0], timeZone, referenceDate).replace(/ \S+$/, "");
+    return `${start} – ${end}`;
+  };
+  return String(text ?? "")
+    .replace(isoPattern, (match) => formatReportTime(match, timeZone) || match)
+    .replace(zuluPattern, (match) => localClockText(match.slice(0, -1), timeZone, referenceDate))
+    .replace(utcPattern, replaceUtc);
 }
 
 /** True for smoke-test shifts, which never publish a GitHub issue. */
@@ -240,6 +301,7 @@ export function factsFromLedger({
       rule: record.rule,
       prNumber: record.prNumber,
       prUrl: record.prUrl,
+      prGate: record.prGate ?? record.gate ?? "OK",
       sessionId: record.sessionId,
       costUsd: record.usd,
     })),
@@ -285,73 +347,114 @@ function table(headers, rows) {
   return [header, divider, ...body].join("\n");
 }
 
-/** A one-page Markdown morning report from the fact sheet and the narrative. */
-export function renderMarkdown(facts, narrative = "") {
-  const lines = [
-    `# Morning report ${facts.date ?? ""}`,
+function shortSha(sha) {
+  return String(sha ?? "").slice(0, 7);
+}
+
+function costText(value) {
+  return typeof value === "number" ? value.toFixed(6) : "0";
+}
+
+function prMarkdown(item) {
+  const url = String(item.prUrl ?? "");
+  if (url === "") return "";
+  const label = item.prNumber != null ? `#${item.prNumber}` : url;
+  return `[${label}](${url})`;
+}
+
+function markdownLink(url, label) {
+  const href = String(url ?? "");
+  const text = String(label ?? href);
+  return href === "" ? text : `[${text}](${href})`;
+}
+
+function markdownHeader(facts, options) {
+  const lines = [`# Morning report ${facts.date ?? ""}`, "", `**Verdict:** ${facts.verdict}`, ""];
+  const totals = facts.totals ?? {};
+  const window = formatShiftWindow(totals.startedAt, totals.endedAt, options.timeZone);
+  const shiftParts = [];
+  if (facts.shiftId) shiftParts.push(`\`${facts.shiftId}\``);
+  if (window) shiftParts.push(window);
+  if (shiftParts.length > 0) lines.push(`**Shift:** ${shiftParts.join(" — ")}`, "");
+  lines.push(
+    `**Summary:** ${totals.merged ?? 0} merged · ${totals.human ?? 0} needs you · ${totals.skipped ?? 0} skipped · ${totals.failed ?? 0} failed · ${totals.crewErrors ?? 0} crew errors · $${costText(totals.costUsd)}`,
     "",
-    `**Verdict:** ${facts.verdict}`,
-    "",
+  );
+  return lines;
+}
+
+function markdownNeedsYou(facts) {
+  if ((facts.needsYou ?? []).length === 0) return ["None."];
+  return [
+    table(
+      ["Item", "Target", "Rule", "Reason", "PR"],
+      facts.needsYou.map((item) => [
+        `\`${item.issueKey}\``,
+        item.target ?? "",
+        item.rule ?? "",
+        reasonCell(item.reason),
+        prMarkdown(item),
+      ]),
+    ),
   ];
-  if (narrative) lines.push(narrative, "");
+}
 
-  lines.push("## Needs you");
-  if (facts.needsYou.length === 0) {
-    lines.push("None.");
-  } else {
-    lines.push(
-      table(
-        ["Item", "Target", "Rule", "Reason", "PR"],
-        facts.needsYou.map((item) => [
-          `\`${item.issueKey}\``,
-          item.target ?? "",
-          item.rule ?? "",
-          reasonCell(item.reason),
-          item.prUrl ?? "",
-        ]),
-      ),
-    );
-  }
+function markdownMerged(facts) {
+  if ((facts.merged ?? []).length === 0) return ["None."];
+  return [
+    table(
+      ["Item", "Target", "Rule", "PR", "PR gate", "Tirion session", "Cost (USD)"],
+      facts.merged.map((item) => [
+        `\`${item.issueKey}\``,
+        item.target ?? "",
+        item.rule ?? "",
+        prMarkdown(item),
+        item.prGate ?? item.gate ?? "OK",
+        item.sessionId ?? "",
+        costText(item.costUsd),
+      ]),
+    ),
+  ];
+}
 
-  lines.push("", "## Merged");
-  if (facts.merged.length === 0) {
-    lines.push("None.");
-  } else {
-    lines.push(
-      table(
-        ["Item", "Target", "Rule", "PR", "Tirion session", "Cost (USD)"],
-        facts.merged.map((item) => [
-          `\`${item.issueKey}\``,
-          item.target ?? "",
-          item.rule ?? "",
-          item.prUrl ?? "",
-          item.sessionId ?? "",
-          typeof item.costUsd === "number" ? item.costUsd.toFixed(6) : "",
-        ]),
-      ),
-    );
-  }
+function markdownSkipped(facts) {
+  const groups = groupSkips(facts.skips ?? []);
+  if (groups.length === 0) return ["None."];
+  return [
+    table(
+      ["Reason", "Count", "Items"],
+      groups.map((group) => [
+        reasonCell(group.reason),
+        group.count,
+        group.items.map((item) => `\`${item.issueKey}\``).join(", "),
+      ]),
+    ),
+  ];
+}
 
-  lines.push("", "## Failures");
-  if (facts.failures.length === 0) {
+function markdownFailuresAndCrewErrors(facts) {
+  const failures = facts.failures ?? [];
+  const crewErrors = Array.isArray(facts.crewErrors) ? facts.crewErrors : [];
+  if (failures.length === 0 && crewErrors.length === 0) return ["None."];
+  const lines = ["### Failures"];
+  if (failures.length === 0) {
     lines.push("None.");
   } else {
     lines.push(
       table(
         ["Item", "Target", "Reason"],
-        facts.failures.map((item) => [`\`${item.issueKey}\``, item.target ?? "", reasonCell(item.reason)]),
+        failures.map((item) => [`\`${item.issueKey}\``, item.target ?? "", reasonCell(item.reason)]),
       ),
     );
   }
-
-  lines.push("", "## Crew errors");
-  if (!Array.isArray(facts.crewErrors) || facts.crewErrors.length === 0) {
+  lines.push("", "### Crew errors");
+  if (crewErrors.length === 0) {
     lines.push("None.");
   } else {
     lines.push(
       table(
         ["Item", "Target", "Reason", "Attempts"],
-        facts.crewErrors.map((item) => [
+        crewErrors.map((item) => [
           `\`${item.issueKey}\``,
           item.target ?? "",
           reasonCell(item.reason),
@@ -360,70 +463,90 @@ export function renderMarkdown(facts, narrative = "") {
       ),
     );
   }
+  return lines;
+}
 
-  lines.push("", "## Skipped");
-  if (facts.skips.length === 0) {
-    lines.push("None.");
-  } else {
+function markdownRestarts(facts) {
+  const restarts = facts.restarts ?? [];
+  if (restarts.length === 0 && !facts.restartCount) return ["None."];
+  const lines = [];
+  if (facts.restartCount > 0) {
+    lines.push(`Shift restarted ${facts.restartCount} time${facts.restartCount === 1 ? "" : "s"}.`);
+  }
+  if (restarts.length > 0) {
     lines.push(
       table(
-        ["Item", "Target", "Rule", "Reason"],
-        facts.skips.map((item) => [
-          `\`${item.issueKey}\``,
-          item.target ?? "",
-          item.rule ?? "",
-          reasonCell(item.reason),
-        ]),
+        ["Item", "Step"],
+        restarts.map((restart) => [restart.itemId ?? "", restart.step ?? ""]),
       ),
     );
   }
+  return lines;
+}
 
-  lines.push("", "## Restarts");
-  if (facts.restarts.length === 0 && !facts.restartCount) {
-    lines.push("None.");
-  } else {
-    if (facts.restartCount > 0) {
-      lines.push(`Shift restarted ${facts.restartCount} time${facts.restartCount === 1 ? "" : "s"}.`);
-    }
-    if (facts.restarts.length > 0) {
-      lines.push(
-        table(
-          ["Item", "Step"],
-          facts.restarts.map((restart) => [restart.itemId ?? "", restart.step ?? ""]),
-        ),
-      );
-    }
+function markdownMainGates(facts) {
+  const gates = facts.mainGates ?? [];
+  if (gates.length === 0) return ["None."];
+  return [
+    table(
+      ["Target", "Gate", "Commit", "SonarQube"],
+      gates.map((gate) => {
+        const url = sonarProjectUrl(gate.sonarProjectKey ?? gate.projectKey);
+        return [markdownLink(url, gate.target ?? ""), gate.status ?? "", shortSha(gate.sha), url];
+      }),
+    ),
+  ];
+}
+
+/** A one-page Markdown morning report from the fact sheet and the narrative. */
+export function renderMarkdown(facts, narrative = "", options = {}) {
+  const lines = markdownHeader(facts, options);
+  const localized = narrative ? localizeTimes(narrative, options.timeZone, facts.totals?.startedAt) : "";
+  if (localized) lines.push(localized, "");
+  const sections = [
+    ["Needs you", markdownNeedsYou(facts)],
+    ["Merged", markdownMerged(facts)],
+    ["Skipped and why", markdownSkipped(facts)],
+    ["Failures and crew errors", markdownFailuresAndCrewErrors(facts)],
+    ["Restarts", markdownRestarts(facts)],
+    ["Main quality gate", markdownMainGates(facts)],
+    ["Cost and time", markdownCostAndTime(facts, options)],
+  ];
+  for (const [title, body] of sections) {
+    lines.push("", `## ${title}`, ...body);
   }
-
-  lines.push("", "## Main gates");
-  lines.push(
-    table(
-      ["Target", "Gate", "HEAD SHA"],
-      facts.mainGates.map((gate) => [gate.target ?? "", gate.status ?? "", gate.sha ?? ""]),
-    ),
-  );
-
-  const totals = facts.totals;
-  lines.push("", "## Totals");
-  lines.push(
-    table(
-      ["Items", "Merged", "Skipped", "Human", "Failed", "Crew errors", "Cost (USD)", "Started", "Ended", "Duration (min)"],
-      [[
-        totals.items,
-        totals.merged,
-        totals.skipped,
-        totals.human,
-        totals.failed,
-        totals.crewErrors,
-        typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
-        formatReportTime(totals.startedAt),
-        formatReportTime(totals.endedAt),
-        totals.durationMinutes,
-      ]],
-    ),
-  );
-
   return `${lines.join("\n")}\n`;
+}
+
+function markdownCostAndTime(facts, options) {
+  const totals = facts.totals ?? {};
+  const window = formatShiftWindow(totals.startedAt, totals.endedAt, options.timeZone) || "";
+  return [
+    table(
+      ["Cost (USD)", "Shift window", "Duration"],
+      [[costText(totals.costUsd), window, formatDuration(totals.durationMinutes ?? 0)]],
+    ),
+  ];
+}
+
+/** The banner state: red for failures or crew errors, amber for needs-you, green otherwise. */
+export function verdictState(facts = {}) {
+  if ((facts.failures ?? []).length > 0 || (facts.crewErrors ?? []).length > 0) return "red";
+  if ((facts.needsYou ?? []).length > 0) return "amber";
+  return "green";
+}
+
+/** Group skipped items by reason, largest group first. */
+export function groupSkips(skips = []) {
+  const groups = new Map();
+  for (const item of skips ?? []) {
+    const reason = String(item?.reason ?? "").replace(/\s+/g, " ").trim() || "No reason given";
+    const group = groups.get(reason) ?? { reason, count: 0, items: [] };
+    group.count += 1;
+    group.items.push(item);
+    groups.set(reason, group);
+  }
+  return [...groups.values()].sort((a, b) => b.count - a.count || a.reason.localeCompare(b.reason));
 }
 
 function escapeHtml(value) {
@@ -431,7 +554,77 @@ function escapeHtml(value) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+const INLINE_PATTERN = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)\s]+\))|(https?:\/\/[^\s<>()]+)/g;
+const SAFE_HREF = /^https?:\/\//i;
+
+function inlineMarkdown(text, depth = 0) {
+  const pattern = new RegExp(INLINE_PATTERN.source, "g");
+  let out = "";
+  let last = 0;
+  let match = pattern.exec(text);
+  while (match !== null) {
+    out += escapeHtml(text.slice(last, match.index));
+    const token = match[0];
+    if (token.startsWith("`")) {
+      out += `<code>${escapeHtml(token.slice(1, -1))}</code>`;
+    } else if (token.startsWith("**")) {
+      const inner = token.slice(2, -2);
+      out += `<strong>${depth < 2 ? inlineMarkdown(inner, depth + 1) : escapeHtml(inner)}</strong>`;
+    } else if (token.startsWith("[")) {
+      const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(token);
+      const href = link && SAFE_HREF.test(link[2]) ? link[2] : null;
+      out += href ? `<a href="${escapeHtml(href)}">${escapeHtml(link[1])}</a>` : escapeHtml(token);
+    } else {
+      const url = token.replace(/[.,;:!?]+$/, "");
+      const trail = token.slice(url.length);
+      out += `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>${escapeHtml(trail)}`;
+    }
+    last = match.index + token.length;
+    match = pattern.exec(text);
+  }
+  out += escapeHtml(text.slice(last));
+  return out;
+}
+
+/** Render the reporter narrative as safe HTML (paragraphs, bold, code, links, bullet lists). */
+export function renderNarrativeHtml(text, options = {}) {
+  const source = localizeTimes(String(text ?? ""), options.timeZone, options.referenceDate);
+  const blocks = [];
+  let paragraph = [];
+  let list = [];
+  const flushParagraph = () => {
+    if (paragraph.length === 0) return;
+    blocks.push(`<p>${inlineMarkdown(paragraph.join(" ").trim())}</p>`);
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (list.length === 0) return;
+    blocks.push(`<ul>${list.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</ul>`);
+    list = [];
+  };
+  for (const line of source.replace(/\r\n?/g, "\n").split("\n")) {
+    const trimmed = line.trim();
+    if (trimmed === "") {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+    const bullet = /^[-*]\s+(.*)$/.exec(trimmed);
+    if (bullet) {
+      flushParagraph();
+      list.push(bullet[1]);
+      continue;
+    }
+    flushList();
+    paragraph.push(trimmed);
+  }
+  flushParagraph();
+  flushList();
+  return blocks.join("\n");
 }
 
 class RawHtml {
@@ -467,150 +660,227 @@ function htmlLink(href, text) {
   return rawHtml(`<a href="${escapeHtml(url)}">${escapeHtml(text ?? url)}</a>`);
 }
 
+function htmlCode(value) {
+  return rawHtml(`<code>${escapeHtml(value)}</code>`);
+}
+
+function gateBadge(status) {
+  const text = String(status ?? "unknown");
+  const ok = text.toUpperCase() === "OK";
+  return rawHtml(`<span class="badge badge-${ok ? "ok" : "warn"}">${escapeHtml(text)}</span>`);
+}
+
 function summaryBar(facts) {
   const totals = facts.totals ?? {};
   const items = [
-    ["Merged", totals.merged],
-    ["Needs you", totals.human],
-    ["Skipped", totals.skipped],
-    ["Failed", totals.failed],
-    ["Crew errors", totals.crewErrors],
-    ["Cost", typeof totals.costUsd === "number" ? `$${totals.costUsd.toFixed(6)}` : "$0"],
-    ["Duration", `${totals.durationMinutes ?? 0} min`],
+    ["Merged", totals.merged ?? 0],
+    ["Needs you", totals.human ?? 0],
+    ["Skipped", totals.skipped ?? 0],
+    ["Failed", totals.failed ?? 0],
+    ["Crew errors", totals.crewErrors ?? 0],
+    ["Cost", `$${costText(totals.costUsd)}`],
+    ["Duration", formatDuration(totals.durationMinutes ?? 0)],
   ];
   return `<div class="summary">${items
     .map(
       ([label, value]) =>
-        `<span class="summary-item"><span class="summary-label">${escapeHtml(label)}</span> <b>${escapeHtml(String(value ?? ""))}</b></span>`,
+        `<div class="card"><span class="summary-label">${escapeHtml(label)}</span><b>${escapeHtml(String(value ?? ""))}</b></div>`,
     )
     .join("")}</div>`;
 }
 
-/** A one-page HTML morning report with inline CSS and no external assets. */
-export function renderHtml(facts, narrative = "") {
-  const none = "<p>None.</p>";
-  const prCell = (item) =>
-    item.prUrl ? htmlLink(item.prUrl, item.prNumber != null ? `#${item.prNumber}` : item.prUrl) : "";
+function htmlVerdict(facts) {
+  const state = verdictState(facts);
+  const detail = state === "red" ? " — failures or crew errors" : "";
+  return `<div class="verdict verdict-${state}" role="status"><span>Verdict:</span> <strong>${escapeHtml(facts.verdict ?? "")}${escapeHtml(detail)}</strong></div>`;
+}
 
-  const mergedRows = facts.merged.length === 0
-    ? none
-    : htmlTable(
-        ["Item", "Target", "Rule", "PR", "Tirion session", "Cost (USD)"],
-        facts.merged.map((item) => [
-          item.issueKey,
-          item.target,
-          item.rule,
-          prCell(item),
-          item.sessionId,
-          typeof item.costUsd === "number" ? item.costUsd.toFixed(6) : "",
-        ]),
-      );
-  const needsYouRows = facts.needsYou.length === 0
-    ? none
-    : htmlTable(
-        ["Item", "Target", "Rule", "Reason", "PR"],
-        facts.needsYou.map((item) => [
-          item.issueKey,
-          item.target,
-          item.rule,
-          oneLineReason(item.reason),
-          prCell(item),
-        ]),
-      );
-  const failureRows = facts.failures.length === 0
-    ? none
-    : htmlTable(
-        ["Item", "Target", "Reason"],
-        facts.failures.map((item) => [item.issueKey, item.target, oneLineReason(item.reason)]),
-      );
-  const crewErrorRows = (facts.crewErrors ?? []).length === 0
-    ? none
-    : htmlTable(
-        ["Item", "Target", "Reason", "Attempts"],
-        facts.crewErrors.map((item) => [
-          item.issueKey,
-          item.target,
-          oneLineReason(item.reason),
-          item.attempts,
-        ]),
-      );
-  const skipRows = facts.skips.length === 0
-    ? none
-    : htmlTable(
-        ["Item", "Target", "Rule", "Reason"],
-        facts.skips.map((item) => [item.issueKey, item.target, item.rule, oneLineReason(item.reason)]),
-      );
-  const restartSummary = facts.restartCount > 0
-    ? `<p>Shift restarted ${facts.restartCount} time${facts.restartCount === 1 ? "" : "s"}.</p>`
-    : "";
-  const restartRows = facts.restarts.length === 0
-    ? (restartSummary || none)
-    : `${restartSummary}${htmlTable(
-        ["Item", "Step"],
-        facts.restarts.map((restart) => [restart.itemId, restart.step]),
-      )}`;
-  const gateRows = htmlTable(
-    ["Target", "Gate", "HEAD SHA"],
-    facts.mainGates.map((gate) => [
-      htmlLink(sonarProjectUrl(gate.sonarProjectKey ?? gate.projectKey), gate.target),
-      gate.status,
-      gate.sha,
+function htmlHeader(facts, timeZone) {
+  const totals = facts.totals ?? {};
+  const window = formatShiftWindow(totals.startedAt, totals.endedAt, timeZone);
+  const bits = [];
+  if (facts.shiftId) bits.push(`<span class="shift-id">Shift ${escapeHtml(facts.shiftId)}</span>`);
+  if (window) bits.push(`<span class="shift-window">${escapeHtml(window)}</span>`);
+  const meta = bits.length > 0 ? `<div class="meta">${bits.join("<span class=\"sep\">·</span>")}</div>` : "";
+  return `<header class="page-head"><h1>Morning report ${escapeHtml(facts.date ?? "")}</h1>${meta}</header>`;
+}
+
+function htmlNeedsYou(facts) {
+  if ((facts.needsYou ?? []).length === 0) return "<p class=\"none\">None.</p>";
+  return htmlTable(
+    ["Item", "Target", "Rule", "Reason", "PR"],
+    facts.needsYou.map((item) => [
+      htmlCode(item.issueKey),
+      item.target,
+      item.rule,
+      oneLineReason(item.reason),
+      prCell(item),
     ]),
   );
-  const totals = facts.totals;
-  const totalRows = htmlTable(
-    ["Items", "Merged", "Skipped", "Human", "Failed", "Crew errors", "Cost (USD)", "Started", "Ended", "Duration (min)"],
-    [[
-      totals.items,
-      totals.merged,
-      totals.skipped,
-      totals.human,
-      totals.failed,
-      totals.crewErrors,
-      typeof totals.costUsd === "number" ? totals.costUsd.toFixed(6) : "0",
-      formatReportTime(totals.startedAt),
-      formatReportTime(totals.endedAt),
-      totals.durationMinutes,
-    ]],
-  );
+}
 
+function htmlMerged(facts) {
+  if ((facts.merged ?? []).length === 0) return "<p class=\"none\">None.</p>";
+  return htmlTable(
+    ["Item", "Target", "Rule", "PR", "PR gate", "Tirion session", "Cost (USD)"],
+    facts.merged.map((item) => [
+      htmlCode(item.issueKey),
+      item.target,
+      item.rule,
+      prCell(item),
+      gateBadge(item.prGate ?? item.gate ?? "OK"),
+      item.sessionId,
+      costText(item.costUsd),
+    ]),
+  );
+}
+
+function htmlSkipped(facts) {
+  const groups = groupSkips(facts.skips ?? []);
+  if (groups.length === 0) return "<p class=\"none\">None.</p>";
+  return htmlTable(
+    ["Reason", "Count", "Items"],
+    groups.map((group) => [
+      oneLineReason(group.reason),
+      `<strong>${escapeHtml(group.count)}</strong>`,
+      rawHtml(group.items.map((item) => `<code>${escapeHtml(item.issueKey)}</code>`).join(" ")),
+    ]),
+  );
+}
+
+function htmlFailuresAndCrewErrors(facts) {
+  const failures = facts.failures ?? [];
+  const crewErrors = Array.isArray(facts.crewErrors) ? facts.crewErrors : [];
+  if (failures.length === 0 && crewErrors.length === 0) return "<p class=\"none\">None.</p>";
+  const parts = ["<h3>Failures</h3>"];
+  parts.push(
+    failures.length === 0
+      ? "<p class=\"none\">None.</p>"
+      : htmlTable(
+          ["Item", "Target", "Reason"],
+          failures.map((item) => [htmlCode(item.issueKey), item.target, oneLineReason(item.reason)]),
+        ),
+  );
+  parts.push("<h3>Crew errors</h3>");
+  parts.push(
+    crewErrors.length === 0
+      ? "<p class=\"none\">None.</p>"
+      : htmlTable(
+          ["Item", "Target", "Reason", "Attempts"],
+          crewErrors.map((item) => [
+            htmlCode(item.issueKey),
+            item.target,
+            oneLineReason(item.reason),
+            item.attempts,
+          ]),
+        ),
+  );
+  return parts.join("");
+}
+
+function htmlRestarts(facts) {
+  const restarts = facts.restarts ?? [];
+  if (restarts.length === 0 && !facts.restartCount) return "<p class=\"none\">None.</p>";
+  const summary = facts.restartCount > 0
+    ? `<p>Shift restarted ${escapeHtml(facts.restartCount)} time${facts.restartCount === 1 ? "" : "s"}.</p>`
+    : "";
+  if (restarts.length === 0) return summary;
+  return `${summary}${htmlTable(
+    ["Item", "Step"],
+    restarts.map((restart) => [restart.itemId, restart.step]),
+  )}`;
+}
+
+function htmlMainGates(facts) {
+  const gates = facts.mainGates ?? [];
+  if (gates.length === 0) return "<p class=\"none\">None.</p>";
+  return htmlTable(
+    ["Target", "Gate", "Commit"],
+    gates.map((gate) => [
+      htmlLink(sonarProjectUrl(gate.sonarProjectKey ?? gate.projectKey), gate.target),
+      gateBadge(gate.status),
+      rawHtml(`<code title="${escapeHtml(gate.sha ?? "")}">${escapeHtml(shortSha(gate.sha))}</code>`),
+    ]),
+  );
+}
+
+function htmlCostAndTime(facts, timeZone) {
+  const totals = facts.totals ?? {};
+  const window = formatShiftWindow(totals.startedAt, totals.endedAt, timeZone) || "—";
+  return htmlTable(
+    ["Cost (USD)", "Shift window", "Duration"],
+    [[`$${costText(totals.costUsd)}`, window, formatDuration(totals.durationMinutes ?? 0)]],
+  );
+}
+
+const DASHBOARD_CSS = `
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 18px 22px; background: #0d1117; color: #e6edf3; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.4; font-size: 13px; }
+  .page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+  h1 { margin: 0; font-size: 1.35rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem; color: #9fb0c3; font-size: 0.85rem; }
+  .shift-id { color: #58a6ff; font-weight: 600; }
+  .sep { opacity: 0.5; }
+  .verdict { margin: 10px 0; padding: 9px 14px; border-radius: 8px; font-size: 0.95rem; border: 1px solid transparent; }
+  .verdict-green { background: #12351f; border-color: #2ea043; color: #b7f5c8; }
+  .verdict-amber { background: #3a2a05; border-color: #d29922; color: #ffe3a3; }
+  .verdict-red { background: #3d1418; border-color: #f85149; color: #ffc1bd; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 7px 10px; }
+  .summary-label { display: block; color: #8b98a5; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card b { display: block; font-size: 1.12rem; margin-top: 2px; }
+  .narrative { margin: 10px 0; padding: 9px 12px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; }
+  .narrative p { margin: 0.3rem 0; }
+  .narrative ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+  section { margin: 11px 0; }
+  h2 { margin: 0 0 5px; font-size: 0.95rem; color: #f0f6fc; border-bottom: 1px solid #21262d; padding-bottom: 3px; }
+  h3 { margin: 6px 0 4px; font-size: 0.82rem; color: #c9d1d9; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 4px; }
+  th, td { border: 1px solid #30363d; padding: 4px 7px; text-align: left; vertical-align: top; font-size: 0.78rem; }
+  th { background: #1c2430; color: #c9d1d9; font-weight: 600; }
+  td { background: #111820; }
+  a { color: #58a6ff; text-decoration: none; }
+  code { background: #1f2630; padding: 1px 4px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.76rem; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 10px; font-weight: 600; font-size: 0.72rem; }
+  .badge-ok { background: #12351f; color: #7ee787; border: 1px solid #2ea043; }
+  .badge-warn { background: #3a2a05; color: #f2cc60; border: 1px solid #d29922; }
+  .none { margin: 2px 0; color: #8b98a5; }
+`;
+
+function prCell(item) {
+  return item.prUrl ? htmlLink(item.prUrl, item.prNumber != null ? `#${item.prNumber}` : item.prUrl) : "";
+}
+
+/** A one-page HTML morning report dashboard with inline CSS and no external assets. */
+export function renderHtml(facts, narrative = "", options = {}) {
+  const timeZone = options.timeZone;
+  const narrativeHtml = narrative
+    ? `<div class="narrative">${renderNarrativeHtml(narrative, { timeZone, referenceDate: facts.totals?.startedAt })}</div>`
+    : "";
+  const sections = [
+    ["Needs you", htmlNeedsYou(facts)],
+    ["Merged", htmlMerged(facts)],
+    ["Skipped and why", htmlSkipped(facts)],
+    ["Failures and crew errors", htmlFailuresAndCrewErrors(facts)],
+    ["Restarts", htmlRestarts(facts)],
+    ["Main quality gate", htmlMainGates(facts)],
+    ["Cost and time", htmlCostAndTime(facts, timeZone)],
+  ];
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morning report ${escapeHtml(facts.date ?? "")}</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-  h1 { border-bottom: 1px solid #888; padding-bottom: 0.4rem; }
-  h2 { margin-top: 2rem; }
-  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
-  th, td { border: 1px solid #888; padding: 0.35rem 0.5rem; text-align: left; font-size: 0.9rem; }
-  th { background: #eee; }
-  @media (prefers-color-scheme: dark) { th { background: #333; } }
-  .verdict { font-size: 1.2rem; font-weight: 600; }
-  .summary { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.5rem 0.75rem; margin: 0.75rem 0; background: #f2f2f2; border-radius: 6px; font-size: 0.9rem; }
-  @media (prefers-color-scheme: dark) { .summary { background: #222; } }
-  .summary-item { white-space: nowrap; }
-  .summary-label { opacity: 0.75; margin-right: 0.25rem; }
-  .narrative { white-space: pre-wrap; margin: 0.75rem 0; }
-  p { margin: 0.25rem 0; }
-</style>
+<style>${DASHBOARD_CSS}</style>
 </head>
 <body>
-<h1>Morning report ${escapeHtml(facts.date ?? "")}</h1>
-<p class="verdict">Verdict: ${escapeHtml(facts.verdict)}</p>
+${htmlHeader(facts, timeZone)}
+${htmlVerdict(facts)}
 ${summaryBar(facts)}
-${narrative ? `<div class="narrative">${escapeHtml(narrative)}</div>` : ""}
-${section("Needs you", needsYouRows)}
-${section("Merged", mergedRows)}
-${section("Failures", failureRows)}
-${section("Crew errors", crewErrorRows)}
-${section("Skipped", skipRows)}
-${section("Restarts", restartRows)}
-${section("Main gates", gateRows)}
-${section("Totals", totalRows)}
+${narrativeHtml}
+${sections.map(([title, content]) => section(title, content)).join("\n")}
 </body>
 </html>
 `;
