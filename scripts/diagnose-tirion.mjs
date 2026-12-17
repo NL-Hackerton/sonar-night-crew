@@ -7,7 +7,7 @@ import { DEFAULT_TOOL_DIRS, loadConfig } from "../src/config.mjs";
 import { loadEnv, requireEnv } from "../src/env.mjs";
 import { ensureClone } from "../src/git.mjs";
 import { redact } from "../src/log.mjs";
-import { safeEnv } from "../src/proc.mjs";
+import { run as procRun } from "../src/proc.mjs";
 import { lastLines } from "../src/scanner.mjs";
 import { selectTargets, writeMcpConfig } from "../src/shift.mjs";
 import { runTirion } from "../src/tirion.mjs";
@@ -15,10 +15,9 @@ import { runTirion } from "../src/tirion.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_DIR = resolve(ROOT, "state", "diag", "ready");
 
-function git(args, cwd) {
-  // Same fixed tool PATH as every other crew command, never the caller's PATH.
-  const result = spawnSync("git", args, { cwd, encoding: "utf8", env: safeEnv({}, DEFAULT_TOOL_DIRS) });
-  if (result.status !== 0) {
+async function git(args, cwd) {
+  const result = await procRun("git", args, { cwd, toolDirs: DEFAULT_TOOL_DIRS });
+  if (result.code !== 0) {
     const detail = (result.stderr || result.stdout || "").trim();
     throw new Error(`git ${args.join(" ")} failed: ${detail}`);
   }
@@ -33,13 +32,13 @@ function run(cmd, args, options = {}) {
 }
 
 /** Build a throwaway git repository so Tirion has a clean workspace to read. */
-function prepareRepo() {
+async function prepareRepo() {
   rmSync(REPO_DIR, { recursive: true, force: true });
   mkdirSync(REPO_DIR, { recursive: true });
-  git(["init"], REPO_DIR);
+  await git(["init"], REPO_DIR);
   writeFileSync(resolve(REPO_DIR, "README.md"), "# diag\n");
-  git(["add", "."], REPO_DIR);
-  git(
+  await git(["add", "."], REPO_DIR);
+  await git(
     ["-c", "user.name=night-shift-diagnose", "-c", "user.email=diag@example.invalid", "commit", "-m", "init"],
     REPO_DIR,
   );
@@ -62,7 +61,7 @@ async function main() {
     await ensureClone(targets[0], { run });
     cwd = targets[0].cloneDir;
   } else {
-    prepareRepo();
+    await prepareRepo();
     cwd = REPO_DIR;
   }
 
