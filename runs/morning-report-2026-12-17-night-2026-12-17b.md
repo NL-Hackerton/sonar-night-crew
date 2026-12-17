@@ -1,6 +1,6 @@
 # Morning report 2026-12-17
 
-**Verdict:** Needs you
+**Verdict:** Crew errors to check
 
 **Shift:** `night-2026-12-17b` — 08:26 – 15:57 KST (7 h 31 min)
 
