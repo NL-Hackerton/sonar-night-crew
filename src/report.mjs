@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
+import { basename, dirname, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { sumTirionUsd } from "./budget.mjs";
 
@@ -184,11 +184,31 @@ export function reportDirForShift(runsDir, shiftId) {
 
 /** The two file paths a report writes, keyed by shift so reports never overwrite. */
 export function reportPaths(runsDir, date, shiftId) {
-  const suffix = shiftId ? `-${shiftId}` : "";
+  const suffix = shiftId ? `-${assertSafeShiftId(shiftId)}` : "";
   return {
-    md: resolve(runsDir, `morning-report-${date}${suffix}.md`),
-    html: resolve(runsDir, `morning-report-${date}${suffix}.html`),
+    md: pathInside(runsDir, `morning-report-${date}${suffix}.md`),
+    html: pathInside(runsDir, `morning-report-${date}${suffix}.html`),
   };
+}
+
+const SAFE_SHIFT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
+
+/** A shift id names files, so it may only use letters, digits, `.`, `_` and `-`. */
+export function assertSafeShiftId(shiftId) {
+  if (typeof shiftId !== "string" || !SAFE_SHIFT_ID.test(shiftId) || shiftId.includes("..")) {
+    throw new Error(`invalid shift id: ${JSON.stringify(shiftId)} (use letters, digits, ".", "_" and "-")`);
+  }
+  return shiftId;
+}
+
+/** Resolve `name` inside `dir`, refusing any result that escapes `dir`. */
+export function pathInside(dir, name) {
+  const base = resolve(dir);
+  const path = resolve(base, name);
+  if (path !== base && !path.startsWith(`${base}${sep}`)) {
+    throw new Error(`path escapes ${base}: ${name}`);
+  }
+  return path;
 }
 
 /** The GitHub issue title for a published report. */
@@ -558,33 +578,89 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-const INLINE_PATTERN = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)\s]+\))|(https?:\/\/[^\s<>()]+)/g;
 const SAFE_HREF = /^https?:\/\//i;
+const URL_STOP = new Set(["<", ">", "(", ")"]);
+const URL_TRAILING_PUNCTUATION = new Set([".", ",", ";", ":", "!", "?"]);
+
+function isSpace(char) {
+  return char.trim() === "";
+}
+
+/** End index (exclusive) of a URL body starting at `from`: stops at whitespace or <>(). */
+function urlEnd(text, from) {
+  let end = from;
+  while (end < text.length && !isSpace(text[end]) && !URL_STOP.has(text[end])) end += 1;
+  return end;
+}
+
+/**
+ * The inline token starting at `i`, or null. Recognises, in this order:
+ * `code`, **bold**, [label](href) and bare http(s) URLs. Scanned by hand so the
+ * cost stays linear in the token length (no backtracking regular expression).
+ */
+function inlineTokenAt(text, i) {
+  const char = text[i];
+  if (char === "`") {
+    const close = text.indexOf("`", i + 1);
+    if (close > i + 1) return { kind: "code", end: close + 1, inner: text.slice(i + 1, close) };
+  }
+  if (text.startsWith("**", i)) {
+    const star = text.indexOf("*", i + 2);
+    if (star > i + 2 && text.startsWith("**", star)) return { kind: "bold", end: star + 2, inner: text.slice(i + 2, star) };
+  }
+  if (char === "[") {
+    const closeLabel = text.indexOf("]", i + 1);
+    if (closeLabel > i + 1 && text[closeLabel + 1] === "(") {
+      const hrefStart = closeLabel + 2;
+      let hrefEnd = hrefStart;
+      while (hrefEnd < text.length && text[hrefEnd] !== ")" && !isSpace(text[hrefEnd])) hrefEnd += 1;
+      if (hrefEnd > hrefStart && text[hrefEnd] === ")") {
+        return {
+          kind: "link",
+          end: hrefEnd + 1,
+          label: text.slice(i + 1, closeLabel),
+          href: text.slice(hrefStart, hrefEnd),
+        };
+      }
+    }
+  }
+  for (const scheme of ["http://", "https://"]) {
+    if (text.startsWith(scheme, i)) {
+      const end = urlEnd(text, i + scheme.length);
+      if (end > i + scheme.length) return { kind: "url", end };
+    }
+  }
+  return null;
+}
 
 function inlineMarkdown(text, depth = 0) {
-  const pattern = new RegExp(INLINE_PATTERN.source, "g");
   let out = "";
   let last = 0;
-  let match = pattern.exec(text);
-  while (match !== null) {
-    out += escapeHtml(text.slice(last, match.index));
-    const token = match[0];
-    if (token.startsWith("`")) {
-      out += `<code>${escapeHtml(token.slice(1, -1))}</code>`;
-    } else if (token.startsWith("**")) {
-      const inner = token.slice(2, -2);
-      out += `<strong>${depth < 2 ? inlineMarkdown(inner, depth + 1) : escapeHtml(inner)}</strong>`;
-    } else if (token.startsWith("[")) {
-      const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(token);
-      const href = link && SAFE_HREF.test(link[2]) ? link[2] : null;
-      out += href ? `<a href="${escapeHtml(href)}">${escapeHtml(link[1])}</a>` : escapeHtml(token);
-    } else {
-      const url = token.replace(/[.,;:!?]+$/, "");
-      const trail = token.slice(url.length);
-      out += `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>${escapeHtml(trail)}`;
+  let i = 0;
+  while (i < text.length) {
+    const token = inlineTokenAt(text, i);
+    if (token === null) {
+      i += 1;
+      continue;
     }
-    last = match.index + token.length;
-    match = pattern.exec(text);
+    out += escapeHtml(text.slice(last, i));
+    const raw = text.slice(i, token.end);
+    if (token.kind === "code") {
+      out += `<code>${escapeHtml(token.inner)}</code>`;
+    } else if (token.kind === "bold") {
+      out += `<strong>${depth < 2 ? inlineMarkdown(token.inner, depth + 1) : escapeHtml(token.inner)}</strong>`;
+    } else if (token.kind === "link") {
+      out += SAFE_HREF.test(token.href)
+        ? `<a href="${escapeHtml(token.href)}">${escapeHtml(token.label)}</a>`
+        : escapeHtml(raw);
+    } else {
+      let urlLength = raw.length;
+      while (urlLength > 0 && URL_TRAILING_PUNCTUATION.has(raw[urlLength - 1])) urlLength -= 1;
+      const url = raw.slice(0, urlLength);
+      out += `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>${escapeHtml(raw.slice(urlLength))}`;
+    }
+    last = token.end;
+    i = token.end;
   }
   out += escapeHtml(text.slice(last));
   return out;
@@ -613,10 +689,9 @@ export function renderNarrativeHtml(text, options = {}) {
       flushList();
       continue;
     }
-    const bullet = /^[-*]\s+(.*)$/.exec(trimmed);
-    if (bullet) {
+    if ((trimmed[0] === "-" || trimmed[0] === "*") && trimmed.length > 1 && isSpace(trimmed[1])) {
       flushParagraph();
-      list.push(bullet[1]);
+      list.push(trimmed.slice(1).trimStart());
       continue;
     }
     flushList();

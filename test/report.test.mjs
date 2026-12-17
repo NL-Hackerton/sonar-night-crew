@@ -4,6 +4,8 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  assertSafeShiftId,
+  pathInside,
   durationMinutes,
   factsFromLedger,
   findIssueByTitle,
@@ -416,6 +418,24 @@ test("renderNarrativeHtml renders the markdown subset safely", () => {
   assert.match(html, /<ul><li>first &lt;script&gt;alert\(1\)&lt;\/script&gt;<\/li><li>second <strong>bold<\/strong><\/li><\/ul>/);
   assert.ok(!html.includes('href="javascript:'));
   assert.ok(!html.includes("<script>"));
+});
+
+test("renderNarrativeHtml leaves unclosed markers as text and keeps long input fast", () => {
+  const html = renderNarrativeHtml("a `b **c [d](e f) [g]( h) * not a list");
+  assert.equal(html, "<p>a `b **c [d](e f) [g]( h) * not a list</p>");
+  const started = Date.now();
+  renderNarrativeHtml("`".repeat(1) + "x".repeat(20000) + "[".repeat(2000) + "http://" + "a".repeat(20000));
+  assert.ok(Date.now() - started < 1000);
+});
+
+test("assertSafeShiftId and pathInside refuse names that escape the runs directory", () => {
+  assert.equal(assertSafeShiftId("night-2026-12-17b"), "night-2026-12-17b");
+  for (const bad of ["../x", "a/b", "", "..", ".hidden", "a..b"]) {
+    assert.throws(() => assertSafeShiftId(bad), /invalid shift id/);
+  }
+  assert.throws(() => reportPaths("runs", "2026-01-01", "../../etc"), /invalid shift id/);
+  assert.equal(pathInside("/r", "x.md"), "/r/x.md");
+  assert.throws(() => pathInside("/r", "../x.md"), /path escapes/);
 });
 
 test("groupSkips groups by reason with counts and verdictState colours the banner", () => {

@@ -260,9 +260,11 @@ test("ensureBaselines runs once per shift and blocks a failing target", async ()
 });
 
 test("ensureMainAnalyses skips a target that already has a main analysis", async () => {
-  const analyze = async () => { throw new Error("must not analyse"); };
+  let analysed = 0;
+  const analyze = async () => { analysed += 1; };
   const sonar = { async qualityGate() { return { projectStatus: { status: "OK" } }; } };
   await ensureMainAnalyses({ targets: [target], sonar, logger: {}, analyze, run: async () => ({ code: 0, stdout: "", stderr: "" }), token: "t" });
+  assert.equal(analysed, 0);
 });
 
 test("ensureMainAnalyses runs a baseline once and stops when the gate is computed", async () => {
