@@ -382,7 +382,9 @@ export async function runShift(deps) {
     restartCount = 0,
   } = deps;
 
-  const deadline = minutes ? now() + minutes * 60000 : null;
+  // `now` may return a Date or epoch milliseconds; compare as numbers.
+  const clock = () => new Date(now()).getTime();
+  const deadline = minutes ? clock() + minutes * 60000 : null;
   let processed = 0;
   const itemRestarts = [];
 
@@ -397,7 +399,7 @@ export async function runShift(deps) {
   await ensureMainAnalyses({ targets, sonar, logger, analyze: analyzeDep, run: runDep, token });
 
   for (;;) {
-    if (deadline !== null && now() >= deadline) break;
+    if (deadline !== null && clock() >= deadline) break;
     if (maxItems !== undefined && processed >= maxItems) break;
     if (!budget.canSpend(0)) break;
 
@@ -414,7 +416,7 @@ export async function runShift(deps) {
     const target = targetByName(targets, item.target);
     const input = buildWorkflowInput({ item, target, shift: config.shift });
     const result = await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
-    budget.addModelCall(2);
+    budget.addModelCall(3);
 
     const atItemLimit = maxItems !== undefined && processed >= maxItems;
     if (ranTirion(result) && !atItemLimit) {

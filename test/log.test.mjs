@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ShiftLogger, collectSecretValues, redact } from "../src/log.mjs";
@@ -63,6 +63,29 @@ test("logger writes text line, jsonl record and echoes stdout", () => {
     });
 
     assert.match(stdout.written, /Scout\s+scanning/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("logger.jsonl writes only the JSONL record, no human line or stdout", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-log-jsonl-"));
+  const fixed = new Date("2026-01-02T03:04:05.000Z");
+  const stdout = { written: "", write(chunk) { this.written += chunk; } };
+  const logger = new ShiftLogger({ runsDir: dir, shiftId: "shift-1", now: () => fixed, stdout });
+  try {
+    const record = logger.jsonl("Workflow", "checkpoint", { itemId: "big-js:A-1", completed: ["guard"] });
+    assert.deepEqual(record, {
+      ts: "2026-01-02T03:04:05.000Z",
+      shiftId: "shift-1",
+      role: "Workflow",
+      event: "checkpoint",
+      itemId: "big-js:A-1",
+      completed: ["guard"],
+    });
+    assert.equal(existsSync(join(dir, "shift-1.log")), false);
+    assert.equal(stdout.written, "");
+    assert.ok(readFileSync(join(dir, "shift-1.jsonl"), "utf8").includes("checkpoint"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

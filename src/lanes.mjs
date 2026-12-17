@@ -210,7 +210,7 @@ export async function buildItems(targets, ledger, deps = {}) {
   const ordered = [
     ...(await issueLane(targets, deps)).filter((item) => !blocked.has(item.target)),
     ...(await selfRepairLane(deps)),
-    ...(await coverageLane(targets, deps)),
+    ...(await coverageLane(targets, deps)).filter((item) => !blocked.has(item.target)),
   ];
   return filterNewItems(ordered, state);
 }

@@ -23,8 +23,10 @@ import {
 import {
   humanWhenGuard,
   noteAgent,
+  parseReview,
   parseTriage,
   reporterAgent,
+  reviewerAgent,
   ruleGuard,
   skipRuleGuard,
   triageAgent,
@@ -46,6 +48,7 @@ import {
   push,
   resetBranch,
   setGateStatus,
+  unifiedDiff,
 } from "./git.mjs";
 import {
   ERROR_MESSAGE_LIMIT,
@@ -61,6 +64,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const DEFAULT_RUNS_DIR = resolve(ROOT, "state", "runs");
 export const DEFAULT_DIFF_CAP = 200;
+export const DEFAULT_REVIEW_DIFF_LINES = 300;
 export const DEFAULT_FIX_COST_ESTIMATE_USD = 0.5;
 export const DEFAULT_TOOL_JOURNAL_PATH = resolve(ROOT, "state", "tool-journal.json");
 export const DEFAULT_TOOL_JOURNAL_RUN_ID = "sonar-night-crew";
@@ -185,6 +189,24 @@ export function triagePrompt(item, target) {
   return lines.join("\n");
 }
 
+/** The reviewer agent's fact sheet: the issue or coverage item plus the target constraints. */
+export function reviewPrompt(item, target) {
+  const lines = ["One change to review for a second opinion."];
+  if (item?.lane === "coverage") {
+    lines.push(`Coverage item: add tests for the uncovered lines of ${item?.file ?? "the file"}.`);
+    if (Array.isArray(item?.uncoveredLines) && item.uncoveredLines.length > 0) {
+      lines.push(`Uncovered lines: ${item.uncoveredLines.join(", ")}`);
+    }
+  } else {
+    lines.push(`Issue key: ${item?.issueKey ?? ""}`);
+    lines.push(`Rule: ${item?.rule ?? ""}${item?.ruleName ? ` (${item?.ruleName})` : ""}`);
+    lines.push(`Message: ${item?.message ?? ""}`);
+    lines.push(`Location: ${item?.file ?? ""}${item?.line ? `:${item?.line}` : ""}`);
+  }
+  if (target?.constraints) lines.push(`Target constraints: ${target.constraints}`);
+  return lines.join("\n");
+}
+
 /** Assemble the workflow input from a work item, its target config and shift settings. */
 export function buildWorkflowInput({ item, target, shift }) {
   return {
@@ -198,6 +220,7 @@ export function buildWorkflowInput({ item, target, shift }) {
       fixCostEstimateUSD: shift?.fixCostEstimateUSD ?? DEFAULT_FIX_COST_ESTIMATE_USD,
     },
     triagePrompt: triagePrompt(item, target),
+    reviewPrompt: reviewPrompt(item, target),
   };
 }
 
@@ -398,6 +421,7 @@ export async function verifyImpl({ input, previous }, deps = {}) {
     ? await coverage(target, { run })
     : await runTests(target, { run });
   const diff = await diffStat(target, { run });
+  const diffText = await unifiedDiff(target, { run }, DEFAULT_REVIEW_DIFF_LINES);
   const diffCap = previous.diffCap ?? diffCapFor(shift, item.lane);
   const withinCap = diff.added + diff.removed <= diffCap;
   const branch = previous.branch ?? branchName(item.issueKey);
@@ -477,6 +501,7 @@ export async function verifyImpl({ input, previous }, deps = {}) {
     gateValue: level,
     newIssues: newIssues.map((issue) => issue.key),
     diff,
+    diffText,
     withinCap,
     pr: pr ? { number: pr.number, url: pr.url } : previous.pr,
   };
@@ -552,8 +577,8 @@ export async function reworkImpl({ input, previous }, deps = {}) {
   return { ...reVerified, reworked: true, ranTirion: true };
 }
 
-/** Merge only when everything is green; otherwise mark the PR a draft and stop. */
-export async function mergeImpl({ input, previous }, deps = {}) {
+/** Merge only when everything is green and the reviewer approves; otherwise stop. */
+export async function mergeImpl({ input, previous, review }, deps = {}) {
   const { item, target } = input;
   const { ledger, logger, sonar } = deps;
   const run = deps.run;
@@ -578,13 +603,19 @@ export async function mergeImpl({ input, previous }, deps = {}) {
 
   if (!isFixDecision(previous)) return previous;
 
-  const mergeable =
+  const parsedReview = parseReview(review);
+  logger?.log("Reviewer", `review ${parsedReview.decision} ${item.id}: ${parsedReview.reason}`, {
+    decision: parsedReview.decision,
+    reason: parsedReview.reason,
+  });
+
+  const green =
     previous.pr?.number != null &&
     previous.tests === "pass" &&
     previous.withinCap === true &&
     previous.gate === "OK";
 
-  if (mergeable) {
+  if (green && parsedReview.decision === "APPROVE") {
     await markReady(target, previous.pr.number, { run });
     await mergePr(target, previous.pr.number, { run });
     ledger?.append({
@@ -596,13 +627,29 @@ export async function mergeImpl({ input, previous }, deps = {}) {
       uncoveredLines: item.uncoveredLines,
       prNumber: previous.pr.number,
       prUrl: previous.pr.url,
+      prGate: previous.gate,
       sessionId: previous.tirion?.sessionId,
       usd: previous.tirion?.usd,
     });
     logger?.log("Merger", `merged ${item.id}`);
     const mainScan = await deps.analyze(target, {}, { run, token: deps.token, logger });
     if (mainScan?.ceTaskId) await sonar.waitForTask(mainScan.ceTaskId);
-    return { ...previous, merged: true };
+    return { ...previous, merged: true, review: parsedReview };
+  }
+
+  if (green && parsedReview.decision === "HUMAN") {
+    await markDraft(target, previous.pr.number, { run });
+    await commentPr(target, previous.pr.number, `A human must decide: ${parsedReview.reason}`, { run });
+    ledger?.append({
+      issueKey: item.issueKey,
+      target: item.target,
+      status: "human",
+      reason: parsedReview.reason,
+      prNumber: previous.pr?.number,
+      prUrl: previous.pr?.url,
+    });
+    logger?.log("Merger", `not merging ${item.id}: human`, { reason: parsedReview.reason });
+    return { ...previous, merged: false, finalStatus: "human", reason: parsedReview.reason, review: parsedReview };
   }
 
   const why = reworkFailure(previous);
@@ -620,7 +667,7 @@ export async function mergeImpl({ input, previous }, deps = {}) {
     prUrl: previous.pr?.url,
   });
   logger?.log("Merger", `not merging ${item.id}: ${finalStatus}`, { reason: why });
-  return { ...previous, merged: false, finalStatus, reason: why };
+  return { ...previous, merged: false, finalStatus, reason: why, review: parsedReview };
 }
 
 function stepSchema(...fields) {
@@ -660,7 +707,7 @@ export function createToolkit(deps = {}) {
   ];
 }
 
-/** The per-item Omega workflow: triage -> guard -> prepare -> fix -> verify -> rework -> merge -> note -> final. */
+/** The per-item Omega workflow: triage -> guard -> prepare -> fix -> verify -> rework -> review -> merge -> note -> final. */
 export function buildWorkflow() {
   return defineWorkflow({
     id: "nightshift-fix-item",
@@ -675,7 +722,8 @@ export function buildWorkflow() {
       toolStep("fix", "fix", { arguments: { input: "{{input}}", previous: "{{nodes.prepare.content}}" } }),
       toolStep("verify", "verify", { arguments: { input: "{{input}}", previous: "{{nodes.fix.content}}" } }),
       toolStep("rework", "rework", { arguments: { input: "{{input}}", previous: "{{nodes.verify.content}}" } }),
-      toolStep("merge", "merge", { arguments: { input: "{{input}}", previous: "{{nodes.rework.content}}" } }),
+      agentStep("review", reviewerAgent, { input: "{{input.reviewPrompt}}\n\nUnified diff (cut to 300 lines):\n{{nodes.rework.content.diffText}}" }),
+      toolStep("merge", "merge", { arguments: { input: "{{input}}", previous: "{{nodes.rework.content}}", review: "{{nodes.review.content}}" } }),
       agentStep("note", noteAgent, { input: "Facts: {{nodes.merge.content}}" }),
       outputStep("final", { input: { result: "{{nodes.merge.content}}", note: "{{nodes.note.content}}" } }),
     ],
@@ -686,7 +734,7 @@ export function buildWorkflow() {
 export function createApp({ model, deps = {} } = {}) {
   return createOmega({
     providers: [model],
-    agents: [triageAgent, noteAgent, reporterAgent],
+    agents: [triageAgent, noteAgent, reviewerAgent, reporterAgent],
     tools: createToolkit(deps),
   });
 }
@@ -698,7 +746,7 @@ export function checkpointFilePath(runsDir, itemId) {
 }
 
 /** Persist one checkpoint atomically (temp file, then rename). */
-export function saveCheckpoint({ runsDir, itemId, input, event, logger, now = () => new Date() }) {
+export function saveCheckpoint({ runsDir, itemId, input, event, logger, now = () => new Date(), seenSteps = new Set() }) {
   const file = checkpointFilePath(runsDir, itemId);
   const record = {
     itemId,
@@ -712,10 +760,24 @@ export function saveCheckpoint({ runsDir, itemId, input, event, logger, now = ()
   const tmp = `${file}.tmp`;
   writeFileSync(tmp, JSON.stringify(record));
   renameSync(tmp, file);
-  logger?.log(
-    "Workflow",
-    `checkpoint saved: completed [${event.checkpoint.completedNodeIds.join(", ")}], next [${event.checkpoint.nextNodeIds.join(", ")}]`,
-  );
+
+  const completed = event.checkpoint.completedNodeIds ?? [];
+  const next = event.checkpoint.nextNodeIds ?? [];
+
+  // The JSONL log keeps every checkpoint event.
+  logger?.jsonl?.("Workflow", "checkpoint", { itemId, phase: event.checkpoint.phase, completed, next });
+
+  // The human-readable log prints one line per step, the first time it completes.
+  for (const step of completed) {
+    if (step === "input" || seenSteps.has(step)) continue;
+    seenSteps.add(step);
+    logger?.log?.("Workflow", `checkpoint: ${itemId} done ${step} -> ${next.join(", ")}`, {
+      itemId,
+      step,
+      next,
+    });
+  }
+
   return record;
 }
 
@@ -742,9 +804,10 @@ export function checkpointSteps(checkpoint) {
  * drill, logs and waits 30s once the named step has been checkpointed.
  */
 export function checkpointSaver({ runsDir, itemId, input, logger, drillPauseStepId, drillPauseMs = DRILL_PAUSE_MS, now }) {
+  const seenSteps = new Set();
   return (event) => {
     if (event.kind !== "workflow.checkpointed") return;
-    saveCheckpoint({ runsDir, itemId, input, event, logger, now });
+    saveCheckpoint({ runsDir, itemId, input, event, logger, now, seenSteps });
     if (drillPauseStepId && event.checkpoint.completedNodeIds.includes(drillPauseStepId)) {
       logger?.log("Workflow", `drill_pause after ${drillPauseStepId}: safe to kill now`);
       return sleep(drillPauseMs);

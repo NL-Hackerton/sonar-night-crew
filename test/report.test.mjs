@@ -7,7 +7,13 @@ import {
   durationMinutes,
   factsFromLedger,
   findIssueByTitle,
+  formatDuration,
   formatReportTime,
+  formatShiftWindow,
+  groupSkips,
+  localizeTimes,
+  renderNarrativeHtml,
+  verdictState,
   isSmokeShift,
   oneLineReason,
   parseReportArgs,
@@ -157,8 +163,10 @@ test("factsFromLedger lists crew errors separately and flips the verdict", () =>
     { issueKey: "A-2", target: "big-js", reason: "tirion missing", attempts: 2 },
   ]);
   assert.equal(facts.totals.crewErrors, 1);
-  assert.match(renderMarkdown(facts), /## Crew errors/);
-  assert.match(renderHtml(facts), /Crew errors/);
+  assert.match(renderMarkdown(facts), /## Failures and crew errors/);
+  assert.match(renderMarkdown(facts), /### Crew errors/);
+  assert.match(renderHtml(facts), /Failures and crew errors/);
+  assert.match(renderHtml(facts), /<h3>Crew errors<\/h3>/);
 });
 
 test("factsFromLedger verdict is All clear without human or failed items", () => {
@@ -188,7 +196,7 @@ test("renderMarkdown includes every required section and the narrative", () => {
   const markdown = renderMarkdown(facts, "The night was quiet.");
   assert.match(markdown, /# Morning report 2026-01-01/);
   assert.match(markdown, /The night was quiet\./);
-  for (const heading of ["Needs you", "Merged", "Failures", "Skipped", "Restarts", "Main gates", "Totals"]) {
+  for (const heading of ["Needs you", "Merged", "Skipped and why", "Failures and crew errors", "Restarts", "Main quality gate", "Cost and time"]) {
     assert.match(markdown, new RegExp(`## ${heading}`));
   }
   assert.match(markdown, /A-1/);
@@ -338,7 +346,7 @@ test("renderHtml shows a summary bar and links PRs and SonarQube projects", () =
   assert.match(html, /href="https:\/\/sonarcloud\.io\/project\/overview\?id=nightshift-crew_big-js"/);
   assert.match(html, /<h2>Needs you<\/h2>/);
   assert.match(html, /<h2>Merged<\/h2>/);
-  assert.match(html, /<h2>Totals<\/h2>/);
+  assert.match(html, /<h2>Cost and time<\/h2>/);
 });
 
 test("factsFromLedger carries the restart count and renders it in the Restarts section", () => {
@@ -369,4 +377,99 @@ test("renderMarkdown escapes pipes and keeps reason cells on one line", () => {
   const markdown = renderMarkdown(facts);
   assert.match(markdown, /needs x\\\|y and more/);
   assert.ok(!markdown.includes("needs x|y"));
+});
+
+test("formatDuration and formatShiftWindow render local windows", () => {
+  assert.equal(formatDuration(390), "6 h 30 min");
+  assert.equal(formatDuration(120), "2 h");
+  assert.equal(formatDuration(9), "9 min");
+  assert.equal(formatDuration(0), "0 min");
+  assert.equal(
+    formatShiftWindow("2026-12-16T23:26:00Z", "2026-12-17T05:56:00Z", "Asia/Seoul"),
+    "08:26 – 14:56 KST (6 h 30 min)",
+  );
+  assert.equal(formatShiftWindow("", "", "Asia/Seoul"), "");
+});
+
+test("localizeTimes rewrites UTC timestamps and ranges into local time", () => {
+  assert.equal(
+    localizeTimes("over 2 minutes (23:09:26Z to 23:11:12Z).", "Asia/Seoul"),
+    "over 2 minutes (08:09 KST to 08:11 KST).",
+  );
+  assert.equal(
+    localizeTimes("Run window: 22:52–23:01 UTC on 2026-12-16.", "Asia/Seoul"),
+    "Run window: 07:52 – 08:01 KST on 2026-12-16.",
+  );
+  assert.equal(
+    localizeTimes("from 2026-12-16T22:17:41.815Z to 22:17:59.434Z", "Asia/Seoul"),
+    "from 07:17 KST to 07:17 KST",
+  );
+  assert.equal(localizeTimes("already 08:09 KST", "Asia/Seoul"), "already 08:09 KST");
+});
+
+test("renderNarrativeHtml renders the markdown subset safely", () => {
+  const html = renderNarrativeHtml(
+    "**Merged:** issue `A-1` [PR #7](https://x/7) — https://x/8.\n\n- first <script>alert(1)</script>\n- second **bold**\n\n[bad](javascript:alert(1))",
+  );
+  assert.match(html, /<p><strong>Merged:<\/strong> issue <code>A-1<\/code> <a href="https:\/\/x\/7">PR #7<\/a>/);
+  assert.match(html, /<a href="https:\/\/x\/8">https:\/\/x\/8<\/a>/);
+  assert.match(html, /<ul><li>first &lt;script&gt;alert\(1\)&lt;\/script&gt;<\/li><li>second <strong>bold<\/strong><\/li><\/ul>/);
+  assert.ok(!html.includes('href="javascript:'));
+  assert.ok(!html.includes("<script>"));
+});
+
+test("groupSkips groups by reason with counts and verdictState colours the banner", () => {
+  const groups = groupSkips([
+    { issueKey: "A-1", reason: "not allow-listed" },
+    { issueKey: "A-2", reason: "not allow-listed" },
+    { issueKey: "A-3", reason: "already fixed" },
+  ]);
+  assert.equal(groups.length, 2);
+  assert.equal(groups[0].reason, "not allow-listed");
+  assert.equal(groups[0].count, 2);
+  assert.deepEqual(groups[0].items.map((item) => item.issueKey), ["A-1", "A-2"]);
+  assert.equal(verdictState({ failures: [], crewErrors: [], needsYou: [] }), "green");
+  assert.equal(verdictState({ failures: [], crewErrors: [], needsYou: [{ issueKey: "A" }] }), "amber");
+  assert.equal(verdictState({ failures: [{}], crewErrors: [], needsYou: [] }), "red");
+  assert.equal(verdictState({ failures: [], crewErrors: [{}], needsYou: [] }), "red");
+});
+
+test("reports use the required section order, local times and grouped skips", () => {
+  const facts = factsFromLedger({
+    ledger: fakeLedger([
+      { issueKey: "A-1", target: "big-js", rule: "js:S1", status: "merged", prUrl: "https://x/1", prNumber: 7, prGate: "OK", sessionId: "s1", usd: 0.001, shiftId: "dev-drill-2" },
+      { issueKey: "A-2", target: "big-js", status: "skipped", reason: "not allow-listed", shiftId: "dev-drill-2" },
+      { issueKey: "A-3", target: "big-js", status: "skipped", reason: "not allow-listed", shiftId: "dev-drill-2" },
+      { issueKey: "A-4", target: "big-js", status: "skipped", reason: "already fixed", shiftId: "dev-drill-2" },
+    ]),
+    mainGates: [{ target: "big-js", status: "OK", sha: "32b31fd39ceabf1905aecad6d1912f1d12ce0231", sonarProjectKey: "nightshift-crew_big-js" }],
+    restarts: [],
+    startedAt: "2026-12-16T23:26:00Z",
+    endedAt: "2026-12-17T05:56:00Z",
+    shiftId: "dev-drill-2",
+    date: "2026-12-17",
+  });
+  const markdown = renderMarkdown(facts, "Cost: 23:09:26Z.", { timeZone: "Asia/Seoul" });
+  const html = renderHtml(facts, "**Merged:** `A-1` — https://x/1 (23:09:26Z).", { timeZone: "Asia/Seoul" });
+
+  assert.match(markdown, /08:26 – 14:56 KST \(6 h 30 min\)/);
+  assert.match(markdown, /Cost: 08:09 KST\./);
+  assert.match(markdown, /\| not allow-listed \| 2 \| `A-2`, `A-3` \|/);
+  assert.match(markdown, /\| already fixed \| 1 \| `A-4` \|/);
+  assert.match(markdown, /\| PR gate \|/);
+  assert.match(markdown, /\| 32b31fd \|/);
+
+  assert.match(html, /<span class="shift-id">Shift dev-drill-2<\/span>/);
+  assert.match(html, /<span class="shift-window">08:26 – 14:56 KST \(6 h 30 min\)<\/span>/);
+  assert.match(html, /class="verdict verdict-green"/);
+  assert.match(html, /<strong>Merged:<\/strong> <code>A-1<\/code>/);
+  assert.match(html, /08:09 KST/);
+  assert.match(html, /<span class="badge badge-ok">OK<\/span>/);
+  assert.match(html, /<code title="32b31fd39ceabf1905aecad6d1912f1d12ce0231">32b31fd<\/code>/);
+  const order = ["Needs you", "Merged", "Skipped and why", "Failures and crew errors", "Restarts", "Main quality gate", "Cost and time"];
+  const positions = order.map((title) => html.indexOf(`<h2>${title}</h2>`));
+  assert.ok(positions.every((pos) => pos >= 0));
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+  const mdPositions = order.map((title) => markdown.indexOf(`## ${title}`));
+  assert.deepEqual([...mdPositions].sort((a, b) => a - b), mdPositions);
 });

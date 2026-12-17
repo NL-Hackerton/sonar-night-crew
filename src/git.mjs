@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { firstMeaningfulLine, truncate } from "./log.mjs";
 import { runCommandSequence } from "./proc.mjs";
@@ -76,6 +76,15 @@ export async function ensureClone(target, deps) {
     if (isEmptyDirectory(cloneDir)) return cloneTarget(target, run, cloneDir);
     throw new Error(`target directory is not a git clone: ${cloneDir}`);
   }
+  // A damaged .git directory makes git fall back to an enclosing repository,
+  // so every later git command would act on that repository instead.
+  const toplevel = assertOk(
+    await run("git", ["rev-parse", "--show-toplevel"], { cwd: cloneDir }),
+    "rev-parse --show-toplevel",
+  ).stdout.trim();
+  if (!toplevel || realpathSync(toplevel) !== realpathSync(cloneDir)) {
+    throw new Error(`target directory is not a git clone: ${cloneDir} (git resolves to ${toplevel || "nothing"})`);
+  }
   assertOk(await run("git", ["fetch", "origin"], { cwd: cloneDir }), "fetch origin");
   excludeGenerated(target);
   await cleanClone(target, run);
@@ -148,6 +157,16 @@ export async function diffStat(target, deps) {
     stat.removed += Number.parseInt(removed, 10) || 0;
   }
   return stat;
+}
+
+/** The unified diff of the branch against `origin/main`, cut to `maxLines` lines. */
+export async function unifiedDiff(target, deps, maxLines = 300) {
+  const run = deps.run;
+  const result = assertOk(
+    await run("git", ["diff", "origin/main...HEAD"], { cwd: targetDir(target) }),
+    "git diff",
+  );
+  return result.stdout.split("\n").slice(0, maxLines).join("\n");
 }
 
 /** File names changed on the branch against `origin/main`. */

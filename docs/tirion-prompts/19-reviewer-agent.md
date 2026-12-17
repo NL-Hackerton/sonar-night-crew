@@ -1,0 +1,9 @@
+Read docs/design.md, src/workflow.mjs, src/agents.mjs and their tests. Add a second-opinion Reviewer to the crew, with tests:
+
+1. `reviewerAgent` in src/agents.mjs (an Omega `agent`): input is the SonarQube issue (rule key and name, message, file:line) or the coverage item, the target constraints, and the unified diff Tirion produced (cut to 300 lines). It answers one line: `APPROVE: <why the change is safe>` or `HUMAN: <the behaviour change or risk a person must judge>`. Its instructions: the change must fix only the reported issue; any change in behaviour for some input (coercion, precision, error handling, public API, default values) is HUMAN; added tests must exercise existing behaviour without changing source files. `parseReview(text)`; anything unparseable is HUMAN.
+2. A new workflow step `review` (agentStep with reviewerAgent) between `fix`/`rework` and `merge`: the Merger merges only when tests pass, the diff is within the cap, the SonarQube gate is OK, and the review is APPROVE. A HUMAN review leaves the PR as a draft with a comment quoting the reviewer, and the ledger status `human` with the reason. Log `review APPROVE ...` / `review HUMAN ...` under the role `Reviewer`.
+3. The morning report's Needs-you section shows the reviewer's reason for each item it sent to a human.
+4. Update docs/design.md and README.md (roles table: Scout, Triage, Fixer (Tirion), Verifier (tests + SonarQube PR gate), Reworker (Tirion), Reviewer, Merger, Reporter) and keep the existing safety rules.
+5. Trim log noise: the human-readable `.log` prints one `checkpoint saved` line per item only when a step completes for the first time, as `checkpoint: <itemId> done <step> -> next <step>`; the JSONL keeps every event.
+
+Run `npm test` until it passes. Commit with a short message. Do not push.

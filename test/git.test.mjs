@@ -24,6 +24,7 @@ import {
   markReady,
   commentPr,
   headSha,
+  unifiedDiff,
 } from "../src/git.mjs";
 import { run as procRun } from "../src/proc.mjs";
 
@@ -92,13 +93,14 @@ test("ensureClone fetches and fast-forwards an existing clone", async () => {
   const calls = [];
   const run = async (cmd, args, opts) => {
     calls.push({ args, opts });
-    return ok();
+    return args[0] === "rev-parse" ? ok(`${dir}\n`) : ok();
   };
   const result = await ensureClone(target(dir), { run });
   assert.deepEqual(result, { cloned: false });
   assert.deepEqual(
     calls.map((c) => c.args),
     [
+      ["rev-parse", "--show-toplevel"],
       ["fetch", "origin"],
       ["reset", "--hard"],
       ["clean", "-fd"],
@@ -107,6 +109,29 @@ test("ensureClone fetches and fast-forwards an existing clone", async () => {
     ],
   );
   assert.ok(calls.every((c) => c.opts.cwd === dir));
+});
+
+test("ensureClone rejects a damaged .git that resolves to an enclosing repository", async () => {
+  const parent = tmp();
+  const git = (args, cwd) => procRun("git", args, { cwd });
+  try {
+    assert.equal((await git(["init", "-q"], parent)).code, 0);
+    const dir = join(parent, "targets", "lib");
+    mkdirSync(join(dir, ".git", "info"), { recursive: true });
+    writeFileSync(join(dir, "lib.js"), "x\n");
+    const calls = [];
+    const run = async (cmd, args, opts) => {
+      calls.push(args);
+      return procRun(cmd, args, opts);
+    };
+    await assert.rejects(ensureClone(target(dir), { run }), (error) => {
+      assert.match(error.message, /not a git clone/);
+      return true;
+    });
+    assert.deepEqual(calls, [["rev-parse", "--show-toplevel"]]);
+  } finally {
+    rmSync(parent, { recursive: true, force: true });
+  }
 });
 
 test("ensureInstalled runs the install command once when node_modules is missing", async () => {
@@ -194,6 +219,16 @@ test("diffStat sums the numstat output", async () => {
   const run = async () => ok("3\t2\tsrc/a.mjs\n1\t0\tsrc/b.mjs\n");
   const result = await diffStat(target(tmp()), { run });
   assert.deepEqual(result, { files: 2, added: 4, removed: 2 });
+});
+
+test("unifiedDiff runs git diff and cuts the output to maxLines", async () => {
+  const run = async (cmd, args) => {
+    assert.equal(cmd, "git");
+    assert.deepEqual(args, ["diff", "origin/main...HEAD"]);
+    return ok(Array.from({ length: 5 }, (_, i) => `line ${i}`).join("\n"));
+  };
+  const result = await unifiedDiff(target(tmp()), { run }, 3);
+  assert.equal(result, "line 0\nline 1\nline 2");
 });
 
 test("changedFiles lists file names", async () => {
@@ -450,6 +485,7 @@ test("a failed checkout is a one-line crew error", async () => {
   mkdirSync(join(dir, ".git"));
   try {
     const run = async (cmd, args) => {
+      if (args[0] === "rev-parse") return ok(dir);
       if (args[0] === "checkout") {
         return {
           code: 1,
