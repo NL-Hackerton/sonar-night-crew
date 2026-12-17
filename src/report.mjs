@@ -321,10 +321,11 @@ export function factsFromLedger({
   const skipped = state.filter((record) => record.status === "skipped");
   const crewErrors = state.filter((record) => record.status === "crew_error");
 
-  const verdict =
-    human.length === 0 && failed.length === 0 && crewErrors.length === 0
-      ? "All clear"
-      : "Needs you";
+  // "Needs you" only when an item waits for a person; crew errors are the
+  // crew's own faults and get their own verdict so the headline stays exact.
+  let verdict = "All clear";
+  if (human.length > 0 || failed.length > 0) verdict = "Needs you";
+  else if (crewErrors.length > 0) verdict = "Crew errors to check";
 
   return {
     shiftId,
@@ -791,8 +792,7 @@ function summaryBar(facts) {
 
 function htmlVerdict(facts) {
   const state = verdictState(facts);
-  const detail = state === "red" ? " — failures or crew errors" : "";
-  return `<div class="verdict verdict-${state}" role="status"><span>Verdict:</span> <strong>${escapeHtml(facts.verdict ?? "")}${escapeHtml(detail)}</strong></div>`;
+  return `<div class="verdict verdict-${state}" role="status"><span>Verdict:</span> <strong>${escapeHtml(facts.verdict ?? "")}</strong></div>`;
 }
 
 function htmlHeader(facts, timeZone) {

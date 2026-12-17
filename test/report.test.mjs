@@ -177,7 +177,7 @@ test("factsFromLedger lists crew errors separately and flips the verdict", () =>
     { issueKey: "A-2", target: "big-js", status: "crew_error", reason: "tirion missing", crewErrorAttempts: 2, shiftId: "shift-1" },
   ]);
   const facts = factsFromLedger({ ledger, mainGates: [], restarts: [], shiftId: "shift-1" });
-  assert.equal(facts.verdict, "Needs you");
+  assert.equal(facts.verdict, "Crew errors to check");
   assert.deepEqual(facts.crewErrors, [
     { issueKey: "A-2", target: "big-js", reason: "tirion missing", attempts: 2 },
   ]);
