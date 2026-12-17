@@ -1,6 +1,6 @@
 # Sonar Night Crew
 
-Demo video (2 min 10 s): https://youtu.be/HRHzjaRdFq8
+Demo video (2 min 16 s): https://youtu.be/XRMLwBqqDo8
 
 The Sonar Night Crew works overnight so no one has to: it reads the open SonarQube Cloud issues of its target repositories, decides which ones are safe to fix unattended, hands each safe one to Tirion, and merges a change only when the target's tests pass and the SonarQube quality gate of that change is `OK`. In the morning it leaves an honest report — what was merged, what was skipped and why, what failed, and what needs a human. Every change to a target repository is written by Tirion; the crew's own code only supervises, verifies and merges.
 
@@ -85,5 +85,5 @@ What went wrong, from the log, and what was changed afterwards:
 
 - **Tirion** wrote the crew's code in Tirion sessions 1–20 (see `docs/tirion-log.md`) and every change the crew made to its target repositories.
 - **DeepSeek and Groq models** run the crew's own triage, note and reporter agents at runtime.
-- An **operator assistant based on Claude** wrote the design brief and the prompts in `docs/tirion-prompts/` and ran Tirion. After the night run it also wrote the fixes in PRs #5 (commit `004195e`), #6, #7, #8, #9 and #11 directly, without Tirion: the defects above and the SonarQube findings on the report writer.
+- An **operator assistant based on Claude** wrote the design brief and the prompts in `docs/tirion-prompts/` and ran Tirion. After the night run it also wrote the fixes in PRs #5 (commit `004195e`), #6, #7, #8, #9, #11 and #12 directly, without Tirion: the defects above and the SonarQube findings on the report writer.
 - **Sonar Vortex** was not available on the free SonarQube Cloud plan, so the crew runs SonarQube analysis itself (`npx @sonar/scan`) and Tirion uses the hosted SonarQube MCP server to read issues, rules and gates.
