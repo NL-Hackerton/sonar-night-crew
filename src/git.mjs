@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { firstMeaningfulLine, truncate } from "./log.mjs";
 import { runCommandSequence } from "./proc.mjs";
@@ -75,6 +75,15 @@ export async function ensureClone(target, deps) {
   if (!existsSync(resolve(cloneDir, ".git"))) {
     if (isEmptyDirectory(cloneDir)) return cloneTarget(target, run, cloneDir);
     throw new Error(`target directory is not a git clone: ${cloneDir}`);
+  }
+  // A damaged .git directory makes git fall back to an enclosing repository,
+  // so every later git command would act on that repository instead.
+  const toplevel = assertOk(
+    await run("git", ["rev-parse", "--show-toplevel"], { cwd: cloneDir }),
+    "rev-parse --show-toplevel",
+  ).stdout.trim();
+  if (!toplevel || realpathSync(toplevel) !== realpathSync(cloneDir)) {
+    throw new Error(`target directory is not a git clone: ${cloneDir} (git resolves to ${toplevel || "nothing"})`);
   }
   assertOk(await run("git", ["fetch", "origin"], { cwd: cloneDir }), "fetch origin");
   excludeGenerated(target);

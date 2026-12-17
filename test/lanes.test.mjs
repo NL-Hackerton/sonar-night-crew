@@ -255,6 +255,28 @@ test("buildItems drops issue-lane items for baseline-blocked targets only", asyn
   assert.deepEqual(items.map((item) => item.issueKey), ["B-1"]);
 });
 
+test("buildItems drops coverage-lane items for baseline-blocked targets", async () => {
+  const sonar = {
+    async searchIssues() { return []; },
+    async componentTree() {
+      return {
+        components: [
+          { key: "k:big.js", path: "big.js", measures: [{ metric: "uncovered_lines", value: "1" }] },
+        ],
+      };
+    },
+    async sourceLines() {
+      return [{ line: 1, lineHits: 0 }];
+    },
+  };
+  const ledger = { currentState: () => new Map() };
+  const blocked = { ...target("big-js"), coverageLane: true };
+  const open = { ...target("bignumber-js"), coverageLane: true };
+  const items = await buildItems([blocked, open], ledger, { sonar, baselineBlocked: ["big-js"] });
+  assert.ok(items.length > 0);
+  assert.ok(items.every((item) => item.target !== "big-js"));
+});
+
 test("buildItems orders issue, self-repair and coverage lanes and filters terminal items", async () => {
   const sonar = {
     async searchIssues({ projectKey }) {

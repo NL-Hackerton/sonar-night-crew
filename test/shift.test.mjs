@@ -227,9 +227,11 @@ test("ensureBaselines runs once per shift and blocks a failing target", async ()
     cmd === "npm" && args[0] === "test"
       ? { code: 1, stdout: "", stderr: "ava boom" }
       : { code: 0, stdout: "", stderr: "" };
+  // A missing clone directory keeps the test independent of any local checkout.
+  const isolated = { ...target, cloneDir: join(dir, "clone") };
   try {
     const blocked = await ensureBaselines({
-      targets: [target],
+      targets: [isolated],
       ledger,
       logger,
       run,
@@ -243,7 +245,7 @@ test("ensureBaselines runs once per shift and blocks a failing target", async ()
     assert.ok(logger.logs.some((log) => /baseline big-js: fail/.test(log.event)));
 
     const second = await ensureBaselines({
-      targets: [target],
+      targets: [isolated],
       ledger,
       logger,
       run,
@@ -403,7 +405,8 @@ test("runShift processes one item, patrols, then writes and publishes the report
     };
     let time = Date.parse("2026-01-01T00:00:00Z");
     const slept = [];
-    const now = () => time;
+    // The production clock returns a Date; the deadline must still end the shift.
+    const now = () => new Date(time);
     const sleep = async (ms) => {
       slept.push(ms);
       time += ms;

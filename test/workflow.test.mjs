@@ -109,6 +109,8 @@ function fakeRun(handlers = {}) {
   return async (cmd, args, opts) => {
     const key = args.join(" ");
     if (handlers[key]) return handlers[key](cmd, args, opts);
+    // A healthy clone resolves to its own directory.
+    if (key === "rev-parse --show-toplevel") return ok(opts.cwd);
     return ok();
   };
 }
