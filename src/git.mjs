@@ -34,6 +34,9 @@ export function branchName(issueKey) {
 
 /** Append the generated-directory exclude lines to the clone's `.git/info/exclude`, once. */
 export function excludeGenerated(target) {
+  // Never create .git on its own: a bare .git/info directory is not a clone,
+  // and git would then resolve every command to an enclosing repository.
+  if (!existsSync(resolve(targetDir(target), ".git"))) return { written: false };
   const infoDir = resolve(targetDir(target), ".git", "info");
   const file = resolve(infoDir, "exclude");
   const existing = existsSync(file) ? readFileSync(file, "utf8") : "";

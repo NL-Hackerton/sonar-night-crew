@@ -306,8 +306,15 @@ test("changedPaths keeps real changes and drops generated, renamed and untracked
   assert.deepEqual(changedPaths(""), []);
 });
 
+test("excludeGenerated does not invent a .git directory where no clone exists", () => {
+  const dir = tmp();
+  assert.deepEqual(excludeGenerated(target(dir)), { written: false });
+  assert.equal(existsSync(join(dir, ".git")), false);
+});
+
 test("excludeGenerated writes the generated directories once to .git/info/exclude", () => {
   const dir = tmp();
+  mkdirSync(join(dir, ".git"));
   const result = excludeGenerated(target(dir));
   assert.deepEqual(result, { written: true });
   const content = readFileSync(join(dir, ".git", "info", "exclude"), "utf8");
