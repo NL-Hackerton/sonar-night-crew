@@ -3,13 +3,17 @@ import assert from "node:assert/strict";
 import {
   NOTE_AGENT_ID,
   REPORTER_AGENT_ID,
+  REVIEWER_AGENT_ID,
   TRIAGE_AGENT_ID,
   humanWhenGuard,
   noteAgent,
   noteInstructions,
+  parseReview,
   parseTriage,
   reporterAgent,
   reporterInstructions,
+  reviewerAgent,
+  reviewerInstructions,
   ruleGuard,
   skipRuleGuard,
   triageAgent,
@@ -108,11 +112,37 @@ test("humanWhenGuard routes a matching rule and message fragment to HUMAN", () =
   assert.equal(humanWhenGuard({ ruleKey: "javascript:S7773", message: "isNaN" }), null);
 });
 
+test("parseReview reads APPROVE and HUMAN decisions", () => {
+  assert.deepEqual(parseReview("APPROVE: the change only touches the reported line"), {
+    decision: "APPROVE",
+    reason: "the change only touches the reported line",
+  });
+  assert.deepEqual(parseReview("HUMAN: Number.isNaN does not coerce"), {
+    decision: "HUMAN",
+    reason: "Number.isNaN does not coerce",
+  });
+});
+
+test("parseReview treats anything unparseable as HUMAN", () => {
+  for (const input of [undefined, null, 42, "", "no decision", "FIX: x", "APPROVE:"]) {
+    assert.deepEqual(parseReview(input), { decision: "HUMAN", reason: "unparseable review output" });
+  }
+});
+
+test("parseReview takes the first decision line only and tolerates whitespace", () => {
+  assert.deepEqual(parseReview("preamble\n  APPROVE:   safe  \nHUMAN: ignored"), {
+    decision: "APPROVE",
+    reason: "safe",
+  });
+  assert.deepEqual(parseReview("HUMAN: nope\n"), { decision: "HUMAN", reason: "nope" });
+});
+
 test("the agents are Omega agents on the crew router model", () => {
   assert.equal(triageAgent.spec.id, TRIAGE_AGENT_ID);
   assert.equal(noteAgent.spec.id, NOTE_AGENT_ID);
+  assert.equal(reviewerAgent.spec.id, REVIEWER_AGENT_ID);
   assert.equal(reporterAgent.spec.id, REPORTER_AGENT_ID);
-  for (const spec of [triageAgent.spec, noteAgent.spec, reporterAgent.spec]) {
+  for (const spec of [triageAgent.spec, noteAgent.spec, reviewerAgent.spec, reporterAgent.spec]) {
     assert.equal(spec.model, CREW_ROUTER_ID);
   }
 });
@@ -126,6 +156,11 @@ test("the instructions name the required contract", () => {
   assert.match(triageInstructions(), /Number\.isNaN/);
 
   assert.match(noteInstructions(), /two-sentence/);
+  assert.match(reviewerInstructions(), /APPROVE:/);
+  assert.match(reviewerInstructions(), /HUMAN:/);
+  assert.match(reviewerInstructions(), /fix only the reported issue/);
+  assert.match(reviewerInstructions(), /coercion/);
+  assert.match(reviewerInstructions(), /must not change source files/);
   assert.match(reporterInstructions(), /quality gate/);
   assert.match(reporterInstructions(), /failures plainly/);
   assert.match(reporterInstructions(), /do not repeat it/i);

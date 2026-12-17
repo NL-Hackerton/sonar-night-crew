@@ -24,7 +24,8 @@ Every team has a SonarQube backlog that nobody pays down. The crew does it overn
 | Fixer | tool that supervises Tirion | Prepare a git branch `nightshift/<issueKey>` in a worktree of the target (idempotent), run Tirion headless with the triage instruction and the SonarQube issue details, record the Tirion session id, cost and exit status. |
 | Verifier | tool | Run the target's tests; push the branch; open (or reuse) a GitHub pull request against `main`; run `@sonar/scan` in pull-request mode for that PR number; wait for the analysis task; read the quality gate for the PR. Result: `{tests, gate, newIssues}`. |
 | Reworker | tool that supervises Tirion | If tests fail or the gate is not `OK`, give Tirion the failure (test output tail, new SonarQube issues on the PR) once, then verify again. If it still fails, the issue goes to `human` with the PR left open as a draft. |
-| Merger | tool (deterministic) | Merge the PR (squash) only if `tests === "pass"` and `gate === "OK"`. Then re-analyse `main` so the next pull request is compared with the new main. Idempotent: if the PR is already merged, do nothing. |
+| Reviewer | Omega agent (LLM) | Second opinion on the final change. Given the issue (or coverage item), the target constraints and the unified diff (cut to 300 lines), answer one line: `APPROVE: <why it is safe>` or `HUMAN: <the behaviour change or risk a person must judge>`. Any behaviour change (coercion, precision, error handling, public API, default values) or unparseable output is `HUMAN`. |
+| Merger | tool (deterministic) | Merge the PR (squash) only if `tests === "pass"`, the diff is within its cap, `gate === "OK"` and the review is `APPROVE`. A `HUMAN` review leaves the PR as a draft with a comment quoting the reviewer and records the item `human`. Then re-analyse `main` so the next pull request is compared with the new main. Idempotent: if the PR is already merged, do nothing. |
 | Reporter | Omega agent (LLM) + tool | At the end of the shift, write `runs/morning-report-<date>.md` and `.html` from the ledger facts only (merged with PR links, skipped with reasons, needs-you list, failures, restarts, cost, start and end time, main gate status with commit SHA). Optionally post it as a GitHub issue in the crew repository. |
 
 ## Flow
@@ -33,7 +34,7 @@ Every team has a SonarQube backlog that nobody pays down. The crew does it overn
 shift.mjs (loop until the shift ends)
   Scout -> ledger (queued issues)
   for each queued or in-flight issue, one Omega workflow run "fix-one-issue":
-    triage -> prepare -> fix (Tirion) -> verify -> [rework (Tirion) -> verify] -> merge -> note
+    triage -> prepare -> fix (Tirion) -> verify -> [rework (Tirion) -> verify] -> review -> merge -> note
     checkpoint saved after every step to state/runs/<issueKey>.json (write temp file, then rename)
   when no work: patrol (re-scan, check gates, log "nothing to do") and sleep
   Reporter at the end

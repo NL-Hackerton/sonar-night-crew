@@ -11,16 +11,17 @@ The Sonar Night Crew works overnight so no one has to: it reads the open SonarQu
 | Fixer | tool that supervises Tirion | Prepare an idempotent branch, run Tirion headless, commit, and record the session id and cost. |
 | Verifier | tool | Run the tests, push a pull request, scan it, read its quality gate and new issues. |
 | Reworker | tool that supervises Tirion | On a failed verify, hand Tirion the failure once and verify again. |
-| Merger | tool (deterministic) | Merge only when tests pass, the diff is within its cap and the gate is `OK`; otherwise leave a draft PR and stop. |
+| Reviewer | Omega agent (LLM) | Second opinion on the final diff: `APPROVE: <why>` or `HUMAN: <risk>`; any behaviour change or unparseable output is `HUMAN`. |
+| Merger | tool (deterministic) | Merge only when tests pass, the diff is within its cap, the gate is `OK` and the review is `APPROVE`; a `HUMAN` review leaves a draft PR quoting the reviewer. |
 | Reporter | Omega agent + tool | Write the morning report from the ledger facts only. |
 
 ## Safety rules
 
-- **Gate-only merge through branch protection.** `main` requires the `sonarqube/quality-gate` status check, so a PR can only be merged after the gate passes; the merger still re-checks tests, diff size and the gate before merging.
+- **Gate-only merge through branch protection.** `main` requires the `sonarqube/quality-gate` status check, so a PR can only be merged after the gate passes; the merger still re-checks tests, diff size, the gate and the reviewer's `APPROVE` before merging.
 - **Rule allow-list.** Only rules on a target's allow-list are eligible for unattended fixes; `alwaysHuman` rules are always routed to a human.
 - **Line caps.** Each lane has a diff size cap; an oversized change is never merged.
 - **Budget.** A per-shift model budget stops new fixes once spent, and the crew only reports.
-- **Human queue.** Anything the triage or the verifier cannot safely finish is left as a draft PR and reported under "Needs you".
+- **Human queue.** Anything the triage, the verifier or the reviewer cannot safely finish is left as a draft PR and reported under "Needs you".
 
 ## Run it
 

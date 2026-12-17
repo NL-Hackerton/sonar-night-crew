@@ -144,7 +144,7 @@ test("makeReporter runs the reporter agent by id and returns its text", async ()
 
 test("restartEvents parses resumed log lines", () => {
   const log = [
-    "00:00:00  Workflow  checkpoint saved: completed [guard], next [prepare]",
+    "00:00:00  Workflow  checkpoint: big-js:A-1 done guard -> prepare",
     "00:00:01  Workflow  resumed big-js:A-1 at step prepare (completed: guard)",
     "00:00:02  Workflow  resumed crew:C-2 at step fix (completed: triage, guard, prepare)",
     "00:00:03  Scout     scanning",

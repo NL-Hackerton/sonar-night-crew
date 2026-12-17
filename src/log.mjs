@@ -104,22 +104,38 @@ export class ShiftLogger {
     this.jsonlPath = resolve(runsDir, `${shiftId}.jsonl`);
   }
 
-  log(role, event, data = {}) {
-    const date = new Date(this.now());
-    const record = redactValue({
+  #record(date, role, event, data) {
+    return redactValue({
       ts: date.toISOString(),
       shiftId: this.shiftId,
       role,
       event,
       ...data,
     }, this.secrets);
-    const textLine = `${formatTime(date)}  ${padRole(role)}  ${redact(String(event ?? ""), this.secrets)}`;
+  }
 
+  #human(date, role, event) {
+    const textLine = `${formatTime(date)}  ${padRole(role)}  ${redact(String(event ?? ""), this.secrets)}`;
     this.#append(this.logPath, `${textLine}\n`);
-    this.#append(this.jsonlPath, `${JSON.stringify(record)}\n`);
     if (this.stdout && typeof this.stdout.write === "function") {
       this.stdout.write(`${textLine}\n`);
     }
+    return textLine;
+  }
+
+  log(role, event, data = {}) {
+    const date = new Date(this.now());
+    const record = this.#record(date, role, event, data);
+    this.#append(this.jsonlPath, `${JSON.stringify(record)}\n`);
+    this.#human(date, role, event);
+    return record;
+  }
+
+  /** Write only the JSONL record: no human-readable line and no stdout echo. */
+  jsonl(role, event, data = {}) {
+    const date = new Date(this.now());
+    const record = this.#record(date, role, event, data);
+    this.#append(this.jsonlPath, `${JSON.stringify(record)}\n`);
     return record;
   }
 

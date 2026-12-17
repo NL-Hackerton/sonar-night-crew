@@ -6,6 +6,7 @@ import { join } from "node:path";
 import {
   CREW_ERROR_DECISION,
   DEFAULT_DIFF_CAP,
+  DEFAULT_REVIEW_DIFF_LINES,
   DEFAULT_RUNS_DIR,
   buildWorkflow,
   buildWorkflowInput,
@@ -32,6 +33,7 @@ import {
   prBody,
   ranTirion,
   recordCrewError,
+  reviewPrompt,
   reworkFailure,
   reworkImpl,
   runOrResume,
@@ -39,7 +41,7 @@ import {
   triagePrompt,
   verifyImpl,
 } from "../src/workflow.mjs";
-import { NOTE_AGENT_ID, REPORTER_AGENT_ID, TRIAGE_AGENT_ID } from "../src/agents.mjs";
+import { NOTE_AGENT_ID, REPORTER_AGENT_ID, REVIEWER_AGENT_ID, TRIAGE_AGENT_ID } from "../src/agents.mjs";
 import { crewModel } from "../src/models.mjs";
 
 const target = {
@@ -213,6 +215,18 @@ test("triagePrompt and fixPrompt include the lane-appropriate details", () => {
   );
   assert.match(coverageFix, /Add tests only/);
   assert.match(coverageFix, /3, 7/);
+});
+
+test("reviewPrompt includes the issue or coverage details and constraints", () => {
+  const issue = reviewPrompt(issueItem, target);
+  assert.match(issue, /A-1/);
+  assert.match(issue, /javascript:S7767 \(no unused\)/);
+  assert.match(issue, /big\.js:12/);
+  assert.match(issue, /ES3 only/);
+
+  const coverage = reviewPrompt({ lane: "coverage", file: "big.js", uncoveredLines: [3, 7] }, target);
+  assert.match(coverage, /uncovered lines of big\.js/);
+  assert.match(coverage, /3, 7/);
 });
 
 test("prBody describes an issue fix and the quality-gate requirement", () => {
@@ -552,6 +566,22 @@ test("verifyImpl records failing tests without pushing a PR", async () => {
   assert.equal(ledger.records[0].tests, "fail");
 });
 
+test("verifyImpl returns the unified diff cut to the review cap", async () => {
+  const lines = Array.from({ length: DEFAULT_REVIEW_DIFF_LINES + 10 }, (_, i) => `+line ${i}`);
+  const run = fakeRun({
+    "diff --numstat origin/main...HEAD": () => ok("1\t1\tsrc/a.mjs\n"),
+    "diff origin/main...HEAD": () => ok(lines.join("\n")),
+    test: () => ({ code: 1, stdout: "", stderr: "boom" }),
+  });
+  const result = await verifyImpl(
+    { input: workflowInput(), previous: { decision: "FIX", instruction: "x" } },
+    { ledger: recordingLedger(), run, scan: async () => { throw new Error("must not scan"); }, sonar: {} },
+  );
+  assert.equal(result.tests, "fail");
+  assert.equal(result.diffText.split("\n").length, DEFAULT_REVIEW_DIFF_LINES);
+  assert.match(result.diffText, /^\+line 0/);
+});
+
 test("verifyImpl runs the coverage command for coverage-lane items", async () => {
   const calls = [];
   const run = async (cmd, args) => {
@@ -659,6 +689,7 @@ test("mergeImpl passes non-FIX through and merges a green PR", async () => {
     {
       input: workflowInput(),
       previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "pass", withinCap: true, gate: "OK", tirion: { sessionId: "s1", usd: 0.001 } },
+      review: "APPROVE: safe",
     },
     { ledger, run, analyze, sonar, token: "tok" },
   );
@@ -678,6 +709,7 @@ test("mergeImpl marks a failed PR draft and stops human or failed", async () => 
     {
       input: workflowInput(),
       previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "fail", testsTail: "boom", withinCap: true, gate: "FAIL" },
+      review: "APPROVE: safe",
     },
     { ledger, run, scan: async () => ({ ceTaskId: "x" }), sonar: { async waitForTask() {} } },
   );
@@ -689,6 +721,7 @@ test("mergeImpl marks a failed PR draft and stops human or failed", async () => 
     {
       input: workflowInput(),
       previous: { decision: "FIX", pr: { number: 8, url: "https://x/8" }, tests: "pass", withinCap: false, gate: "OK", diff: { added: 500, removed: 0 } },
+      review: "APPROVE: safe",
     },
     { ledger: ledger2, run: fakeRun(), scan: async () => ({ ceTaskId: "x" }), sonar: { async waitForTask() {} } },
   );
@@ -716,6 +749,67 @@ test("mergeImpl leaves an existing PR draft with a comment for a HUMAN decision"
   assert.equal(ledger.records[0].status, "human");
   assert.equal(ledger.records[0].prNumber, 5);
   assert.equal(ledger.records[0].prUrl, "https://x/5");
+});
+
+test("mergeImpl refuses a HUMAN review and leaves a draft quoting the reviewer", async () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  const calls = [];
+  const run = async (cmd, args) => {
+    calls.push([cmd, ...args].join(" "));
+    return ok();
+  };
+  const result = await mergeImpl(
+    {
+      input: workflowInput(),
+      previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "pass", withinCap: true, gate: "OK" },
+      review: "HUMAN: Number.isNaN does not coerce",
+    },
+    { ledger, logger, run, scan: async () => { throw new Error("must not scan"); }, sonar: {} },
+  );
+  assert.equal(result.merged, false);
+  assert.equal(result.finalStatus, "human");
+  assert.equal(result.reason, "Number.isNaN does not coerce");
+  assert.ok(calls.includes("gh pr ready 7 --undo"));
+  assert.ok(calls.some((c) => c.startsWith("gh pr comment 7 --body A human must decide: Number.isNaN does not coerce")));
+  assert.equal(ledger.records[0].status, "human");
+  assert.equal(ledger.records[0].reason, "Number.isNaN does not coerce");
+  assert.equal(logger.logs.find((log) => log.role === "Reviewer").event, "review HUMAN big-js:A-1: Number.isNaN does not coerce");
+});
+
+test("mergeImpl keeps the failure reason when a HUMAN review arrives on a failing item", async () => {
+  const ledger = recordingLedger();
+  const result = await mergeImpl(
+    {
+      input: workflowInput(),
+      previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "fail", testsTail: "boom", withinCap: true, gate: "FAIL" },
+      review: "HUMAN: behaviour change",
+    },
+    { ledger, run: fakeRun(), scan: async () => ({ ceTaskId: "x" }), sonar: { async waitForTask() {} } },
+  );
+  assert.equal(result.finalStatus, "human");
+  assert.match(ledger.records[0].reason, /Tests failed/);
+  assert.ok(!ledger.records[0].reason.includes("behaviour change"));
+});
+
+test("mergeImpl logs the reviewer verdict under the Reviewer role", async () => {
+  const ledger = recordingLedger();
+  const logger = recordingLogger();
+  const run = async (cmd, args) => {
+    if (args[1] === "view") return ok(JSON.stringify({ state: "OPEN" }));
+    return ok();
+  };
+  await mergeImpl(
+    {
+      input: workflowInput(),
+      previous: { decision: "FIX", pr: { number: 7, url: "https://x/7" }, tests: "pass", withinCap: true, gate: "OK" },
+      review: "APPROVE: minimal change",
+    },
+    { ledger, logger, run, analyze: async () => ({ ceTaskId: "task9" }), sonar: { async waitForTask() {} }, token: "tok" },
+  );
+  const reviewLog = logger.logs.find((log) => log.role === "Reviewer");
+  assert.equal(reviewLog.event, "review APPROVE big-js:A-1: minimal change");
+  assert.deepEqual(reviewLog.data, { decision: "APPROVE", reason: "minimal change" });
 });
 
 test("checkpointFilePath sanitises and checkpoint save/load round-trips", () => {
@@ -747,7 +841,10 @@ test("checkpointFilePath sanitises and checkpoint save/load round-trips", () => 
     assert.equal(loaded.phase, "after_superstep");
     assert.equal(loaded.workflowRunId, "run-1");
     assert.equal(loaded.itemId, itemId);
-    assert.match(logger.logs[0].event, /checkpoint saved/);
+    assert.deepEqual(
+      logger.logs.map((log) => log.event),
+      ["checkpoint: big-js:A-1 done guard -> fix", "checkpoint: big-js:A-1 done prepare -> fix"],
+    );
     assert.equal(loadCheckpoint(dir, "missing"), null);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -773,9 +870,34 @@ test("checkpointSaver ignores non-checkpoint events and drills on the named step
       },
     };
     await saver(event);
-    assert.match(logger.logs[0].event, /checkpoint saved/);
+    assert.match(logger.logs[0].event, /checkpoint: x done fix -> verify/);
     assert.match(logger.logs[1].event, /drill_pause after fix/);
     assert.equal(existsSync(checkpointFilePath(dir, "x")), true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("checkpointSaver logs each completed step only the first time it appears", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "crew-checkpoint-once-"));
+  try {
+    const logger = recordingLogger();
+    const saver = checkpointSaver({ runsDir: dir, itemId: "big-js:A-1", input: { item: { id: "big-js:A-1" } }, logger });
+    const event = (completedNodeIds, nextNodeIds) => ({
+      kind: "workflow.checkpointed",
+      workflowRunId: "r",
+      checkpoint: { phase: "after_superstep", completedNodeIds, nextNodeIds, state: {} },
+    });
+    await saver(event(["triage"], ["guard"]));
+    await saver(event(["triage", "guard"], ["prepare"]));
+    await saver(event(["triage", "guard"], ["prepare"]));
+    assert.deepEqual(
+      logger.logs.map((log) => log.event),
+      [
+        "checkpoint: big-js:A-1 done triage -> guard",
+        "checkpoint: big-js:A-1 done guard -> prepare",
+      ],
+    );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -909,7 +1031,7 @@ test("buildWorkflow lays out the steps in order", () => {
   const workflow = buildWorkflow();
   assert.deepEqual(
     workflow.workflow.nodes.map((node) => node.id),
-    ["input", "triage", "guard", "prepare", "fix", "verify", "rework", "merge", "note", "final"],
+    ["input", "triage", "guard", "prepare", "fix", "verify", "rework", "review", "merge", "note", "final"],
   );
 });
 
@@ -928,10 +1050,11 @@ test("createApp builds an Omega app without sending a request", () => {
   assert.equal(typeof app.run, "function");
 });
 
-test("createApp registers the triage, note and reporter agents", () => {
+test("createApp registers the triage, note, reviewer and reporter agents", () => {
   const app = createApp({ model: crewModel({}, { groq: false }) });
   assert.equal(app.getAgent(TRIAGE_AGENT_ID).id, TRIAGE_AGENT_ID);
   assert.equal(app.getAgent(NOTE_AGENT_ID).id, NOTE_AGENT_ID);
+  assert.equal(app.getAgent(REVIEWER_AGENT_ID).id, REVIEWER_AGENT_ID);
   assert.equal(app.getAgent(REPORTER_AGENT_ID).id, REPORTER_AGENT_ID);
 });
 

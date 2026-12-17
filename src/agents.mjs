@@ -3,9 +3,11 @@ import { CREW_ROUTER_ID } from "./models.mjs";
 
 export const TRIAGE_AGENT_ID = "triage";
 export const NOTE_AGENT_ID = "note";
+export const REVIEWER_AGENT_ID = "reviewer";
 export const REPORTER_AGENT_ID = "reporter";
 
 const UNPARSEABLE_REASON = "unparseable triage output";
+const UNPARSEABLE_REVIEW_REASON = "unparseable review output";
 
 /**
  * Parse a one-line triage decision. Accepts `FIX: ...`, `SKIP: ...` or
@@ -24,6 +26,25 @@ export function parseTriage(text) {
     if (reason !== "") return { decision, reason };
   }
   return { decision: "HUMAN", reason: UNPARSEABLE_REASON };
+}
+
+/**
+ * Parse a one-line review decision. Accepts `APPROVE: ...` or `HUMAN: ...`
+ * (leading whitespace tolerated); anything else is `HUMAN`.
+ */
+export function parseReview(text) {
+  if (typeof text !== "string") {
+    return { decision: "HUMAN", reason: UNPARSEABLE_REVIEW_REASON };
+  }
+  for (const line of text.split("\n")) {
+    const colon = line.indexOf(":");
+    if (colon === -1) continue;
+    const decision = line.slice(0, colon).trim();
+    if (decision !== "APPROVE" && decision !== "HUMAN") continue;
+    const reason = line.slice(colon + 1).trim();
+    if (reason !== "") return { decision, reason };
+  }
+  return { decision: "HUMAN", reason: UNPARSEABLE_REVIEW_REASON };
 }
 
 /**
@@ -101,6 +122,22 @@ export function triageInstructions() {
   ].join("\n");
 }
 
+export function reviewerInstructions() {
+  return [
+    "You are the reviewer agent of the Sonar Night Crew, giving a second opinion on a change Tirion produced.",
+    "You are given one SonarQube issue (rule key and name, message, file and line) or one coverage item,",
+    "the target's constraints, and the unified diff Tirion produced (cut to 300 lines).",
+    "Answer with exactly one line in one of these two forms:",
+    "  APPROVE: <why the change is safe>",
+    "  HUMAN: <the behaviour change or risk a person must judge>",
+    "The change must fix only the reported issue and touch no unrelated code.",
+    "Any change in behaviour for some input is HUMAN: coercion, numeric precision, error handling, public API, or default values.",
+    "Added tests must exercise existing behaviour and must not change source files.",
+    "If the diff is empty, missing or cannot be understood, answer HUMAN.",
+    "Output nothing else.",
+  ].join("\n");
+}
+
 export function noteInstructions() {
   return [
     "You are the note agent of the Sonar Night Crew.",
@@ -126,6 +163,13 @@ export const triageAgent = agent({
   name: "Triage",
   model: CREW_ROUTER_ID,
   instructions: triageInstructions(),
+});
+
+export const reviewerAgent = agent({
+  id: REVIEWER_AGENT_ID,
+  name: "Reviewer",
+  model: CREW_ROUTER_ID,
+  instructions: reviewerInstructions(),
 });
 
 export const noteAgent = agent({

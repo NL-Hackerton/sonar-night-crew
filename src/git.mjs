@@ -150,6 +150,16 @@ export async function diffStat(target, deps) {
   return stat;
 }
 
+/** The unified diff of the branch against `origin/main`, cut to `maxLines` lines. */
+export async function unifiedDiff(target, deps, maxLines = 300) {
+  const run = deps.run;
+  const result = assertOk(
+    await run("git", ["diff", "origin/main...HEAD"], { cwd: targetDir(target) }),
+    "git diff",
+  );
+  return result.stdout.split("\n").slice(0, maxLines).join("\n");
+}
+
 /** File names changed on the branch against `origin/main`. */
 export async function changedFiles(target, deps) {
   const run = deps.run;

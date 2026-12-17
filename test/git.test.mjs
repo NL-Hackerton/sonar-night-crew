@@ -24,6 +24,7 @@ import {
   markReady,
   commentPr,
   headSha,
+  unifiedDiff,
 } from "../src/git.mjs";
 import { run as procRun } from "../src/proc.mjs";
 
@@ -194,6 +195,16 @@ test("diffStat sums the numstat output", async () => {
   const run = async () => ok("3\t2\tsrc/a.mjs\n1\t0\tsrc/b.mjs\n");
   const result = await diffStat(target(tmp()), { run });
   assert.deepEqual(result, { files: 2, added: 4, removed: 2 });
+});
+
+test("unifiedDiff runs git diff and cuts the output to maxLines", async () => {
+  const run = async (cmd, args) => {
+    assert.equal(cmd, "git");
+    assert.deepEqual(args, ["diff", "origin/main...HEAD"]);
+    return ok(Array.from({ length: 5 }, (_, i) => `line ${i}`).join("\n"));
+  };
+  const result = await unifiedDiff(target(tmp()), { run }, 3);
+  assert.equal(result, "line 0\nline 1\nline 2");
 });
 
 test("changedFiles lists file names", async () => {

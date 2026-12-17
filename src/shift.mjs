@@ -414,7 +414,7 @@ export async function runShift(deps) {
     const target = targetByName(targets, item.target);
     const input = buildWorkflowInput({ item, target, shift: config.shift });
     const result = await runOrResume(input, { app, workflow, logger, runsDir, drillPauseStepId });
-    budget.addModelCall(2);
+    budget.addModelCall(3);
 
     const atItemLimit = maxItems !== undefined && processed >= maxItems;
     if (ranTirion(result) && !atItemLimit) {
