@@ -220,7 +220,9 @@ export function reportTitle(date, shiftId) {
 export function timelineFromJsonl(text) {
   let startedAt;
   let endedAt;
+  let interruptedAt;
   let gates = [];
+  let finalGates = false;
   const restarts = [];
   let restartCount = 0;
   for (const line of String(text ?? "").split("\n")) {
@@ -237,8 +239,19 @@ export function timelineFromJsonl(text) {
     }
     if (event.startsWith("shift resumed")) restartCount += 1;
     if (event === "shift finished" && typeof record.ts === "string") endedAt = record.ts;
-    if (event === "shift gates" && Array.isArray(record.gates)) gates = record.gates;
+    // A stopped shift never logs "shift finished"; its window ends at the stop.
+    if (event === "shift interrupted" && typeof record.ts === "string") interruptedAt = record.ts;
+    if (event === "shift gates" && Array.isArray(record.gates)) {
+      gates = record.gates;
+      finalGates = true;
+    }
+    if (!finalGates && event.startsWith(PATROL_GATES_PREFIX)) {
+      const patrolGates = parsePatrolGates(event);
+      if (patrolGates) gates = patrolGates;
+    }
     if (event.startsWith("resumed ")) {
+      if (Array.isArray(record.next) && record.next.length === 0) continue;
+      if (restarts.some((restart) => restart.itemId === record.itemId)) continue;
       if (typeof record.itemId === "string") {
         restarts.push({
           itemId: record.itemId,
@@ -251,7 +264,19 @@ export function timelineFromJsonl(text) {
       }
     }
   }
-  return { startedAt, endedAt, gates, restarts, restartCount };
+  return { startedAt, endedAt: endedAt ?? interruptedAt, gates, restarts, restartCount };
+}
+
+const PATROL_GATES_PREFIX = "patrol: nothing to do, gates ";
+
+/** The gate list a patrol event carries in its text, or null when it does not parse. */
+function parsePatrolGates(event) {
+  try {
+    const gates = JSON.parse(event.slice(PATROL_GATES_PREFIX.length));
+    return Array.isArray(gates) ? gates : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Rebuild the report facts and files for a shift from the ledger and its log alone. */

@@ -77,6 +77,23 @@ test("parseReportArgs reads a shift id and rejects a missing one", () => {
   assert.throws(() => parseReportArgs(["--shift-id", " "]), /--shift-id/);
 });
 
+test("timelineFromJsonl ends a stopped shift at the stop and reads gates from the last patrol", () => {
+  const gate = { target: "big-js", status: "OK", sha: "abc", sonarProjectKey: "k" };
+  const log = [
+    { ts: "2026-01-01T00:00:00Z", event: "shift started" },
+    { ts: "2026-01-01T00:00:01Z", event: "resumed big-js:A at step fix (completed: triage)", itemId: "big-js:A", completed: ["triage"], next: ["fix"] },
+    { ts: "2026-01-01T00:00:09Z", event: "resumed big-js:A at step  (completed: triage)", itemId: "big-js:A", completed: ["triage"], next: [] },
+    { ts: "2026-01-01T03:00:00Z", event: `patrol: nothing to do, gates ${JSON.stringify([{ ...gate, status: "ERROR" }])}` },
+    { ts: "2026-01-01T06:00:00Z", event: `patrol: nothing to do, gates ${JSON.stringify([gate])}` },
+    { ts: "2026-01-01T07:00:00Z", event: "shift interrupted" },
+  ].map((record) => JSON.stringify(record)).join("\n");
+  const timeline = timelineFromJsonl(log);
+  assert.equal(timeline.startedAt, "2026-01-01T00:00:00Z");
+  assert.equal(timeline.endedAt, "2026-01-01T07:00:00Z");
+  assert.deepEqual(timeline.gates, [gate]);
+  assert.deepEqual(timeline.restarts, [{ itemId: "big-js:A", step: "fix", completed: ["triage"] }]);
+});
+
 test("timelineFromJsonl reads start, end, gates, restarts and the restart count", () => {
   const log = [
     JSON.stringify({ ts: "2026-01-01T00:00:00Z", event: "shift started" }),
