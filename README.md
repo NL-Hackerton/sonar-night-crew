@@ -1,6 +1,6 @@
 # Sonar Night Crew
 
-Demo video (2 min 16 s): https://youtu.be/XRMLwBqqDo8
+Demo video (2 min 18 s): https://youtu.be/CITGmohouns
 
 The Sonar Night Crew works overnight so no one has to: it reads the open SonarQube Cloud issues of its target repositories, decides which ones are safe to fix unattended, hands each safe one to Tirion, and merges a change only when the target's tests pass and the SonarQube quality gate of that change is `OK`. In the morning it leaves an honest report — what was merged, what was skipped and why, what failed, and what needs a human. Every change to a target repository is written by Tirion; the crew's own code only supervises, verifies and merges.
 
@@ -77,7 +77,7 @@ What went wrong, from the log, and what was changed afterwards:
 ## SonarQube Cloud
 
 - Crew: https://sonarcloud.io/project/overview?id=nightshift-crew_sonar-night-crew
-- Target `big-js`: https://sonarcloud.io/project/overview?id=nightshift-crew_big-js
+- Target `big-js`: https://sonarcloud.io/project/overview?id=nightshift-crew_big-js (its baseline failed in the night run because of the damaged clone described above, so it got no fixes that night; fixed afterwards)
 - Target `bignumber-js`: https://sonarcloud.io/project/overview?id=nightshift-crew_bignumber-js
 - Target `chancejs`: https://sonarcloud.io/project/overview?id=nightshift-crew_chancejs
 
