@@ -7,7 +7,9 @@ import { Ledger } from "../src/ledger.mjs";
 import { ShiftLogger } from "../src/log.mjs";
 import { runWithToolDirs } from "../src/proc.mjs";
 import {
+  assertSafeShiftId,
   isSmokeShift,
+  pathInside,
   parseReportArgs,
   publishReport,
   rebuildReport,
@@ -35,10 +37,11 @@ export async function runReportCommand({
   if (typeof shiftId !== "string" || shiftId.trim() === "") {
     throw new Error("--shift-id <id> is required");
   }
+  assertSafeShiftId(shiftId);
 
-  let logPath = resolve(runsDir, `${shiftId}.jsonl`);
+  let logPath = pathInside(runsDir, `${shiftId}.jsonl`);
   if (!hasLog(logPath) && isSmokeShift(shiftId)) {
-    const devLogPath = resolve(reportDirForShift(runsDir, shiftId), `${shiftId}.jsonl`);
+    const devLogPath = pathInside(reportDirForShift(runsDir, shiftId), `${shiftId}.jsonl`);
     if (hasLog(devLogPath)) logPath = devLogPath;
   }
   if (!hasLog(logPath)) {
