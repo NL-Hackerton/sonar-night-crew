@@ -19,7 +19,7 @@ The Sonar Night Crew works overnight so no one has to: it reads the open SonarQu
 
 ## Safety rules
 
-- **Gate-only merge through branch protection.** `main` requires the `sonarqube/quality-gate` status check, so a PR can only be merged after the gate passes; the merger still re-checks tests, diff size, the gate and the reviewer's `APPROVE` before merging.
+- **Gate-only merge through branch protection.** The `main` branch of every target repository requires the `sonarqube/quality-gate` status check (the crew's own repository is not protected this way), so a PR can only be merged after the gate passes; the merger still re-checks tests, diff size, the gate and the reviewer's `APPROVE` before merging.
 - **Rule allow-list.** Only rules on a target's allow-list are eligible for unattended fixes; `alwaysHuman` rules are always routed to a human.
 - **Line caps.** Each lane has a diff size cap; an oversized change is never merged.
 - **Budget.** A per-shift model budget stops new fixes once spent, and the crew only reports.
@@ -60,13 +60,13 @@ npm run shift                              # resumes from the saved checkpoint
 
 ## The unattended night run
 
-Shift `night-2026-12-17b` ran unattended from 08:26 to 15:57 KST (7 h 31 min) on 2026-12-17; no one answered or touched it while it ran. Logs: `runs/night-2026-12-17b.log` and `.jsonl` (its first 14 minutes, before a restart, are in `runs/night-2026-12-17.log`). Morning report: `runs/morning-report-2026-12-17-night-2026-12-17b.md`, published as [issue #10](https://github.com/NL-Hackerton/sonar-night-crew/issues/10).
+Shift `night-2026-12-17b` ran unattended from 08:26 to 15:57 KST (7 h 31 min) on 2026-12-17. The shift process received no input and was not restarted while it ran. In parallel the operator kept developing the crew on other branches (Tirion sessions 19 and 20, the Reviewer agent and the report dashboard); the running process had already loaded its code and did not pick those changes up. The crew worked through every eligible item by 11:15 (the last merge) and from 11:22 it only patrolled every 30 minutes, finding nothing new to do. Logs: `runs/night-2026-12-17b.log` and `.jsonl` (its first 14 minutes, before a restart, are in `runs/night-2026-12-17.log`). Morning report: `runs/morning-report-2026-12-17-night-2026-12-17b.md`, published as [issue #10](https://github.com/NL-Hackerton/sonar-night-crew/issues/10).
 
 | Merged | Needs you | Skipped | Failed | Crew errors | Model cost |
 | --- | --- | --- | --- | --- | --- |
 | 19 | 0 | 39 | 0 | 2 | $0.52 |
 
-Every merged pull request passed its own SonarQube quality gate, and the `main` gates of all targets stayed `OK`.
+Every merged pull request passed its own SonarQube quality gate on the first attempt, so the Reworker never had to send a failure back to Tirion, and the `main` gates of all targets stayed `OK`. The Reviewer agent was added after this shift had started, so it did not take part in this run.
 
 What went wrong, from the log, and what was changed afterwards:
 
